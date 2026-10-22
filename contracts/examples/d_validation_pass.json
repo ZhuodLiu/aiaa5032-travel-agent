@@ -1,0 +1,171 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "validation-125",
+  "plan_version": 1,
+  "verdict": "pass",
+  "checks": [
+    {
+      "check": "days",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": [
+        1,
+        2,
+        3
+      ],
+      "expected": [
+        1,
+        2,
+        3
+      ],
+      "message": ""
+    },
+    {
+      "check": "route",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "5 route cities checked"
+    },
+    {
+      "check": "ext_destination",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": [
+        "Albany"
+      ],
+      "expected": "Albany",
+      "message": ""
+    },
+    {
+      "check": "complete",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "3 days checked"
+    },
+    {
+      "check": "entity_exists",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "8 entity references checked"
+    },
+    {
+      "check": "transport_route",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "2 transport legs checked"
+    },
+    {
+      "check": "ext_flight_date",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "2 flights checked"
+    },
+    {
+      "check": "transport_conflict",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": [
+        "flight"
+      ],
+      "expected": null,
+      "message": ""
+    },
+    {
+      "check": "entity_city",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "6 located entities checked"
+    },
+    {
+      "check": "unique_restaurants",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "3 restaurants"
+    },
+    {
+      "check": "unique_attractions",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "1 attractions"
+    },
+    {
+      "check": "min_nights",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "1 stays checked"
+    },
+    {
+      "check": "budget",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": "c1",
+      "actual": 2260,
+      "expected": 2300,
+      "message": ""
+    },
+    {
+      "check": "room_type",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "2 accommodation nights checked"
+    },
+    {
+      "check": "house_rule",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": null,
+      "actual": null,
+      "expected": null,
+      "message": "2 accommodation nights checked"
+    },
+    {
+      "check": "transportation",
+      "status": "pass",
+      "slot": null,
+      "constraint_id": "c4",
+      "actual": null,
+      "expected": null,
+      "message": ""
+    }
+  ],
+  "recomputed_cost": 2260,
+  "violated_slots": [],
+  "missing_data": [],
+  "extras": {
+    "ambiguous_official_names": [],
+    "soft_constraints_ignored": []
+  }
+}

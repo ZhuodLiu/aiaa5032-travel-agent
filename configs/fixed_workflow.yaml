@@ -1,0 +1,17 @@
+# D's orchestration ablation: A -> B -> C -> validate once, no feedback loop
+# (no repair, no widening, no expansion). Compare with full.yaml.
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: greedy
+  validator: reference
+  policy: rules
+params:
+  retriever: {k: 20}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: false
+  broad_expansion: false
+  local_repair: true
+  min_change_objective: true
+  validation_feedback: false

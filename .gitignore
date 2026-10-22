@@ -1,0 +1,31 @@
+# course documents stay local
+doc/
+
+# environments / secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.cache/
+
+# upstream repos are cloned by scripts/setup_third_party.sh, not committed
+third_party/
+
+# large data (download via scripts/download_db.py, build via scripts/build_db.py)
+data/download/
+data/travelplanner.sqlite
+data/travelplanner/*.jsonl
+data/travelplanner/derived/
+
+# run outputs
+runs/
+results/raw/
+*.log
+
+# editors / OS
+.DS_Store
+.idea/
+.vscode/

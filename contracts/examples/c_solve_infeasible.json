@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "validation-125",
+  "status": "infeasible",
+  "plan": null,
+  "total_cost": null,
+  "changed_slots": [],
+  "preference_score": null,
+  "optimal": null,
+  "scope": {
+    "level": 0,
+    "editable_slots": null,
+    "frozen_slots": []
+  },
+  "conflict": {
+    "constraint_ids": [
+      "c1"
+    ],
+    "slots": [],
+    "pool_keys": [
+      "restaurant:Albany"
+    ],
+    "message": "cheapest plan within the candidates and scope costs 2260 > budget 50"
+  },
+  "solver_time_ms": 0,
+  "message": "cheapest plan within the candidates and scope costs 2260 > budget 50",
+  "extras": {}
+}

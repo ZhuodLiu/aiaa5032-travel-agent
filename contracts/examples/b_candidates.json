@@ -1,0 +1,155 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "validation-125",
+  "constraint_version": 1,
+  "candidate_version": 2,
+  "pools": {
+    "flight:out": {
+      "key": "flight:out",
+      "kind": "flight",
+      "ids": [
+        "F3852296",
+        "F4075546",
+        "F3605761",
+        "F3983350",
+        "F3735465",
+        "F3983351",
+        "F3895327"
+      ],
+      "scores": {},
+      "filters": [
+        "Chicago->Albany 2022-03-22"
+      ],
+      "total_matching": 7,
+      "exhausted": true
+    },
+    "flight:back": {
+      "key": "flight:back",
+      "kind": "flight",
+      "ids": [
+        "F4008387",
+        "F3732604",
+        "F3886099",
+        "F3854585",
+        "F3590473",
+        "F4008388",
+        "F3813300",
+        "F4076005"
+      ],
+      "scores": {},
+      "filters": [
+        "Albany->Chicago 2022-03-24"
+      ],
+      "total_matching": 8,
+      "exhausted": true
+    },
+    "restaurant:Albany": {
+      "key": "restaurant:Albany",
+      "kind": "restaurant",
+      "ids": [
+        "restaurant_6997",
+        "restaurant_1422",
+        "restaurant_3156",
+        "restaurant_4339",
+        "restaurant_4545",
+        "restaurant_2189",
+        "restaurant_3020",
+        "restaurant_6860",
+        "restaurant_8105",
+        "restaurant_6314"
+      ],
+      "scores": {},
+      "filters": [
+        "city=Albany"
+      ],
+      "total_matching": 17,
+      "exhausted": false
+    },
+    "attraction:Albany": {
+      "key": "attraction:Albany",
+      "kind": "attraction",
+      "ids": [
+        "attraction_4444",
+        "attraction_4445",
+        "attraction_4446",
+        "attraction_4447",
+        "attraction_4448"
+      ],
+      "scores": {},
+      "filters": [
+        "city=Albany"
+      ],
+      "total_matching": 20,
+      "exhausted": false
+    },
+    "accommodation:Albany": {
+      "key": "accommodation:Albany",
+      "kind": "accommodation",
+      "ids": [
+        "accommodation_2920",
+        "accommodation_2838"
+      ],
+      "scores": {},
+      "filters": [
+        "city=Albany",
+        "min_nights<=2",
+        "room_type:entire room",
+        "house_rule:smoking"
+      ],
+      "total_matching": 2,
+      "exhausted": true
+    }
+  },
+  "expansions": [
+    {
+      "target": {
+        "pool_key": "flight:back",
+        "reason": "cheapest plan within the candidates and scope costs 2380 > budget 2300",
+        "hint": {
+          "order": "price"
+        },
+        "k": 5
+      },
+      "added_ids": [
+        "F4008388",
+        "F3813300",
+        "F4076005"
+      ],
+      "exhausted": true
+    },
+    {
+      "target": {
+        "pool_key": "flight:out",
+        "reason": "cheapest plan within the candidates and scope costs 2380 > budget 2300",
+        "hint": {
+          "order": "price"
+        },
+        "k": 5
+      },
+      "added_ids": [
+        "F3983351",
+        "F3895327"
+      ],
+      "exhausted": true
+    },
+    {
+      "target": {
+        "pool_key": "restaurant:Albany",
+        "reason": "cheapest plan within the candidates and scope costs 2380 > budget 2300",
+        "hint": {
+          "order": "price"
+        },
+        "k": 5
+      },
+      "added_ids": [
+        "restaurant_2189",
+        "restaurant_3020",
+        "restaurant_6860",
+        "restaurant_8105",
+        "restaurant_6314"
+      ],
+      "exhausted": false
+    }
+  ],
+  "extras": {}
+}

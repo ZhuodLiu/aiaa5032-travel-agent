@@ -1,0 +1,311 @@
+[
+ {
+  "task_id": "validation-004",
+  "index": 4,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 900,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "691562a55f"
+ },
+ {
+  "task_id": "validation-005",
+  "index": 5,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 3000,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "5a7c4d21b1"
+ },
+ {
+  "task_id": "validation-006",
+  "index": 6,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 1900,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "fafee9d8d1"
+ },
+ {
+  "task_id": "validation-013",
+  "index": 13,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 1800,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "69eea4f02f"
+ },
+ {
+  "task_id": "validation-014",
+  "index": 14,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 1300,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "6bb22c5f12"
+ },
+ {
+  "task_id": "validation-015",
+  "index": 15,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 1200,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "b6ac9366c3"
+ },
+ {
+  "task_id": "validation-017",
+  "index": 17,
+  "level": "easy",
+  "people_number": 1,
+  "budget": 2200,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "65327779f6"
+ },
+ {
+  "task_id": "validation-061",
+  "index": 61,
+  "level": "medium",
+  "people_number": 2,
+  "budget": 1900,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": "not shared room",
+   "transportation": null
+  },
+  "query_sha1": "8d62d0baf5"
+ },
+ {
+  "task_id": "validation-062",
+  "index": 62,
+  "level": "medium",
+  "people_number": 2,
+  "budget": 1600,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": [
+    "Chinese",
+    "Mexican"
+   ],
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "31fd9f0de8"
+ },
+ {
+  "task_id": "validation-066",
+  "index": 66,
+  "level": "medium",
+  "people_number": 4,
+  "budget": 5500,
+  "local_constraint": {
+   "house rule": "smoking",
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "87d8818328"
+ },
+ {
+  "task_id": "validation-067",
+  "index": 67,
+  "level": "medium",
+  "people_number": 4,
+  "budget": 3700,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": [
+    "American",
+    "Mediterranean"
+   ],
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "5251c0f1d7"
+ },
+ {
+  "task_id": "validation-070",
+  "index": 70,
+  "level": "medium",
+  "people_number": 2,
+  "budget": 2500,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": [
+    "Chinese",
+    "American"
+   ],
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "a67384103c"
+ },
+ {
+  "task_id": "validation-071",
+  "index": 71,
+  "level": "medium",
+  "people_number": 3,
+  "budget": 2700,
+  "local_constraint": {
+   "house rule": "smoking",
+   "cuisine": null,
+   "room type": null,
+   "transportation": null
+  },
+  "query_sha1": "e58291f599"
+ },
+ {
+  "task_id": "validation-072",
+  "index": 72,
+  "level": "medium",
+  "people_number": 4,
+  "budget": 2700,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": null,
+   "room type": "entire room",
+   "transportation": null
+  },
+  "query_sha1": "5c9b8cebad"
+ },
+ {
+  "task_id": "validation-125",
+  "index": 125,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 2300,
+  "local_constraint": {
+   "house rule": "smoking",
+   "cuisine": null,
+   "room type": "entire room",
+   "transportation": "no self-driving"
+  },
+  "query_sha1": "a4694b0ff3"
+ },
+ {
+  "task_id": "validation-127",
+  "index": 127,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 1400,
+  "local_constraint": {
+   "house rule": "visitors",
+   "cuisine": [
+    "Indian",
+    "American",
+    "Chinese",
+    "Italian"
+   ],
+   "room type": null,
+   "transportation": "no self-driving"
+  },
+  "query_sha1": "dfc3830bc2"
+ },
+ {
+  "task_id": "validation-128",
+  "index": 128,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 1400,
+  "local_constraint": {
+   "house rule": "children under 10",
+   "cuisine": [
+    "Mediterranean",
+    "Mexican",
+    "French",
+    "Indian"
+   ],
+   "room type": null,
+   "transportation": "no self-driving"
+  },
+  "query_sha1": "09170677c5"
+ },
+ {
+  "task_id": "validation-131",
+  "index": 131,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 1000,
+  "local_constraint": {
+   "house rule": "pets",
+   "cuisine": [
+    "Mediterranean",
+    "French",
+    "Mexican",
+    "Indian"
+   ],
+   "room type": null,
+   "transportation": "no flight"
+  },
+  "query_sha1": "f784c31deb"
+ },
+ {
+  "task_id": "validation-133",
+  "index": 133,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 1200,
+  "local_constraint": {
+   "house rule": "children under 10",
+   "cuisine": null,
+   "room type": "entire room",
+   "transportation": "no self-driving"
+  },
+  "query_sha1": "1567c379e3"
+ },
+ {
+  "task_id": "validation-135",
+  "index": 135,
+  "level": "hard",
+  "people_number": 2,
+  "budget": 2600,
+  "local_constraint": {
+   "house rule": null,
+   "cuisine": [
+    "Mexican",
+    "Chinese",
+    "Mediterranean",
+    "American"
+   ],
+   "room type": "not shared room",
+   "transportation": "no self-driving"
+  },
+  "query_sha1": "f6cae1e80d"
+ }
+]

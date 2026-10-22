@@ -1,0 +1,122 @@
+{
+ "validation-004": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the lunch on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.lunch"
+    }
+   ]
+  }
+ ],
+ "validation-005": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the lunch on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.lunch"
+    }
+   ]
+  }
+ ],
+ "validation-006": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the lunch on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.lunch"
+    }
+   ]
+  }
+ ],
+ "validation-013": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the lunch on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.lunch"
+    }
+   ]
+  }
+ ],
+ "validation-014": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the lunch on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.lunch"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+# B2 (proposal Table 8): fixed candidates + solver + validator. After a
+# revision, solve over the full scope from scratch (no minimum-change objective).
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: greedy
+  validator: reference
+  policy: rules
+params:
+  retriever: {k: 20}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: false
+  broad_expansion: false
+  local_repair: false
+  min_change_objective: false
+  validation_feedback: true

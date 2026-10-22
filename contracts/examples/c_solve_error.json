@@ -1,0 +1,19 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "validation-125",
+  "status": "error",
+  "plan": null,
+  "total_cost": null,
+  "changed_slots": [],
+  "preference_score": null,
+  "optimal": null,
+  "scope": {
+    "level": 0,
+    "editable_slots": null,
+    "frozen_slots": []
+  },
+  "conflict": null,
+  "solver_time_ms": 0,
+  "message": "greedy mock supports single-destination trips of at least 3 days",
+  "extras": {}
+}

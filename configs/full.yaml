@@ -1,0 +1,19 @@
+# Full closed loop (proposal Table 8): targeted expansion, local-first repair
+# with fallback widening, minimum-change objective, validation feedback.
+# Modules are the mocks until A/B/C register their implementations.
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: greedy
+  validator: reference
+  policy: rules
+params:
+  retriever: {k: 20}
+  policy: {expansion_k: 10}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: true
+  broad_expansion: true
+  local_repair: true
+  min_change_objective: true
+  validation_feedback: true

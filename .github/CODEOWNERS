@@ -1,0 +1,8 @@
+# Reviews required for shared code. Uncomment the module lines once the
+# owners' GitHub usernames are known.
+/contracts/            @ZhuodLiu
+/common/               @ZhuodLiu
+/modules/d_harness/    @ZhuodLiu
+# /modules/a_constraints/ @<owner-A>
+# /modules/b_retrieval/  @<owner-B>
+# /modules/c_planner/    @<owner-C>

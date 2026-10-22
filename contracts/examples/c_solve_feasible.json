@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1.0",
+  "task_id": "validation-125",
+  "status": "feasible",
+  "plan": {
+    "schema_version": "0.1.0",
+    "task_id": "validation-125",
+    "plan_version": 1,
+    "days": [
+      {
+        "day": 1,
+        "current_city": "from Chicago to Albany",
+        "transportation": {
+          "mode": "flight",
+          "origin": "Chicago",
+          "dest": "Albany",
+          "flight_id": "F3735465"
+        },
+        "breakfast": null,
+        "lunch": null,
+        "dinner": null,
+        "attractions": [],
+        "accommodation": "accommodation_2838"
+      },
+      {
+        "day": 2,
+        "current_city": "Albany",
+        "transportation": null,
+        "breakfast": "restaurant_4339",
+        "lunch": "restaurant_2189",
+        "dinner": "restaurant_3020",
+        "attractions": [
+          "attraction_4444"
+        ],
+        "accommodation": "accommodation_2838"
+      },
+      {
+        "day": 3,
+        "current_city": "from Albany to Chicago",
+        "transportation": {
+          "mode": "flight",
+          "origin": "Albany",
+          "dest": "Chicago",
+          "flight_id": "F4008387"
+        },
+        "breakfast": null,
+        "lunch": null,
+        "dinner": null,
+        "attractions": [],
+        "accommodation": null
+      }
+    ],
+    "extras": {}
+  },
+  "total_cost": 2260,
+  "changed_slots": [],
+  "preference_score": 2.925,
+  "optimal": false,
+  "scope": {
+    "level": 0,
+    "editable_slots": null,
+    "frozen_slots": []
+  },
+  "conflict": null,
+  "solver_time_ms": 1,
+  "message": "",
+  "extras": {}
+}

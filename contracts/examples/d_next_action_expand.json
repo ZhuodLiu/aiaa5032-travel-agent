@@ -1,0 +1,17 @@
+{
+  "action": "call_b_expand",
+  "reason": "targeted expansion of ['restaurant:Albany']",
+  "params": {
+    "targets": [
+      {
+        "pool_key": "restaurant:Albany",
+        "reason": "cheapest plan within the candidates and scope costs 2260 > budget 50",
+        "hint": {
+          "order": "price"
+        },
+        "k": 10
+      }
+    ],
+    "broad": false
+  }
+}

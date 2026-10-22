@@ -1,0 +1,295 @@
+"""The harness (module D): one request turn as a LangGraph state graph.
+
+    parse(A) -> retrieve(B) -> solve(C) -> validate(D) -> decide(D) -> finish
+                                 ^    \\________________________/ |
+                                 |      (infeasible: skip validate)|
+                                 +------ expand(B) <---------------+
+                                 +------ repair / widen <----------+
+
+Modules are plain objects built from a config; only this file knows about
+LangGraph. Cross-turn state (constraints, candidates, accepted plan, history)
+lives in the graph state and is checkpointed per session, so any step can be
+inspected, replayed or forked (LangGraph time travel). Every step is also
+written to a hash-chained trace before the next step acts on it.
+"""
+
+from __future__ import annotations
+
+import time
+import uuid
+from pathlib import Path
+from typing import Any, TypedDict
+
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from langgraph.graph import END, START, StateGraph
+from pydantic import BaseModel
+
+from common.config import load_config
+from common.db import TravelDB
+from common.llm import LLMClient
+from common.trace import Tracer
+from contracts import schemas
+from contracts.interfaces import TaskContext
+from contracts.registry import build
+from contracts.schemas import (
+    BudgetState,
+    CandidateSet,
+    ConstraintDelta,
+    ExpansionTarget,
+    NextAction,
+    Plan,
+    RepairScope,
+    RequestSpec,
+    SolveResult,
+    TurnResult,
+    ValidationReport,
+)
+from modules.d_harness.policy import DEFAULT_FEATURES, initial_scope_level
+
+ROOT = Path(__file__).resolve().parents[2]
+# constraint types whose change alters retrieval filters (budget, locks and
+# exclusions are enforced by the planner on the existing candidates)
+FILTER_TYPES = {"transportation", "house_rule", "room_type", "cuisine"}
+
+# Checkpoints hold our contract models; allow exactly those to be deserialized.
+_CONTRACT_TYPES = [
+    ("contracts.schemas", name)
+    for name, obj in vars(schemas).items()
+    if isinstance(obj, type) and issubclass(obj, BaseModel) and obj.__module__ == "contracts.schemas"
+]
+
+
+class HarnessState(TypedDict, total=False):
+    turn: int
+    user_message: str
+    turn_meta: dict[str, Any]
+    history: list[dict[str, str]]
+    spec: RequestSpec | None
+    delta: ConstraintDelta | None
+    candidates: CandidateSet | None
+    accepted_plan: Plan | None
+    plan: Plan | None
+    solve: SolveResult | None
+    validation: ValidationReport | None
+    scope_level: int
+    budget: BudgetState
+    broad_done: bool
+    action: NextAction | None
+    turn_started: float
+    result: TurnResult | None
+
+
+class Harness:
+    """Builds the modules named in a config once and hands out sessions
+    (one session = one task / dialogue)."""
+
+    def __init__(
+        self,
+        config: str | Path | dict[str, Any] = "full",
+        db: TravelDB | None = None,
+        llm: LLMClient | None = None,
+        trace_dir: str | Path | None = None,
+        run_id: str | None = None,
+    ):
+        self.cfg = config if isinstance(config, dict) else load_config(config)
+        self.features = {**DEFAULT_FEATURES, **self.cfg.get("features", {})}
+        self.db = db or TravelDB()
+        self.llm = llm or LLMClient.from_config(self.cfg.get("llm"))
+        self.run_id = run_id or f"{time.strftime('%Y%m%d-%H%M%S')}-{self.cfg.get('name', 'run')}"
+        self.trace_dir = Path(trace_dir or ROOT / "runs" / "traces") / self.run_id
+        mods, params = self.cfg["modules"], self.cfg.get("params", {})
+        shared = {"db": self.db, "llm": self.llm}
+        self.a = build("constraint_manager", mods["constraint_manager"], **shared, **params.get("constraint_manager", {}))
+        self.b = build("retriever", mods["retriever"], **shared, **params.get("retriever", {}))
+        self.c = build("planner", mods["planner"], **shared, **params.get("planner", {}))
+        self.d = build("validator", mods["validator"], **shared, **params.get("validator", {}))
+        self.policy = build("policy", mods["policy"], features=self.features, **shared, **params.get("policy", {}))
+        self.k = int(params.get("retriever", {}).get("k", 20))
+        self.checkpointer = InMemorySaver(serde=JsonPlusSerializer(allowed_msgpack_modules=_CONTRACT_TYPES))
+
+    def session(self, task_id: str, meta: dict[str, Any] | None = None) -> Session:
+        return Session(self, task_id, meta or {})
+
+
+class Session:
+    def __init__(self, harness: Harness, task_id: str, meta: dict[str, Any]):
+        self.h, self.task_id, self.meta = harness, task_id, meta
+        self.thread_id = f"{harness.run_id}:{task_id}:{uuid.uuid4().hex[:8]}"
+        path = harness.trace_dir / f"{task_id}.jsonl"
+        n = 1
+        while path.exists():
+            n += 1
+            path = harness.trace_dir / f"{task_id}-{n}.jsonl"
+        self.trace_path = path
+        self.tracer = Tracer(path, run_id=harness.run_id)
+        self.results: list[TurnResult] = []
+        self.graph = self._compile()
+
+    # ------------------------------------------------------------- public
+    @property
+    def config(self) -> dict[str, Any]:
+        return {"configurable": {"thread_id": self.thread_id}, "recursion_limit": 200}
+
+    def handle_turn(self, user_message: str, meta: dict[str, Any] | None = None) -> TurnResult:
+        out = self.graph.invoke({"user_message": user_message, "turn_meta": meta or {}}, self.config)
+        result: TurnResult = out["result"]
+        self.results.append(result)
+        return result
+
+    def state(self) -> dict[str, Any]:
+        return self.graph.get_state(self.config).values
+
+    @property
+    def accepted_plan(self) -> Plan | None:
+        return self.state().get("accepted_plan")
+
+    # -------------------------------------------------------------- graph
+    def _compile(self) -> Any:
+        g = StateGraph(HarnessState)
+        for name in ("parse", "retrieve", "solve", "validate", "decide", "expand", "finish"):
+            g.add_node(name, getattr(self, f"_{name}"))
+        g.add_edge(START, "parse")
+        g.add_conditional_edges("parse", self._after_parse, ["retrieve", "finish"])
+        g.add_edge("retrieve", "solve")
+        g.add_conditional_edges("solve", self._after_solve, ["validate", "decide"])
+        g.add_edge("validate", "decide")
+        g.add_conditional_edges("decide", self._after_decide, ["solve", "expand", "finish"])
+        g.add_edge("expand", "solve")
+        g.add_edge("finish", END)
+        return g.compile(checkpointer=self.h.checkpointer)
+
+    @staticmethod
+    def _after_parse(s: HarnessState) -> str:
+        a = s.get("action")
+        return "finish" if a is not None and a.action == "clarify" else "retrieve"
+
+    @staticmethod
+    def _after_solve(s: HarnessState) -> str:
+        sr = s["solve"]
+        return "validate" if sr is not None and sr.status == "feasible" and sr.plan is not None else "decide"
+
+    @staticmethod
+    def _after_decide(s: HarnessState) -> str:
+        a = s["action"].action  # type: ignore[union-attr]
+        if a in ("call_c_solve", "call_c_repair"):
+            return "solve"
+        return "expand" if a == "call_b_expand" else "finish"
+
+    # -------------------------------------------------------------- nodes
+    def _parse(self, s: HarnessState) -> dict[str, Any]:
+        turn = s.get("turn", -1) + 1
+        budget = BudgetState(**self.h.cfg.get("budget", {}))
+        accepted = s.get("accepted_plan")
+        ctx = TaskContext(task_id=self.task_id, turn=turn, history=list(s.get("history", [])), plan=accepted,
+                          meta={**self.meta, **(s.get("turn_meta") or {})})
+        upd = self.h.a.update(s["user_message"], s.get("spec"), ctx)
+        budget.tool_calls += 1
+        self.tracer.event("parse", turn=turn, user_message=s["user_message"], spec=upd.spec, delta=upd.delta)
+        action = None
+        if upd.spec.ambiguities:
+            action = NextAction(action="clarify", reason="the request is ambiguous",
+                                params={"questions": upd.spec.ambiguities})
+        return {
+            "turn": turn, "turn_started": time.time(), "spec": upd.spec, "delta": upd.delta, "budget": budget,
+            "solve": None, "validation": None, "plan": None, "broad_done": False, "action": action, "result": None,
+            "scope_level": initial_scope_level(accepted is not None, self.h.features),
+            "history": [*s.get("history", []), {"role": "user", "text": s["user_message"]}],
+        }
+
+    def _retrieve(self, s: HarnessState) -> dict[str, Any]:
+        spec, delta, cand = s["spec"], s["delta"], s.get("candidates")
+        assert spec is not None and delta is not None
+        touched = set(delta.added + delta.removed + delta.modified)
+        if cand is not None and not any(c.type in FILTER_TYPES for c in spec.constraints if c.id in touched):
+            self.tracer.event("retrieve", reused=True, candidate_version=cand.candidate_version)
+            return {}
+        b = s["budget"].model_copy()
+        b.tool_calls += 1
+        cand = self.h.b.retrieve(spec, self.h.k)
+        self.tracer.event("retrieve", reused=False, candidates=cand)
+        return {"candidates": cand, "budget": b}
+
+    def _solve(self, s: HarnessState) -> dict[str, Any]:
+        a = s.get("action")
+        params = a.params if a is not None and a.action in ("call_c_solve", "call_c_repair") else {}
+        base = s.get("plan") if params.get("base") == "current" else s.get("accepted_plan")
+        level = 0 if base is None else int(params.get("level", s.get("scope_level", 0)))
+        scope = RepairScope(level=level, editable_slots=params.get("editable_slots"))
+        b = s["budget"].model_copy()
+        b.tool_calls += 1
+        if params.get("base") == "current":  # validation-driven repair
+            b.repair_rounds += 1
+        sr = self.h.c.solve(s["spec"], s["candidates"], base, scope, b.solver_time_limit_s)
+        self.tracer.event("solve", scope=scope, base_plan_version=base.plan_version if base else None,
+                          status=sr.status, total_cost=sr.total_cost, changed_slots=sr.changed_slots,
+                          conflict=sr.conflict, message=sr.message, solver_time_ms=sr.solver_time_ms, plan=sr.plan)
+        return {"solve": sr, "plan": sr.plan, "validation": None, "scope_level": level, "budget": b}
+
+    def _validate(self, s: HarnessState) -> dict[str, Any]:
+        vr = self.h.d.validate(s["spec"], s["plan"], s.get("accepted_plan"))
+        self.tracer.event("validate", plan_version=vr.plan_version, verdict=vr.verdict,
+                          recomputed_cost=vr.recomputed_cost, violated_slots=vr.violated_slots,
+                          problems=[c for c in vr.checks if c.status != "pass"])
+        return {"validation": vr}
+
+    def _decide(self, s: HarnessState) -> dict[str, Any]:
+        b = s["budget"].model_copy()
+        b.elapsed_s = round(time.time() - s["turn_started"], 3)
+        view = {
+            "budget": b, "spec": s.get("spec"), "candidates": s.get("candidates"), "solve": s.get("solve"),
+            "validation": s.get("validation"), "scope_level": s.get("scope_level", 0),
+            "has_prev": s.get("accepted_plan") is not None, "broad_done": s.get("broad_done", False),
+            "planner_exact": self.h.c.capabilities.exact,
+        }
+        action = self.h.policy.decide(view)
+        self.tracer.event("decide", action=action, budget=b)
+        return {"action": action, "budget": b}
+
+    def _expand(self, s: HarnessState) -> dict[str, Any]:
+        params = s["action"].params  # type: ignore[union-attr]
+        targets = [ExpansionTarget(**t) for t in params["targets"]]
+        b = s["budget"].model_copy()
+        b.tool_calls += 1
+        b.expansions += 1
+        before = len(s["candidates"].expansions)  # type: ignore[union-attr]
+        cand = self.h.b.expand(s["spec"], s["candidates"], targets)
+        self.tracer.event("expand", broad=params.get("broad", False), targets=targets,
+                          added={r.target.pool_key: r.added_ids for r in cand.expansions[before:]})
+        has_prev = s.get("accepted_plan") is not None
+        level = initial_scope_level(has_prev, self.h.features)  # local-first again on the larger pool
+        nxt = NextAction(action="call_c_repair" if has_prev else "call_c_solve",
+                         reason="re-solve with the expanded candidates", params={"base": "accepted", "level": level})
+        return {"candidates": cand, "budget": b, "action": nxt, "scope_level": level,
+                "broad_done": s.get("broad_done", False) or bool(params.get("broad"))}
+
+    def _finish(self, s: HarnessState) -> dict[str, Any]:
+        a = s["action"]
+        assert a is not None
+        b = s["budget"].model_copy()
+        b.elapsed_s = round(time.time() - s["turn_started"], 3)
+        st = self.h.llm.stats
+        b.llm_calls, b.llm_tokens, b.llm_cost_usd = st.calls, st.prompt_tokens + st.completion_tokens, st.cost_usd
+        accepted = s.get("accepted_plan")
+        common = {"task_id": self.task_id, "turn": s["turn"], "spec": s.get("spec"), "budget": b,
+                  "trace_path": str(self.tracer.path)}
+        if a.action == "finish_success":
+            plan, vr = s["plan"], s["validation"]
+            assert plan is not None and vr is not None
+            changed = plan.changed_slots(accepted)
+            msg = f"Plan ready: total ${vr.recomputed_cost}."
+            if accepted is not None:
+                msg += f" Changed {len(changed)} slot(s): {', '.join(changed) or 'none'}."
+            res = TurnResult(outcome="success", plan=plan, validation=vr, changed_slots=changed, message=msg, **common)
+            accepted = plan
+        elif a.action == "clarify":
+            res = TurnResult(outcome="clarify", questions=a.params.get("questions", []),
+                             message="I need a clarification before planning.", **common)
+        else:
+            res = TurnResult(outcome="failure", validation=s.get("validation"), message=a.reason, **common,
+                             extras={k: v for k, v in a.params.items() if k in ("kind", "proved", "conflict",
+                                                                                 "scope_level", "violated_slots")})
+        self.tracer.event("finish", outcome=res.outcome, message=res.message, changed_slots=res.changed_slots,
+                          budget=b, extras=res.extras)
+        return {"result": res, "accepted_plan": accepted, "budget": b,
+                "history": [*s["history"], {"role": "assistant", "text": res.message}]}

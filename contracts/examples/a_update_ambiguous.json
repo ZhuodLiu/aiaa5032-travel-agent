@@ -1,0 +1,72 @@
+{
+  "spec": {
+    "schema_version": "0.1.0",
+    "task_id": "validation-125",
+    "turn": 1,
+    "constraint_version": 2,
+    "trip": {
+      "org": "Chicago",
+      "dest": "Albany",
+      "days": 3,
+      "dates": [
+        "2022-03-22",
+        "2022-03-23",
+        "2022-03-24"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+    },
+    "constraints": [
+      {
+        "id": "c1",
+        "type": "budget",
+        "value": 2300,
+        "hard": true,
+        "source": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+        "turn": 0,
+        "status": "active",
+        "extras": {}
+      },
+      {
+        "id": "c2",
+        "type": "house_rule",
+        "value": "smoking",
+        "hard": true,
+        "source": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+        "turn": 0,
+        "status": "active",
+        "extras": {}
+      },
+      {
+        "id": "c3",
+        "type": "room_type",
+        "value": "entire room",
+        "hard": true,
+        "source": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+        "turn": 0,
+        "status": "active",
+        "extras": {}
+      },
+      {
+        "id": "c4",
+        "type": "transportation",
+        "value": "no self-driving",
+        "hard": true,
+        "source": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+        "turn": 0,
+        "status": "active",
+        "extras": {}
+      }
+    ],
+    "ambiguities": [
+      "How much cheaper?"
+    ],
+    "extras": {}
+  },
+  "delta": {
+    "added": [],
+    "removed": [],
+    "modified": []
+  },
+  "extras": {}
+}
