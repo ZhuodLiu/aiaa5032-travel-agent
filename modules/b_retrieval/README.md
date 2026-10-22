@@ -13,8 +13,9 @@ Implement `Retriever.retrieve(spec, k)` and `Retriever.expand(spec, candidates, 
   hard filters (room type, house rules, minimum nights, cuisine coverage, transport mode)
   belong here.
 * Entity universe: `common/db.py` (`TravelDB`). It already applies the official evaluator's
-  row filtering. 762 of the 5,047 accommodations have no house rules and are invisible to
-  the official scorer, so they are not in the database.
+  row filtering: rows with any empty field are dropped, which removes 762 of the 5,047
+  accommodations (707 of them only lack house rules). They are invisible to the official
+  scorer, so they are not in the database either.
 * Examples: `contracts/examples/b_candidates*.json`. Mock to replace: `mocks/topk_retriever.py`.
 
 Register with `@register("retriever", "<name>")`. See CONTRIBUTING.md.
