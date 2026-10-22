@@ -76,5 +76,7 @@ turn budget. Freeze the model tag before formal experiments (proposal §6.4).
 
 ## Working in this repo
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first: module boundaries, how to plug in your
-implementation, and how contract changes are made.
+New here? Start with the Chinese step-by-step guide [GUIDE.zh-CN.md](GUIDE.zh-CN.md)
+(setup, daily git workflow, how to add an improvement without breaking others,
+experiment rules, FAQ). [CONTRIBUTING.md](CONTRIBUTING.md) is the concise English
+reference for the same rules.

@@ -1,5 +1,8 @@
 # Contributing
 
+Step-by-step team guide in Chinese (setup, daily git workflow, worked
+examples, experiment rules, FAQ): [GUIDE.zh-CN.md](GUIDE.zh-CN.md).
+
 ## Module boundaries
 
 You own your module's package. Inside it, change anything at any time. What crosses
@@ -57,12 +60,18 @@ Ablations are config changes, never `if` branches on experiment names.
 * **Removing, renaming or changing the meaning** of a field: bump `SCHEMA_VERSION`,
   update `contracts/CHANGELOG.md`, regenerate `contracts/examples/`
   (`scripts/export_examples.py`), and update every consumer and mock **in the same PR**.
-* PRs touching `contracts/` need D's review (`.github/CODEOWNERS`).
+* PRs touching `contracts/`, `common/` or `modules/d_harness/` wait for D's review
+  before merging.
 
 ## Branches, PRs, CI
 
-* `main` is protected. Branch as `<module>/<topic>`, e.g. `c/local-repair`, `d/llm-policy`.
-* CI runs `ruff check .` and `pytest -m "not db"`, with no database or API key. Keep it green.
+* Never push to `main` directly; every change goes through a PR. This is a team rule,
+  not a technical guard: branch protection and CODEOWNERS enforcement need GitHub Pro
+  for private repositories. `.github/CODEOWNERS` documents ownership and takes effect
+  if the owner upgrades (e.g. via the GitHub Student Developer Pack).
+* Branch as `<module>/<topic>`, e.g. `c/local-repair`, `d/llm-policy`. Squash-merge.
+* CI runs `ruff check .` and `pytest -m "not db"`, with no database or API key.
+  Merge only when it is green.
 * Tests that need the real database are marked `@pytest.mark.db`. Run them locally before
   you change anything that touches data semantics.
 * Weekly integration review (proposal §7): merge to `main`, run the mock end-to-end test,
@@ -72,5 +81,9 @@ Ablations are config changes, never `if` branches on experiment names.
 
 * Never commit the database, `third_party/`, `.env` or `runs/`. The scripts in `scripts/`
   rebuild everything.
-* Splits in `data/splits/` are frozen. Do not tune on `three_day_eval.json`.
+* Splits in `data/splits/` are frozen. Do not tune on `three_day_eval.json`; run it only
+  in the formal experiments (from 23 November) with a frozen config.
 * A formal result needs a config file. `runs/<id>/summary.json` records the config hash.
+  Copy formal summaries to `results/<date>-<config>.json` and commit them; every number
+  in a report cites config name, run id and commit hash.
+* LLM calls go through `common/llm.py` with a pinned model tag and temperature 0.
