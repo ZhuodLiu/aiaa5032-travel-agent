@@ -178,4 +178,4 @@ A 和 B 的做法相同，接口说明在 `modules/a_constraints/README.md` 和 
 * **CI 变红：** 在 PR 页面点进去，看是 `ruff` 还是 `pytest` 失败；本地运行同样的两条命令修好后，再 push 一次即可。
 * **不小心在本地 `main` 上提交了，还没 push：** 先 `git branch 我的新分支` 把提交保存到新分支，再 `git reset --hard origin/main` 把 `main` 恢复，然后 `git switch 我的新分支` 继续工作。
 * **已经 push 到了 `main`：** 不要 force push，找 D 处理（一般用 `git revert`）。
-* **本地模型：** 见 README 的 "Local LLM" 一节（Ollama + Qwen）。
+* **团队模型：** GPU 服务器上的 Qwen3-8B（vLLM）。复制 `.env.example` 为 `.env`，向 D 要密钥，运行 `bash scripts/llm_tunnel.sh --keep-alive`，详见 README 的 "LLM endpoint" 一节。

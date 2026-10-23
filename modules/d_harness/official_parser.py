@@ -40,9 +40,14 @@ UNRESOLVED = "unresolved:"
 
 
 def before_paren(s: str) -> str:
-    s = s.split(";")[0]  # a second leg may follow without a comma (the official regex stops only at ",")
     m = re.search(r"^(.*?)\([^)]*\)", s)
     return (m.group(1) if m else s).strip()
+
+
+def leg_city(s: str) -> str:
+    """City captured from a transport string; a second leg may follow without a
+    comma (the official regex stops only at ","), so also stop at ";"."""
+    return before_paren(s.split(";")[0])
 
 
 def is_empty(v: Any) -> bool:
@@ -80,8 +85,15 @@ class ParseResult:
 
 
 class PlanParser:
-    def __init__(self, db: TravelDB):
+    """``lenient=False`` (default) resolves names exactly like the official
+    evaluator. ``lenient=True`` additionally retries with the text before the
+    first ";" (models often copy "Name, City; Cuisines: ...; Cost: ..." from the
+    reference information), standing in for TravelPlanner's GPT-4 post-processing
+    of free-text plans. Every lenient fix is reported as an issue."""
+
+    def __init__(self, db: TravelDB, lenient: bool = False):
         self.db = db
+        self.lenient = lenient
 
     def parse(self, days: list[dict[str, Any]], task_id: str, n_days: int, plan_version: int = 1) -> ParseResult:
         issues: list[str] = []
@@ -120,6 +132,12 @@ class PlanParser:
         text = str(text).strip()
         nc = split_name_city(text)
         eid = self.db.resolve(kind, *nc) if nc else None
+        if eid is None and self.lenient and ";" in text:
+            head = text.split(";")[0].strip()
+            nc = split_name_city(head)
+            eid = self.db.resolve(kind, *nc) if nc else None
+            if eid is not None:
+                issues.append(f"{slot}: lenient: dropped text after ';' in {text!r}")
         if eid is None:
             issues.append(f"{slot}: cannot resolve {kind} {text!r}")
             return f"{UNRESOLVED}{text}"
@@ -142,7 +160,7 @@ class PlanParser:
             issues.append(f"day{day}.transportation: several legs in one slot; only the first is represented")
         m = FROM_TO.search(text)
         if m:
-            origin, dest = before_paren(m.group(1)), before_paren(m.group(2))
+            origin, dest = leg_city(m.group(1)), leg_city(m.group(2))
         elif len(cities) == 2:
             origin, dest = cities
         else:

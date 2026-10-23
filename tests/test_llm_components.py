@@ -177,3 +177,38 @@ def test_b0_revision_rewrites_with_updated_requirements(mini_db, task, tmp_path)
                   meta={"revision": [{"op": "set_budget", "value": 600}, {"op": "lock", "field": "accommodation"}]})
     second = llm.prompts[1][0]["content"]
     assert "the total budget is now $600" in second and "keep day1.accommodation as Cozy Room, Beta" in second
+
+
+# ------------------------------------------------------------- llm client
+def test_dotenv_loader(tmp_path, monkeypatch):
+    from common.llm import load_dotenv
+
+    env = tmp_path / ".env"
+    env.write_text("# comment\nA_KEY=plain\nB_KEY='{\"x\": 1}'\nC_KEY=from-file\n")
+    monkeypatch.delenv("A_KEY", raising=False)
+    monkeypatch.delenv("B_KEY", raising=False)
+    monkeypatch.setenv("C_KEY", "from-shell")
+    load_dotenv(env)
+    import os
+
+    assert os.environ["A_KEY"] == "plain" and os.environ["B_KEY"] == '{"x": 1}'
+    assert os.environ["C_KEY"] == "from-shell"  # the shell wins
+
+
+def test_per_call_extra_body_overrides_the_client_default():
+    llm = ScriptedLLMClient(["{}", "{}"], extra_body={"chat_template_kwargs": {"enable_thinking": False}, "top_k": 5})
+    llm.chat([{"role": "user", "content": "a"}])
+    llm.chat([{"role": "user", "content": "b"}], extra_body={"chat_template_kwargs": {"enable_thinking": True}})
+    assert llm.requests[0]["extra_body"] == {"chat_template_kwargs": {"enable_thinking": False}, "top_k": 5}
+    assert llm.requests[1]["extra_body"] == {"chat_template_kwargs": {"enable_thinking": True}, "top_k": 5}
+
+
+def test_thinking_judge_enables_reasoning(mini_db, spec, plan):
+    from modules.d_harness.judge import LLMJudgeThinkingValidator
+
+    llm = ScriptedLLMClient([reply(verdict="pass", violations=[])])
+    r = LLMJudgeThinkingValidator(mini_db, llm).validate(spec, plan)
+    assert r.verdict == "pass"
+    req = llm.requests[0]
+    assert req["extra_body"]["chat_template_kwargs"]["enable_thinking"] is True
+    assert req["max_tokens"] >= 4096 and "response_format" not in req  # reasoning output is not forced into JSON mode

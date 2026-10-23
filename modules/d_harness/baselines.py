@@ -133,7 +133,7 @@ class LLMDirectPlanner:
 
     def __init__(self, db: TravelDB, llm: LLMClient, max_tokens: int = 2048, **_: Any):
         self.db, self.llm, self.max_tokens = db, llm, max_tokens
-        self.parser = PlanParser(db)
+        self.parser = PlanParser(db, lenient=True)  # stands in for TravelPlanner's GPT-4 post-processing
 
     def solve(self, spec: RequestSpec, candidates: CandidateSet, prev_plan: Plan | None, scope: RepairScope,
               time_limit_s: float) -> SolveResult:

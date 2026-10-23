@@ -13,12 +13,17 @@ from typing import Any
 from common.db import TravelDB
 from contracts.schemas import DayPlan, Plan, RequestSpec, Transport
 
+UNRESOLVED = "unresolved:"  # marker written by official_parser.py for text it could not resolve
+
 
 def _transport(t: Transport | None, db: TravelDB) -> str:
     if t is None:
         return "-"
     if t.mode == "flight":
-        return db.official_string(t.flight_id or "") or "-"
+        fid = t.flight_id or ""
+        if fid.startswith(UNRESOLVED):  # keep what the plan said, so the official scorer judges it as written
+            return f"Flight Number: {fid[len(UNRESOLVED):]}, from {t.origin} to {t.dest}"
+        return db.official_string(fid) or "-"
     if t.mode == "unknown":
         return f"Unknown transport, from {t.origin} to {t.dest}"
     leg = db.ground(t.origin, t.dest)
@@ -30,7 +35,11 @@ def _transport(t: Transport | None, db: TravelDB) -> str:
 
 
 def _name(entity_id: str | None, db: TravelDB) -> str:
-    return (db.official_string(entity_id) or "-") if entity_id else "-"
+    if not entity_id:
+        return "-"
+    if entity_id.startswith(UNRESOLVED):
+        return entity_id[len(UNRESOLVED):]
+    return db.official_string(entity_id) or "-"
 
 
 def day_to_official(d: DayPlan, db: TravelDB) -> dict[str, Any]:

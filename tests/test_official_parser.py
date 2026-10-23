@@ -72,3 +72,26 @@ Accommodation: Cozy Room, Beta
     assert res.plan.days[0].transportation.mode == "self-driving"
     assert res.plan.days[1].attractions == ["attraction_0", "attraction_1"]  # trailing "." tolerated
     assert any("trailing ';'" in i for i in res.issues)
+
+
+def test_lenient_mode_recovers_copied_reference_lines(mini_db):
+    days = [{"current_city": "Beta", "transportation": "-", "attraction": "Old Fort, Beta;",
+             "breakfast": "Golden Dragon, Beta; Cuisines: Chinese; Average Cost: 20; Rating: 4.5",
+             "lunch": "-", "dinner": "-", "accommodation": "-"}]
+    strict = PlanParser(mini_db).parse(days, task_id="t", n_days=1)
+    lenient = PlanParser(mini_db, lenient=True).parse(days, task_id="t", n_days=1)
+    assert strict.plan.days[0].breakfast.startswith("unresolved:")
+    assert lenient.plan.days[0].breakfast == "restaurant_0"
+    assert any("lenient" in i for i in lenient.issues)
+
+
+def test_unresolved_entities_survive_official_formatting(mini_db):
+    from modules.d_harness.official_format import to_official
+
+    days = [{"current_city": "from Alpha to Beta", "transportation": "Flight Number: F9999999, from Alpha to Beta",
+             "breakfast": "-", "attraction": "-", "lunch": "-", "dinner": "Nowhere Grill, Beta",
+             "accommodation": "Cozy Room, Beta"}]
+    plan = PlanParser(mini_db).parse(days, task_id="t", n_days=1).plan
+    unit = to_official(plan, mini_db)[0]
+    assert unit["dinner"] == "Nowhere Grill, Beta"
+    assert unit["transportation"].startswith("Flight Number: F9999999, from Alpha to Beta")

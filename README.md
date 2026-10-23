@@ -61,18 +61,22 @@ infeasible queries, and a revision smoke fixture.
 .venv/bin/streamlit run ui/app.py                          # demo UI (live + trace replay)
 ```
 
-## Local LLM
+## LLM endpoint
 
-[`common/llm.py`](common/llm.py) speaks the OpenAI-compatible API, so a local model
-works without code changes. With [Ollama](https://ollama.com):
+[`common/llm.py`](common/llm.py) speaks the OpenAI-compatible API and reads a git-ignored `.env`
+(copy [`.env.example`](.env.example)). The team model is **Qwen3-8B served by vLLM 0.31** on the GPU
+server (GPU 1 only, bound to the server's localhost, API key required). Reach it through an SSH tunnel:
 
 ```bash
-ollama pull qwen3:8b
-export LLM_MODEL=qwen3:8b LLM_BASE_URL=http://localhost:11434/v1 LLM_API_KEY=ollama
+cp .env.example .env            # fill in the key and your SSH details (ask D)
+bash scripts/llm_tunnel.sh --keep-alive    # reconnects when the gateway drops the connection
+.venv/bin/python -c "from common.llm import LLMClient; print(LLMClient().chat([{'role':'user','content':'hi'}]).text)"
 ```
 
-Responses are cached in `.cache/llm/` and every call is counted (tokens, cost) in the
-turn budget. Freeze the model tag before formal experiments (proposal §6.4).
+`LLM_EXTRA_BODY` turns Qwen3's thinking off by default; components that want reasoning (for example
+`validator:llm_judge_thinking`) switch it on per call. Responses are cached in `.cache/llm/` and every
+call is counted (tokens, cost) in the turn budget. Freeze the model tag before formal experiments
+(proposal §6.4). Server-side start/stop commands: `README.txt` next to `start_vllm.sh` on the server.
 
 ## Working in this repo
 
