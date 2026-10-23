@@ -60,6 +60,19 @@ def test_missing_data_is_never_a_vacuous_pass(mini_db, spec, plan):
     assert r.verdict == "violation"  # entity_exists fails
 
 
+def test_unknown_transport_mode_is_not_a_vacuous_pass(mini_db, spec, plan):
+    # e.g. an LLM wrote "Rental Car, from Alpha to Beta": the official evaluator neither checks
+    # nor prices such a leg; D reports it as outside the sandbox and the budget as unverifiable
+    p = plan.model_copy(deep=True)
+    p.day(1).transportation = Transport(mode="unknown", origin="Alpha", dest="Beta")
+    spec.constraints.append(Constraint(id="c2", type="transportation", value="no flight"))
+    r = ReferenceValidator(mini_db).validate(spec, p)
+    assert "transport_route" in failing(r)
+    statuses = {c.check: c.status for c in r.checks if c.check in ("budget", "transportation")}
+    assert statuses == {"budget": "unknown", "transportation": "unknown"}
+    assert r.verdict == "violation"
+
+
 @pytest.mark.parametrize("value, ok", [("private room", True), ("entire room", False), ("not shared room", True)])
 def test_room_type_rules(mini_db, spec, plan, value, ok):
     spec.constraints.append(Constraint(id="c2", type="room_type", value=value))

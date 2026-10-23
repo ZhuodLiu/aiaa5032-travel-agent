@@ -26,7 +26,9 @@ SCHEMA_VERSION = "0.1.0"
 SLOT_FIELDS = ("transportation", "breakfast", "lunch", "dinner", "attractions", "accommodation")
 
 EntityKind = Literal["flight", "restaurant", "attraction", "accommodation"]
-TransportMode = Literal["flight", "self-driving", "taxi"]
+# "unknown" is produced only when parsing external text plans whose transport
+# names no sandbox mode (e.g. "Rental Car"); planners must never emit it.
+TransportMode = Literal["flight", "self-driving", "taxi", "unknown"]
 
 
 class Base(BaseModel):

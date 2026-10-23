@@ -184,7 +184,11 @@ class ReferenceValidator:
             if not d.is_travel_day() or [t.origin, t.dest] != cities:
                 p.append(CheckResult(check="transport_route", status="fail", slot=slot, actual=[t.origin, t.dest],
                                      expected=cities, message="transport does not match the day's route"))
-            if t.mode == "flight":
+            if t.mode == "unknown":
+                p.append(CheckResult(check="transport_route", status="fail", slot=slot, actual=t.mode,
+                                     message="transport mode not in the sandbox (no flight number, "
+                                             "self-driving or taxi)"))
+            elif t.mode == "flight":
                 r = c.row(t.flight_id or "")
                 if r is not None and (r["origin"], r["dest"]) != (t.origin, t.dest):
                     p.append(CheckResult(check="transport_route", status="fail", slot=slot,
@@ -218,7 +222,7 @@ class ReferenceValidator:
         return _family("ext_flight_date", p, n, "flights")
 
     def _transport_conflict(self, c: _Ctx) -> list[CheckResult]:
-        modes = {d.transportation.mode for d in c.plan.days if d.transportation}
+        modes = {d.transportation.mode for d in c.plan.days if d.transportation} - {"unknown"}
         bad = rules.modes_conflict(modes)
         return [CheckResult(check="transport_conflict", status="fail" if bad else "pass", actual=sorted(modes),
                             message="self-driving cannot be combined with flights or taxis" if bad else "")]
@@ -290,7 +294,9 @@ class ReferenceValidator:
         for d in c.plan.days:
             t = d.transportation
             if t is not None:
-                if t.mode == "flight":
+                if t.mode == "unknown":
+                    missing.append(f"day{d.day}.transportation")  # cannot be priced
+                elif t.mode == "flight":
                     r = c.row(t.flight_id or "")
                     if r is None:
                         missing.append(f"day{d.day}.transportation")
@@ -377,9 +383,15 @@ class ReferenceValidator:
                 out.append(CheckResult(check="transportation", status="unknown", constraint_id=con.id,
                                        actual=con.value, message="unsupported transportation constraint"))
                 continue
+            legs = [d for d in c.plan.days if d.transportation]
             p = [CheckResult(check="transportation", status="fail", slot=f"day{d.day}.transportation",
                              constraint_id=con.id, actual=d.transportation.mode, expected=con.value)
-                 for d in c.plan.days if d.transportation and not rules.transport_allowed(con.value, d.transportation.mode)]
+                 for d in legs if d.transportation.mode != "unknown"
+                 and not rules.transport_allowed(con.value, d.transportation.mode)]
+            p += [CheckResult(check="transportation", status="unknown", slot=f"day{d.day}.transportation",
+                              constraint_id=con.id, actual="unknown", expected=con.value,
+                              message="transport mode unknown; cannot verify")
+                  for d in legs if d.transportation.mode == "unknown"]
             out += p or [CheckResult(check="transportation", status="pass", constraint_id=con.id)]
         return out
 
