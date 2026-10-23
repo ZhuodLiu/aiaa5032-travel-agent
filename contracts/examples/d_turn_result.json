@@ -148,6 +148,13 @@
       ],
       "pool_keys": [],
       "message": "cheapest plan within the candidates and scope costs 2260 > budget 1840"
+    },
+    "policy": {
+      "decisions": 9,
+      "llm": 0,
+      "illegal": 0,
+      "vetoed": 0,
+      "guarded": 0
     }
   }
 }

@@ -15,9 +15,12 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,14 +51,29 @@ class LLMResponse:
     raw: Any = field(default=None, repr=False)
 
     def json(self) -> Any:
-        """Parse a JSON object out of the reply, tolerating ```json fences."""
+        """Parse a JSON object out of the reply, tolerating ```json fences and
+        prose around the object."""
         s = self.text.strip()
         if s.startswith("```"):
             s = s.split("\n", 1)[1] if "\n" in s else s[3:]
             s = s.rsplit("```", 1)[0]
             if s.startswith("json"):
                 s = s[4:]
-        return json.loads(s)
+        try:
+            return json.loads(s)
+        except json.JSONDecodeError:
+            start, end = s.find("{"), s.rfind("}")
+            if start == -1 or end <= start:
+                raise
+            return json.loads(s[start : end + 1])
+
+
+THINK = re.compile(r"<think>.*?</think>", re.S)
+
+
+def strip_think(text: str) -> str:
+    """Qwen3-style models may prefix answers with a <think>...</think> block."""
+    return THINK.sub("", text).strip()
 
 
 class LLMClient:
@@ -76,6 +94,7 @@ class LLMClient:
         self.price = price_per_mtok
         self.temperature = temperature
         self.max_retries = max_retries
+        self.cache_salt = ""  # set per repeat so repeated runs do not replay the same cached answers
         self.stats = LLMStats()
         self._client = None
 
@@ -118,7 +137,7 @@ class LLMClient:
         usage = getattr(raw, "usage", None)
         pt = int(getattr(usage, "prompt_tokens", 0) or 0)
         ct = int(getattr(usage, "completion_tokens", 0) or 0)
-        text = raw.choices[0].message.content or ""
+        text = strip_think(raw.choices[0].message.content or "")
 
         self.stats.calls += 1
         self.stats.prompt_tokens += pt
@@ -139,7 +158,7 @@ class LLMClient:
         return self._client.chat.completions.create(**params)
 
     def _cache_key(self, params: dict[str, Any]) -> str:
-        blob = json.dumps(params, sort_keys=True, ensure_ascii=False).encode()
+        blob = json.dumps({**params, "salt": self.cache_salt}, sort_keys=True, ensure_ascii=False).encode()
         return hashlib.sha256(blob).hexdigest()
 
     def _cache_get(self, key: str) -> dict[str, Any] | None:
@@ -157,3 +176,27 @@ class LLMClient:
             return
         self.cache_dir.mkdir(parents=True, exist_ok=True)
         (self.cache_dir / f"{key}.json").write_text(json.dumps(payload, ensure_ascii=False))
+
+
+class ScriptedLLMClient(LLMClient):
+    """Test double with the real client's bookkeeping: replies come from a list
+    (consumed in order) or from a function of the messages. Never touches the
+    network or the disk cache. ``prompts`` records every request."""
+
+    def __init__(self, replies: list[str] | Callable[[list[dict[str, str]]], str], **kwargs: Any):
+        super().__init__(model="scripted", base_url="none", api_key="none", cache_dir=None, **kwargs)
+        self.replies = replies
+        self.prompts: list[list[dict[str, str]]] = []
+
+    def _call(self, params: dict[str, Any]) -> Any:
+        messages = params["messages"]
+        self.prompts.append(messages)
+        if callable(self.replies):
+            text = self.replies(messages)
+        elif self.replies:
+            text = self.replies.pop(0)
+        else:
+            raise RuntimeError("ScriptedLLMClient ran out of replies")
+        n_in = sum(len(m["content"]) for m in messages) // 4
+        return SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content=text))],
+                               usage=SimpleNamespace(prompt_tokens=n_in, completion_tokens=len(text) // 4))

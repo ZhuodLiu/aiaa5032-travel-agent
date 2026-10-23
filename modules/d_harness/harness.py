@@ -78,6 +78,7 @@ class HarnessState(TypedDict, total=False):
     action: NextAction | None
     turn_started: float
     result: TurnResult | None
+    decisions: list[dict[str, Any]]  # per-turn log of policy decisions (who chose, vetoes, guards)
 
 
 class Harness:
@@ -193,6 +194,7 @@ class Session:
         return {
             "turn": turn, "turn_started": time.time(), "spec": upd.spec, "delta": upd.delta, "budget": budget,
             "solve": None, "validation": None, "plan": None, "broad_done": False, "action": action, "result": None,
+            "decisions": [],
             "scope_level": initial_scope_level(accepted is not None, self.h.features),
             "history": [*s.get("history", []), {"role": "user", "text": s["user_message"]}],
         }
@@ -215,7 +217,8 @@ class Session:
         params = a.params if a is not None and a.action in ("call_c_solve", "call_c_repair") else {}
         base = s.get("plan") if params.get("base") == "current" else s.get("accepted_plan")
         level = 0 if base is None else int(params.get("level", s.get("scope_level", 0)))
-        scope = RepairScope(level=level, editable_slots=params.get("editable_slots"))
+        scope = RepairScope(level=level, editable_slots=params.get("editable_slots"),
+                            feedback=params.get("feedback", []))
         b = s["budget"].model_copy()
         b.tool_calls += 1
         if params.get("base") == "current":  # validation-driven repair
@@ -242,9 +245,29 @@ class Session:
             "has_prev": s.get("accepted_plan") is not None, "broad_done": s.get("broad_done", False),
             "planner_exact": self.h.c.capabilities.exact,
         }
-        action = self.h.policy.decide(view)
+        action = self._guard(self.h.policy.decide(view), b, s)
         self.tracer.event("decide", action=action, budget=b)
-        return {"action": action, "budget": b}
+        decision = {"action": action.action, **action.params.get("policy", {})}
+        if "guard" in action.params:
+            decision["guard"] = action.params["guard"]
+        return {"action": action, "budget": b, "decisions": [*s.get("decisions", []), decision]}
+
+    @staticmethod
+    def _guard(a: NextAction, b: BudgetState, s: HarnessState) -> NextAction:
+        """The global budget and basic sanity hold whatever the policy returns (principle P3)."""
+        why = None
+        if b.exhausted() is not None and a.action not in ("finish_success", "finish_failure", "clarify"):
+            why = f"budget exhausted ({b.exhausted()})"
+        elif a.action == "call_b_expand" and (b.expansions >= b.max_expansions or not a.params.get("targets")):
+            why = "no expansion available"
+        elif a.action == "call_c_repair" and a.params.get("base") == "current" and b.repair_rounds >= b.max_repair_rounds:
+            why = "no repair round left"
+        elif a.action == "finish_success" and s.get("plan") is None:
+            why = "no plan to return"
+        if why is None:
+            return a
+        return NextAction(action="finish_failure", reason=f"harness guard: {why} (policy chose {a.action})",
+                          params={"kind": "guard", "guard": why, "policy": a.params.get("policy", {})})
 
     def _expand(self, s: HarnessState) -> dict[str, Any]:
         params = s["action"].params  # type: ignore[union-attr]
@@ -271,24 +294,38 @@ class Session:
         st = self.h.llm.stats
         b.llm_calls, b.llm_tokens, b.llm_cost_usd = st.calls, st.prompt_tokens + st.completion_tokens, st.cost_usd
         accepted = s.get("accepted_plan")
+        decisions = s.get("decisions", [])
+        policy_stats = {
+            "decisions": len(decisions),
+            "llm": sum(d.get("by") == "llm" for d in decisions),
+            "illegal": sum(bool(d.get("illegal")) for d in decisions),
+            "vetoed": sum("vetoed" in d for d in decisions),
+            "guarded": sum("guard" in d for d in decisions),
+        }
         common = {"task_id": self.task_id, "turn": s["turn"], "spec": s.get("spec"), "budget": b,
                   "trace_path": str(self.tracer.path)}
         if a.action == "finish_success":
             plan, vr = s["plan"], s["validation"]
-            assert plan is not None and vr is not None
+            assert plan is not None and vr is not None, "the guard only lets finish_success through with a plan"
             changed = plan.changed_slots(accepted)
-            msg = f"Plan ready: total ${vr.recomputed_cost}."
+            if vr.verdict == "pass":
+                msg = f"Plan ready: total ${vr.recomputed_cost}."
+            else:  # released without passing validation (baseline without release gate, or an LLM policy)
+                msg = f"Plan returned without passing validation ({vr.verdict})."
             if accepted is not None:
                 msg += f" Changed {len(changed)} slot(s): {', '.join(changed) or 'none'}."
-            res = TurnResult(outcome="success", plan=plan, validation=vr, changed_slots=changed, message=msg, **common)
+            res = TurnResult(outcome="success", plan=plan, validation=vr, changed_slots=changed, message=msg, **common,
+                             extras={"released_unverified": vr.verdict != "pass", "policy": policy_stats})
             accepted = plan
         elif a.action == "clarify":
             res = TurnResult(outcome="clarify", questions=a.params.get("questions", []),
-                             message="I need a clarification before planning.", **common)
+                             message="I need a clarification before planning.", **common,
+                             extras={"policy": policy_stats})
         else:
+            extras = {k: v for k, v in a.params.items() if k in ("kind", "proved", "conflict", "scope_level",
+                                                                   "violated_slots", "guard")}
             res = TurnResult(outcome="failure", validation=s.get("validation"), message=a.reason, **common,
-                             extras={k: v for k, v in a.params.items() if k in ("kind", "proved", "conflict",
-                                                                                 "scope_level", "violated_slots")})
+                             extras={**extras, "policy": policy_stats})
         self.tracer.event("finish", outcome=res.outcome, message=res.message, changed_slots=res.changed_slots,
                           budget=b, extras=res.extras)
         return {"result": res, "accepted_plan": accepted, "budget": b,

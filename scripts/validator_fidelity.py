@@ -13,6 +13,7 @@ official side (nothing was checked), not disagreements about a rule.
 
     python scripts/validator_fidelity.py            # all 180 plans
     python scripts/validator_fidelity.py --days 3   # three-day tasks only
+    python scripts/validator_fidelity.py --validator llm_judge   # verdict agreement only; needs an LLM
 """
 
 from __future__ import annotations
@@ -25,13 +26,15 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from common.config import load_config
 from common.db import TravelDB
+from common.llm import LLMClient
 from common.official import official_check
 from contracts.interfaces import TaskContext
+from contracts.registry import build
 from contracts.schemas import CheckResult
 from mocks.oracle_constraints import OracleConstraintManager
 from modules.d_harness.official_parser import PlanParser
-from modules.d_harness.validator import ReferenceValidator
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "third_party" / "TravelPlanner" / "postprocess" / "example_evaluation.jsonl"
@@ -72,10 +75,13 @@ DESTINATION = [check("ext_destination")]  # the official evaluator checks the de
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=None, help="only tasks with this many days")
+    ap.add_argument("--validator", default="reference", help="reference | llm_judge (verdicts only)")
     args = ap.parse_args()
 
     db = TravelDB()
-    parser, validator, oracle = PlanParser(db), ReferenceValidator(db), OracleConstraintManager()
+    validator = build("validator", args.validator, db=db, llm=LLMClient.from_config(load_config("full").get("llm")))
+    parser, oracle = PlanParser(db), OracleConstraintManager()
+    per_category = args.validator == "reference"  # category mapping is defined for D's own checks
     rows = [json.loads(line) for line in (ROOT / "data" / "travelplanner" / "validation.jsonl").open()]
     examples = [json.loads(line) for line in EXAMPLES.open()]
 
@@ -100,6 +106,8 @@ def main() -> None:
                                                  for d in parsed.plan.days)
         report = validator.validate(spec, parsed.plan)
         overall[f"official_{'pass' if off['pass'] else 'fail'}__D_{report.verdict}"] += 1
+        if not per_category:
+            continue
 
         for part in ("commonsense", "hard"):
             for cat, (value, msg) in (off[part] or {}).items():
@@ -124,7 +132,7 @@ def main() -> None:
                 if not o_fail and not d_fail and d_unknown:
                     per_cat[cat]["official_vacuous_D_unknown"] += 1
 
-    out = ROOT / "runs" / f"{time.strftime('%Y%m%d-%H%M%S')}-fidelity{args.days or ''}"
+    out = ROOT / "runs" / f"{time.strftime('%Y%m%d-%H%M%S')}-fidelity{args.days or ''}-{args.validator}"
     out.mkdir(parents=True, exist_ok=True)
     (out / "disagreements.jsonl").write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in disagreements))
     (out / "summary.json").write_text(json.dumps({"overall": overall, "per_category": per_cat}, indent=2))
