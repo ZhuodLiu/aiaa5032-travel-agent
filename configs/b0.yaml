@@ -1,0 +1,19 @@
+# B0 (group proposal Table 8): TravelPlanner's direct prompt over the fixed candidates, one generation
+# per turn (a revision rewrites the whole plan), returned without a validation gate. Score with the
+# official evaluator / frozen dynamic rules, not with the runtime verdict.
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: llm_direct
+  validator: reference
+  policy: rules
+params:
+  retriever: {k: 20}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: false
+  broad_expansion: false
+  local_repair: false
+  min_change_objective: false
+  validation_feedback: false
+  release_gate: false

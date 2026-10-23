@@ -263,6 +263,8 @@ class RepairScope(Base):
     level: int = 0
     editable_slots: list[str] | None = None  # None => all unlocked slots
     frozen_slots: list[str] = Field(default_factory=list)
+    # validator evidence for this repair ("day2.lunch: unique_restaurants ..."), for planners that use it
+    feedback: list[str] = Field(default_factory=list)
 
 
 class Conflict(Base):

@@ -10,6 +10,8 @@ the same PR.
 - `TransportMode` gains `"unknown"` for external text plans whose transport
   names no sandbox mode (only `modules/d_harness/official_parser.py` emits it;
   planners must not). The validator reports such legs as not in the sandbox.
+- `RepairScope.feedback`: human-readable validator evidence for a
+  validation-driven repair (one line per failed check). Planners may ignore it.
 
 ## 0.1.0 — 2026-10-22
 

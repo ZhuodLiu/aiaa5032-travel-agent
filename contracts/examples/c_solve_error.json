@@ -10,7 +10,8 @@
   "scope": {
     "level": 0,
     "editable_slots": null,
-    "frozen_slots": []
+    "frozen_slots": [],
+    "feedback": []
   },
   "conflict": null,
   "solver_time_ms": 0,

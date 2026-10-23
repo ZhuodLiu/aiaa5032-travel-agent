@@ -36,12 +36,13 @@ DEFAULTS: dict[str, Any] = {
     },
     "params": {},
     "budget": {},
-    "features": {
+    "features": {  # keep in sync with modules/d_harness/policy.py DEFAULT_FEATURES
         "targeted_expansion": True,
         "broad_expansion": True,
         "local_repair": True,
         "min_change_objective": True,
         "validation_feedback": True,
+        "release_gate": True,
     },
     "llm": {},
 }

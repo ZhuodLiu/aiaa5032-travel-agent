@@ -8,6 +8,16 @@
 | `faults.py` | fault-injection operators with expected detections |
 | `official_format.py` | id-based plan -> TravelPlanner strings; spec -> official query row |
 | `official_parser.py` | TravelPlanner strings or "Day N:" text -> id-based plan, resolving names like the official evaluator |
+| `judge.py` | `validator:llm_judge`, the learned baseline for RQ-D1 (same rules and evidence as the validator) |
+| `baselines.py` | `planner:llm_direct`: TravelPlanner's direct prompt over fixed candidates (B0; B1 with validator feedback) |
+
+Policies (`policy.py`): `rules` (default), `llm` (the LLM picks from the full action menu; illegal choices
+are executed and counted) and `hybrid` (LLM proposals vetoed by `legal_actions`, rules decide instead).
+Whatever the policy returns, the harness guard enforces the global budget and never returns a missing plan.
+
+Configs: `full`, `b2`, `global_stable`, `fixed_workflow` (rule policy, mock modules); `b0`, `b1`
+(LLM direct planner, no release gate); `llm_policy`, `hybrid_policy` (RQ-D2). Compare two runs with
+`scripts/compare_runs.py` (paired bootstrap over tasks); `--repeats k` in `run_experiment.py` gives pass^k.
 
 ## Evidence so far
 
@@ -34,5 +44,5 @@ In addition, D reports *unknown* (never pass) for 8 category verdicts that the o
 passes vacuously or computes from partial data. The single plan the official evaluator accepts in
 that file is a vacuous pass: none of its three transport legs names a mode.
 
-Next: LLM judge baseline, LLM and hybrid policies, B0 direct-generation planner, repeats and paired
-statistics in the runner, counterfactual failure attribution via checkpoint forks.
+Next: run the LLM components against the team's model (`LLM_BASE_URL`, `LLM_MODEL`), held-out fault
+operators, counterfactual failure attribution via checkpoint forks, and a user simulator.

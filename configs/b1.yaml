@@ -1,0 +1,18 @@
+# B1 (optional baseline): B0 plus validator feedback; up to 3 regenerations that see the violations,
+# then the last plan is returned even if it still fails (no release gate).
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: llm_direct
+  validator: reference
+  policy: rules
+params:
+  retriever: {k: 20}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: false
+  broad_expansion: false
+  local_repair: false
+  min_change_objective: false
+  validation_feedback: true
+  release_gate: false

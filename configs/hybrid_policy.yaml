@@ -1,0 +1,19 @@
+# RQ-D2: same modules, budgets and features as full.yaml; only the orchestration policy changes
+# (policy:hybrid). Compare with full.yaml (policy:rules) on paired tasks.
+modules:
+  constraint_manager: oracle
+  retriever: fixed_topk
+  planner: greedy
+  validator: reference
+  policy: hybrid
+params:
+  retriever: {k: 20}
+  policy: {expansion_k: 10}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: true
+  broad_expansion: true
+  local_repair: true
+  min_change_objective: true
+  validation_feedback: true
+  release_gate: true
