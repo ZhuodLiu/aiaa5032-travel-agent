@@ -7,13 +7,32 @@
 | `policy.py` | rule-based next-action policy (proposal Table 5); feature flags give the baselines |
 | `faults.py` | fault-injection operators with expected detections |
 | `official_format.py` | id-based plan -> TravelPlanner strings; spec -> official query row |
+| `official_parser.py` | TravelPlanner strings or "Day N:" text -> id-based plan, resolving names like the official evaluator |
 
-Preliminary (dev split, 20 seed plans from the mock pipeline, `scripts/fault_injection.py`):
-the validator flags all 13 fault types with no false alarms on clean plans. The official
-evaluator misses wrong destinations (3-day), wrong flight dates, locked-item changes
-except by side effect, and unsupported hard constraints. These operators were written
-by the validator's author; held-out operators from another member are still needed.
+## Evidence so far
 
-Next: LLM and hybrid policies (`policy:llm`, `policy:hybrid`), counterfactual failure
-attribution via LangGraph checkpoint forks, an LLM-judge validator baseline, and a user
-simulator for clarification turns.
+**Fault injection** (`scripts/fault_injection.py`, 20 dev seed plans from the mock pipeline): the
+validator flags all 13 fault types with no false alarms on clean plans. The official evaluator
+misses wrong destinations (3-day trips), wrong flight dates, locked-item changes (except by side
+effect) and unsupported hard constraints. The operators were written by the validator's author;
+held-out operators from another member are still needed.
+
+**Fidelity on natural LLM plans** (`scripts/validator_fidelity.py`, the 180 plans in TravelPlanner's
+`example_evaluation.jsonl`, 161 non-empty): per official check category, D and the official evaluator
+agree on 95.7-100% of plans in 12 of 13 categories (82.6% for "current city"); on the 56 non-empty
+three-day plans every category agrees on at least 94.6%. All 45 disagreements are explained:
+
+| Cause | Plans | Who is right |
+|---|---|---|
+| Official string-format rules (transport text must repeat both city names; missing JSON keys; day-1 transport required even if the plan never leaves the origin) | 28 | format only |
+| Transport naming no sandbox mode ("Rental Car", "Cost: 55, from A to B"): the official evaluator neither checks nor prices it | 5 (+ the only plan it passes) | D |
+| Last attraction without a trailing ";" is ignored by the official parser (hallucinated or repeated entries slip through) | 3 | D |
+| Several legs in one transport string: only the first is checked and priced (one unchecked second flight departs before the first lands) | 4 | D |
+| Plan never leaves the origin / does not start there; the same restaurant written two ways | 3 | D |
+
+In addition, D reports *unknown* (never pass) for 8 category verdicts that the official evaluator
+passes vacuously or computes from partial data. The single plan the official evaluator accepts in
+that file is a vacuous pass: none of its three transport legs names a mode.
+
+Next: LLM judge baseline, LLM and hybrid policies, B0 direct-generation planner, repeats and paired
+statistics in the runner, counterfactual failure attribution via checkpoint forks.

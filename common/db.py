@@ -84,7 +84,10 @@ class TravelDB:
         return dict(row) if row else None
 
     def exists(self, entity_id: str) -> bool:
-        return self.get(entity_id) is not None
+        try:
+            return self.get(entity_id) is not None
+        except ValueError:  # malformed id, e.g. "-" or free text written by an LLM
+            return False
 
     def cities(self) -> dict[str, str]:
         """city -> state"""
@@ -178,6 +181,17 @@ class TravelDB:
                 f"Departure Time: {row['dep_time']}, Arrival Time: {row['arr_time']}"
             )
         return f"{row['name']}, {row['city']}"
+
+    def resolve(self, kind: str, name: str, city: str) -> str | None:
+        """Resolve "Name, City" the way the official evaluator does: the first
+        row (CSV order) in `city` whose name contains `name` as a substring."""
+        if kind == "flight":
+            return name if self.exists(name) else None
+        row = self.conn.execute(
+            f"SELECT id FROM {KIND_TABLE[kind]} WHERE city = ? AND instr(name, ?) > 0 ORDER BY rowid LIMIT 1",
+            (city, name),
+        ).fetchone()
+        return row["id"] if row else None
 
     def name_is_ambiguous(self, entity_id: str) -> bool:
         """True if the official evaluator's ``str.contains(name) & city`` lookup

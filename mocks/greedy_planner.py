@@ -134,7 +134,7 @@ class _World:
         return TravelDB.stay_cost(self.row(aid), self.people) if aid else 0
 
     def transport_cost(self, t: Transport | None) -> int:
-        if t is None:
+        if t is None or t.mode == "unknown":  # unknown legs are always repaired (see `bad`)
             return 0
         if t.mode == "flight":
             return TravelDB.flight_cost(self.row(t.flight_id), self.people)
@@ -343,7 +343,8 @@ class _World:
             if any(i in self.excluded for i in ids):
                 bad.add(s)
         bad |= {s for s in self.acc_slots if S.get(s) and not self.acc_ok(S[s])}
-        bad |= {s for s in (self.out_slot, self.back_slot) if S.get(s) and S[s].mode in self.forbidden}
+        bad |= {s for s in (self.out_slot, self.back_slot)
+                if S.get(s) and (S[s].mode in self.forbidden or S[s].mode == "unknown")}
         if rules.modes_conflict({S[s].mode for s in (self.out_slot, self.back_slot) if S.get(s)}):
             bad |= {self.out_slot, self.back_slot}
         missing = set(self.cuisines) - self.covered(S)

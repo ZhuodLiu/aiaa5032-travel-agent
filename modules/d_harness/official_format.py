@@ -19,6 +19,8 @@ def _transport(t: Transport | None, db: TravelDB) -> str:
         return "-"
     if t.mode == "flight":
         return db.official_string(t.flight_id or "") or "-"
+    if t.mode == "unknown":
+        return f"Unknown transport, from {t.origin} to {t.dest}"
     leg = db.ground(t.origin, t.dest)
     label = "Self-driving" if t.mode == "self-driving" else "Taxi"
     if leg is None or not leg.feasible:
