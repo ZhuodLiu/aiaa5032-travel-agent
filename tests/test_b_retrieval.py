@@ -1,8 +1,9 @@
 from common.config import load_config
 from common.trace import read_trace
-from contracts.schemas import Constraint, ExpansionTarget
+from contracts.schemas import BudgetState, Conflict, Constraint, ExpansionTarget, SolveResult
 from modules.b_retrieval import CandidateRetriever
 from modules.d_harness import Harness
+from modules.d_harness.retrieval_policy import RetrievalComparisonPolicy
 
 
 def test_budget_cut_expands_restaurants_and_keeps_hotel(mini_db, task, tmp_path):
@@ -93,3 +94,41 @@ def test_price_hint_limits_additions_without_marking_pool_exhausted(mini_db, spe
     assert "restaurant_3" not in finished.pools[key].ids
     assert len(finished.pools[key].ids) == finished.pools[key].total_matching == 5
     assert finished.pools[key].exhausted
+
+
+def test_rank_page_continues_initial_cuisine_order(mini_db, spec):
+    spec.constraints.append(Constraint(id="cuisines", type="cuisine", value=["Mexican", "Italian"]))
+    retriever = CandidateRetriever(mini_db)
+    initial = retriever.retrieve(spec, k=1)
+    key = "restaurant:Beta"
+    rank_page = ExpansionTarget(pool_key=key, reason="round robin", hint={"order": "rank"}, k=1)
+    price_page = ExpansionTarget(pool_key=key, reason="budget", hint={"order": "price"}, k=1)
+
+    assert initial.pools[key].ids == ["restaurant_5"]
+    assert retriever.expand(spec, initial, [rank_page]).expansions[-1].added_ids == ["restaurant_2"]
+    assert retriever.expand(spec, initial, [price_page]).expansions[-1].added_ids == ["restaurant_4"]
+
+
+def test_comparison_policy_rotates_and_respects_round_limit(mini_db, spec):
+    retriever = CandidateRetriever(mini_db)
+    key = "restaurant:Beta"
+    solve = SolveResult(task_id=spec.task_id, status="infeasible", conflict=Conflict(message="budget", pool_keys=[key]))
+    state = {"candidates": retriever.retrieve(spec, k=1), "solve": solve, "budget": BudgetState(max_expansions=3)}
+    options = {"page_size": 1, "pages_per_round": 2}
+    targeted = RetrievalComparisonPolicy(strategy="targeted", **options)
+    broad = RetrievalComparisonPolicy(strategy="broad", **options)
+    fixed = RetrievalComparisonPolicy(strategy="fixed", **options)
+
+    assert fixed.decide(state).action == "finish_failure"
+    assert [target["pool_key"] for target in targeted.decide(state).params["targets"]] == [key, key]
+    first = [ExpansionTarget(**target) for target in broad.decide(state).params["targets"]]
+    assert [target.pool_key for target in first] == ["flight:out", key]
+    assert all(target.k == 1 and target.hint == {"order": "rank"} for target in first)
+
+    state["candidates"] = retriever.expand(spec, state["candidates"], first)
+    state["budget"].expansions = 1
+    assert [target["pool_key"] for target in broad.decide(state).params["targets"]] == [
+        "attraction:Beta", "accommodation:Beta",
+    ]
+    state["budget"].expansions = 3
+    assert targeted.decide(state).action == broad.decide(state).action == "finish_failure"

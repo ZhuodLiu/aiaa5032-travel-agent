@@ -84,7 +84,14 @@ class CandidateRetriever:
                     unseen = [row for row in unseen if row[price_column] <= max_price]
                 if target.hint.get("order", "price") == "price":
                     unseen.sort(key=itemgetter(price_column, "id"))
-            added = [row["id"] for row in unseen[: max(0, target.k)]]
+            if target.hint.get("order") == "rank":
+                rows = eligible[target.pool_key]
+                unseen_ids = {row["id"] for row in unseen}
+                ranked = _initial_ids(spec, pool.kind, rows, len(rows))
+                ordered = [entity_id for entity_id in ranked if entity_id in unseen_ids]
+            else:
+                ordered = [row["id"] for row in unseen]
+            added = ordered[: max(0, target.k)]
             pool.ids.extend(added)
             pool.exhausted = len(pool.ids) == pool.total_matching
             out.expansions.append(ExpansionRecord(target=target, added_ids=added, exhausted=pool.exhausted))

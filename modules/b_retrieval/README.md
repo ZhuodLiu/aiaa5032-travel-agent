@@ -31,3 +31,22 @@ Coverage counts the full eligible pool. When the harness carries candidates
 across a constraint revision, expansion rechecks their eligibility.
 
 Run the mini-database checks with `pytest tests/test_b_retrieval.py`.
+
+## Dev retrieval comparison
+
+Run `.venv/bin/python scripts/run_retrieval_comparison.py --limit 10 --official`.
+The runner compares fixed candidates, targeted price-first expansion, and
+broad round-robin expansion in the initial ranking order. It replays each
+revision from the same validated pre-turn plan and candidate state. Revisions
+without a validated shared pre-turn plan are listed separately. The planner
+can edit every unlocked slot in each arm.
+
+The default limit per turn is three expansion rounds. Each round may use two
+logical query pages of one pool and at most five new records each. Empty pages
+count toward the six-page limit. The runner checks the common initial
+candidate lists and the page limits against each trace. Query pages describe
+the retrieval policy's requests. The local SQLite reader can reuse a pool
+scan across pages.
+
+Results, exact configs, and traces are saved under `runs/`. Use `--k 3` to
+repeat the comparison with smaller initial pools.

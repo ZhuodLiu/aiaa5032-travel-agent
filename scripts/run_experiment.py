@@ -53,6 +53,15 @@ def turn_record(res: Any, turn_text: str, repeat: int) -> dict[str, Any]:
     }
 
 
+def official_record(off: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "official_pass": off["pass"],
+        "official_failed": sorted(
+            key for part in ("commonsense", "hard") for key, value in (off[part] or {}).items() if value[0] is False
+        ) + ([off["error"]] if off["error"] else []),
+    }
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", default="full")
@@ -88,10 +97,7 @@ def main() -> None:
             rec["level"] = t["level"]
             if official_check is not None:
                 off = official_check(row, to_official(res.plan, db) if res.plan else [])
-                rec["official_pass"] = off["pass"]
-                rec["official_failed"] = sorted(
-                    k for part in ("commonsense", "hard") for k, v in (off[part] or {}).items() if v[0] is False
-                ) + ([off["error"]] if off["error"] else [])
+                rec.update(official_record(off))
             records.append(rec)
             for turn in scenarios.get(t["task_id"], []):
                 res_t = session.handle_turn(turn["text"], meta={"revision": turn["ops"]})
