@@ -28,13 +28,16 @@ class CandidateRetriever:
     def __init__(self, db: TravelDB, **_: Any):
         self.db = db
 
+    def _rank_ids(self, spec: RequestSpec, kind: EntityKind, rows: list[dict[str, Any]], k: int) -> list[str]:
+        return _initial_ids(spec, kind, rows, k)
+
     def retrieve(self, spec: RequestSpec, k: int) -> CandidateSet:
         keys = _pool_keys(spec)
         locked = _locked_ids(spec)
         pools = {}
         for key in keys:
             pool, rows = self._eligible_pool(spec, key)
-            ids = _initial_ids(spec, pool.kind, rows, max(0, k))
+            ids = self._rank_ids(spec, pool.kind, rows, max(0, k))
             _set_ids(pool, ids, rows, locked)
             pools[key] = pool
         return CandidateSet(
@@ -87,7 +90,7 @@ class CandidateRetriever:
             if target.hint.get("order") == "rank":
                 rows = eligible[target.pool_key]
                 unseen_ids = {row["id"] for row in unseen}
-                ranked = _initial_ids(spec, pool.kind, rows, len(rows))
+                ranked = self._rank_ids(spec, pool.kind, rows, len(rows))
                 ordered = [entity_id for entity_id in ranked if entity_id in unseen_ids]
             else:
                 ordered = [row["id"] for row in unseen]

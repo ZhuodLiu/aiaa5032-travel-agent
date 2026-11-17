@@ -50,3 +50,33 @@ scan across pages.
 
 Results, exact configs, and traces are saved under `runs/`. Use `--k 3` to
 repeat the comparison with smaller initial pools.
+
+The expanded dev revision file contains two edits for each of the first ten
+dev tasks. Use `--scenarios data/splits/revisions_dev.json` with the comparison
+runner to exercise the ten scenarios.
+
+## Initial ranking ablation
+
+The diverse retriever interleaves two baseline selections, one lower-cost
+selection, and one selection that covers an unseen attribute. The attributes
+come from cuisines, room types, and departure-time bands. Attractions use
+the baseline order. Hotel costs use the nightly cost for the whole party.
+
+```bash
+.venv/bin/python scripts/run_full_candidate_precheck.py --limit 20 --out runs/dev-full-candidates.json
+.venv/bin/python scripts/run_ranking_ablation.py --reference runs/dev-full-candidates.json
+```
+
+The precheck uses an independent offline Z3 model. The ablation compares the
+rankings at k=10, 20 and 40 with both kinds of expansion disabled. The report
+includes passes against both validators, preservation among verified
+full-candidate tasks, and B's SELECTs, rows read, and delivered candidates.
+
+The provisional integration setting uses the baseline ranking at k=10 and
+the same budget of six logical pages and thirty added records per turn.
+Reproduce the expanded dev comparison with:
+
+```bash
+.venv/bin/python scripts/run_retrieval_comparison.py --config b_retrieval_dev_review \
+  --scenarios data/splits/revisions_dev.json --official
+```

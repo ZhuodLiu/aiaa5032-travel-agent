@@ -1,0 +1,10 @@
+# Initial ranking ablation. Hold the solver and retrieval budget fixed across arms.
+modules:
+  retriever: retrieval_diverse
+params:
+  retriever: {k: 20}
+budget:
+  solver_time_limit_s: 15
+features:
+  targeted_expansion: false
+  broad_expansion: false

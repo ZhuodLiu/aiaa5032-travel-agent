@@ -1,7 +1,7 @@
 from common.config import load_config
 from common.trace import read_trace
 from contracts.schemas import BudgetState, Conflict, Constraint, ExpansionTarget, SolveResult
-from modules.b_retrieval import CandidateRetriever
+from modules.b_retrieval import CandidateRetriever, DiverseCandidateRetriever
 from modules.d_harness import Harness
 from modules.d_harness.retrieval_policy import RetrievalComparisonPolicy
 
@@ -107,6 +107,21 @@ def test_rank_page_continues_initial_cuisine_order(mini_db, spec):
     assert initial.pools[key].ids == ["restaurant_5"]
     assert retriever.expand(spec, initial, [rank_page]).expansions[-1].added_ids == ["restaurant_2"]
     assert retriever.expand(spec, initial, [price_page]).expansions[-1].added_ids == ["restaurant_4"]
+
+
+def test_diverse_ranking_mixes_cost_and_coverage_at_equal_k(mini_db, spec):
+    key = "restaurant:Beta"
+    baseline = CandidateRetriever(mini_db).retrieve(spec, k=4).pools[key]
+    retriever = DiverseCandidateRetriever(mini_db)
+    candidates = retriever.retrieve(spec, k=4)
+    diverse = candidates.pools[key]
+
+    assert baseline.ids == ["restaurant_3", "restaurant_2", "restaurant_0", "restaurant_5"]
+    assert diverse.ids == ["restaurant_3", "restaurant_2", "restaurant_4", "restaurant_5"]
+    assert diverse.total_matching == baseline.total_matching == 6
+    page = ExpansionTarget(pool_key=key, reason="round robin", hint={"order": "rank"}, k=2)
+    full_pool = retriever.retrieve(spec, k=6).pools[key]
+    assert retriever.expand(spec, candidates, [page]).pools[key] == full_pool
 
 
 def test_comparison_policy_rotates_and_respects_round_limit(mini_db, spec):
