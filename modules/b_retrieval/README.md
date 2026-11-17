@@ -19,3 +19,15 @@ Implement `Retriever.retrieve(spec, k)` and `Retriever.expand(spec, candidates, 
 * Examples: `contracts/examples/b_candidates*.json`. Mock to replace: `mocks/topk_retriever.py`.
 
 Register with `@register("retriever", "<name>")`. See CONTRIBUTING.md.
+
+The `b_retrieval_mvp` config selects the `retrieval_mvp` implementation. Initial
+pools use departure time for flights, rating for restaurants and accommodations,
+and entity ID for attractions. Restaurant selection reserves places within `k`
+for required cuisines. Eligible locked entities are included in addition to `k`.
+
+Expansion adds unseen IDs to the requested pools, cheapest first by default.
+A numeric `max_price` hint limits that expansion page in the record's price units.
+Coverage counts the full eligible pool. When the harness carries candidates
+across a constraint revision, expansion rechecks their eligibility.
+
+Run the mini-database checks with `pytest tests/test_b_retrieval.py`.
