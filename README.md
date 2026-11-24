@@ -8,7 +8,7 @@ conclusion reaches.
 
 | Module | Owner | Package | Status |
 |---|---|---|---|
-| A Dynamic constraint management | A | `modules/a_constraints/` | mock: `mocks/oracle_constraints.py` |
+| A Dynamic constraint management | A | `modules/a_constraints/` | `incremental` (LLM ops + validated update), `full_history` (baseline), `rules`; dialogue set + eval in `scripts/a_*` |
 | B Candidate retrieval & expansion | B | `modules/b_retrieval/` | mock: `mocks/topk_retriever.py` |
 | C Formal planning & repair (Z3) | C | `modules/c_planner/` | mock: `mocks/greedy_planner.py` |
 | D Validation & orchestration harness | D | `modules/d_harness/` | validator, policy, LangGraph harness, fault injection |

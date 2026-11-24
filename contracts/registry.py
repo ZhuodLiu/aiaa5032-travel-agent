@@ -53,7 +53,7 @@ def available(kind: str) -> list[str]:
 
 # Modules that register implementations on import. Add your module's package
 # here (one line) so configs can refer to it by short name.
-_PACKAGES = ["mocks", "modules.d_harness"]
+_PACKAGES = ["mocks", "modules.d_harness", "modules.a_constraints"]
 _loaded = False
 
 
