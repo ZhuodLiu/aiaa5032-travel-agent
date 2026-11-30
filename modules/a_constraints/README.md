@@ -9,10 +9,11 @@ correct across turns. It implements `ConstraintManager.update(user_message, prev
 | registry name | config | method |
 |---|---|---|
 | `incremental` | `configs/a_incremental.yaml` | **Proposed method.** The LLM proposes *ops* for this turn only; the deterministic update layer validates and applies them. |
+| `incremental` (`semantic_checks: false`) | `configs/a_incremental_nosem.yaml` | **Ablation.** Same incremental LLM ops and schema validation (`ops.py`), with semantic update checks (provenance, lock/exclusion/trip conflicts, missing-id rejection, forced unsupported clarification) disabled. |
 | `full_history` | `configs/a_full_history.yaml` | **Baseline.** The LLM reconstructs the complete state from the whole dialogue every turn. The reconstruction is diffed against the previous state and goes through the *same* update layer, so both methods share schema, vocabulary and validation. |
 | `rules` | `configs/a_rules.yaml` | Pattern-based parser, no LLM. A reference point, a zero-cost fallback for demos/CI, and a sanity check on the dialogue set. |
 
-The three configs are `full.yaml` with only `constraint_manager` swapped.
+The configs are `full.yaml` with only `constraint_manager` (and its params) swapped.
 
 ## How a turn is processed
 
@@ -76,8 +77,9 @@ made from an itinerary slot) where they apply.
 
 `require_source` (true), `unsupported_policy` (`clarify` | `record`), `trip_from_task` (false),
 `max_retries` (1, the same for both LLM methods), `history_window` (6 messages of context for
-`incremental`). The LLM client comes from the config's `llm:` block (`common/llm.py`, cached,
-temperature 0).
+`incremental`), `semantic_checks` (true; set `false` for the schema-only ablation in
+`configs/a_incremental_nosem.yaml`). The LLM client comes from the config's `llm:` block
+(`common/llm.py`, cached, temperature 0).
 
 ## Evaluation (proposal A §4)
 
@@ -94,8 +96,11 @@ is the same data in the `run_experiment.py --scenarios` format.
 python scripts/a_make_dialogues.py                                  # rebuild (needs data/travelplanner/validation.jsonl)
 python scripts/a_eval_constraints.py --cm incremental  --split dev  # rollout: own predicted state
 python scripts/a_eval_constraints.py --cm full_history --split dev
-python scripts/a_eval_constraints.py --cm incremental  --split dev --mode teacher_forced   # gold previous state
-python scripts/a_eval_constraints.py --compare runs/a_eval/<run A> runs/a_eval/<run B>     # paired bootstrap
+python scripts/a_eval_constraints.py --cm incremental  --config a_incremental_nosem --split dev  # semantic-check ablation
+python scripts/a_eval_constraints.py --cm incremental  --split dev --mode teacher_forced         # gold previous state
+python scripts/a_eval_constraints.py --compare runs/a_eval/<run A> runs/a_eval/<run B>           # paired bootstrap
+python scripts/a_demo.py --cm incremental --export results/20261130-a_demo-transcript.md         # reproducible 6-turn demo
+python scripts/a_plot_results.py                                                                 # SVG figures + tables
 ```
 
 **Metrics** (`evaluation.py`): states are compared as sets of normalised tuples (ids and wording
@@ -106,30 +111,36 @@ additions and removals, clarification precision and recall, accuracy by revision
 (LLM calls, tokens, latency, retried turns). `--compare` gives the paired difference with a 95% CI
 from resampling dialogues.
 
-**Results so far (dev only).**
+**Formal results (`deepseek-flash`, `temperature=0.0`, frozen `PROMPT_VERSION="a-2026-11-30"`).**
 
-* `rules`, rollout and teacher-forced: field F1 1.00, exact state accuracy 1.00 on 60 turns.
-* `rules` on the initial request alone, over all 60 single-city validation queries: 59/60 frames and
-  constraints match the gold labels. The miss is validation-123, which never says how many people are
-  going (the gold label says 2); the parser asks instead of guessing.
+Prompts were tuned on `dev` (20 dialogues / 60 turns) and frozen before running held-out `eval` (40 dialogues / 120 turns). Archived summaries and paired bootstrap statistics live in `results/20261130-a_*.json`.
 
-These numbers are **optimistic**. The revision turns are templated, and the rule patterns were
-developed on the dev dialogues. The initial-request patterns were developed looking at all 60
-queries, eval included. The `rules` number is a check that the pipeline works, not a research
-result.
+On `dev` (60 turns, frozen prompt):
+* `incremental` (rollout & teacher-forced): Field F1 `1.0000`, exact state accuracy `1.0000` (60/60), `1825.5` tok/turn, `1.93 s`/turn, `0` retries.
+* `full_history` (rollout): Field F1 `1.0000`, exact state accuracy `0.9833` (59/60), `2899.9` tok/turn, `10.28 s`/turn, `2` retries.
+* `a_incremental_nosem` (ablation, rollout): Field F1 `0.9978`, exact state accuracy `0.9333` (56/60), clarification recall `0.4286`.
 
-The LLM methods have unit tests with scripted replies (retry on hallucinated source spans, fallback,
-full-history binding of earlier exclusions) but have **not yet been run against a real model**.
-That is the next step: set `llm:` in `configs/a_incremental.yaml` / `a_full_history.yaml` (e.g.
-`LLM_MODEL=qwen3:8b`, see the repo README), run both on dev, freeze `PROMPT_VERSION`, then run eval
-in the formal window.
+On held-out `eval` (40 dialogues / 120 turns, frozen prompt):
+
+| Config / mode | Run ID | Exact Acc | Dialogues All OK | Field F1 (Rev F1) | Omission | Clarify R | Tok/turn | Latency/turn |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `a_incremental` (rollout) | `20261130-181518-incremental-eval-rollout` | **0.9750** | **0.9500** | 0.9890 (**0.9945**) | 0.0126 | **1.0000** | **1873.0** | **1.95 s** |
+| `a_incremental` (teacher-forced) | `20261130-181935-incremental-eval-teacher_forced` | **0.9833** | **0.9500** | **0.9928** (**1.0000**) | **0.0000** | **1.0000** | *(cached)* | *(cached)* |
+| `a_full_history` (rollout) | `20261130-181534-full_history-eval-rollout` | 0.9333 | 0.9000 | **0.9934** (0.9937) | **0.0072** | **1.0000** | 2962.9 | 10.12 s |
+| `a_incremental_nosem` (ablation) | `20261130-181956-incremental-eval-rollout` | 0.9167 | 0.7750 | 0.9868 (0.9913) | 0.0126 | 0.5000 | *(cached)* | *(cached)* |
+| `a_rules` (no-LLM reference) | `20261130-181506-rules-eval-rollout` | 0.9583 | 0.9500 | 0.9906 (0.9897) | 0.0162 | 1.0000 | 0 | 0.0006 s |
+
+Paired bootstrap (over 40 base dialogues, `results/20261130-a_comparisons-eval.json`):
+* `incremental` vs `full_history`: exact accuracy `+0.0417` (`95% CI [0.0000, 0.1000]`, `5` vs `0` disagreed turns), `36.8%` fewer tokens/turn, `5.18×` lower latency, `0` vs `3` retries.
+* `incremental` vs `a_incremental_nosem`: exact accuracy `+0.0583` (`95% CI [0.0250, 0.1000]`, `7` vs `0` disagreed turns); disabling semantic checks drops `conflict` (4/4 -> 0/4) and `unsupported` (3/3 -> 0/3) to 0%.
+* `incremental` rollout vs teacher-forced: `-0.0083` (`1` propagated turn on `validation-123` turn 1); teacher-forced achieves `80/80` (`100%`) across all held-out revision turns. Both turn-0 misses (`validation-019`, `validation-123`) are TravelPlanner queries that omit `people_number`, where `incremental` asks instead of guessing.
 
 ## Known limitations / to do
 
-* The revision texts are template paraphrases. Before freezing the eval set, a teammate should
-  cross-check the labels, and we should add hand-written paraphrases (proposal A §4.1).
+* The revision texts are template paraphrases. Before final submission, a teammate should
+  cross-check the labels, and we can add hand-written paraphrases (proposal A §4.1).
 * The itineraries in the dialogue set are synthetic, so A's reference resolution is tested on slot
   values, not on entity names. In live use, `incremental` shows entity names from `db` when
   available.
-* Optional ablation from the proposal (keep schema checks, drop the semantic checks) is not
-  implemented yet. It would be a `params` flag on the update layer.
+* If the team freezes a different shared model tag for end-to-end experiments, re-run the same
+  eval commands under that model tag for cross-module consistency.

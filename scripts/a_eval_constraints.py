@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -37,6 +38,19 @@ from modules.a_constraints.prompts import PROMPT_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 DIALOGUES = ROOT / "data" / "a_dialogues"
+
+
+def _load_dotenv(path: Path) -> None:
+    if not path.is_file():
+        return
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and v:
+            os.environ.setdefault(k, v)
 
 
 def gold_specs(d: dict[str, Any]) -> list[RequestSpec]:
@@ -124,6 +138,7 @@ def main() -> None:
         compare(*args.compare)
         return
 
+    _load_dotenv(ROOT / ".env")
     cfg = load_config(args.config)
     params = {**cfg.get("params", {}).get("constraint_manager", {}), **json.loads(args.params)}
     llm = LLMClient.from_config(cfg.get("llm"))

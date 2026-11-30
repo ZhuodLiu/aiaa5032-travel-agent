@@ -1,0 +1,134 @@
+{
+  "incremental_vs_full_history": {
+    "a": "20261130-181518-incremental-eval-rollout",
+    "b": "20261130-181534-full_history-eval-rollout",
+    "exact": {
+      "metric": "exact",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": 0.0417,
+      "ci95": [
+        0.0,
+        0.1
+      ],
+      "a_only_correct": 5,
+      "b_only_correct": 0
+    },
+    "state_match": {
+      "metric": "state_match",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": 0.025,
+      "ci95": [
+        -0.0167,
+        0.0833
+      ],
+      "a_only_correct": 4,
+      "b_only_correct": 1
+    },
+    "omission_rate": [
+      0.0126,
+      0.0072
+    ],
+    "field_f1": [
+      0.989,
+      0.9934
+    ],
+    "tokens_per_turn": [
+      1873.0,
+      2962.9
+    ],
+    "latency_s_per_turn": [
+      1.9548,
+      10.1164
+    ]
+  },
+  "incremental_vs_nosem": {
+    "a": "20261130-181518-incremental-eval-rollout",
+    "b": "20261130-181956-incremental-eval-rollout",
+    "exact": {
+      "metric": "exact",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": 0.0583,
+      "ci95": [
+        0.025,
+        0.1
+      ],
+      "a_only_correct": 7,
+      "b_only_correct": 0
+    },
+    "state_match": {
+      "metric": "state_match",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": 0.0333,
+      "ci95": [
+        0.0083,
+        0.0667
+      ],
+      "a_only_correct": 4,
+      "b_only_correct": 0
+    },
+    "omission_rate": [
+      0.0126,
+      0.0126
+    ],
+    "field_f1": [
+      0.989,
+      0.9868
+    ],
+    "tokens_per_turn": [
+      1873.0,
+      47.4
+    ],
+    "latency_s_per_turn": [
+      1.9548,
+      0.0407
+    ]
+  },
+  "rollout_vs_teacher_forced": {
+    "a": "20261130-181518-incremental-eval-rollout",
+    "b": "20261130-181935-incremental-eval-teacher_forced",
+    "exact": {
+      "metric": "exact",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": -0.0083,
+      "ci95": [
+        -0.025,
+        0.0
+      ],
+      "a_only_correct": 0,
+      "b_only_correct": 1
+    },
+    "state_match": {
+      "metric": "state_match",
+      "n_dialogues": 40,
+      "n_turns": 120,
+      "diff": -0.0083,
+      "ci95": [
+        -0.025,
+        0.0
+      ],
+      "a_only_correct": 0,
+      "b_only_correct": 1
+    },
+    "omission_rate": [
+      0.0126,
+      0.0
+    ],
+    "field_f1": [
+      0.989,
+      0.9928
+    ],
+    "tokens_per_turn": [
+      1873.0,
+      328.8
+    ],
+    "latency_s_per_turn": [
+      1.9548,
+      0.219
+    ]
+  }
+}

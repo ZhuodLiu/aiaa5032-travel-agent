@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="340" viewBox="0 0 820 340">
+  <title>Efficiency vs Accuracy: Incremental vs Full-History</title>
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font: 700 17px 'Segoe UI', Arial, sans-serif; fill: #1a202c; }
+    .subtitle { font: 400 12px 'Segoe UI', Arial, sans-serif; fill: #4a5568; }
+    .axis { stroke: #cbd5e0; stroke-width: 1; }
+    .grid { stroke: #edf2f7; stroke-width: 1; }
+    .tick { font: 400 11px 'Segoe UI', Arial, sans-serif; fill: #4a5568; }
+    .label { font: 600 11.5px 'Segoe UI', Arial, sans-serif; fill: #2d3748; }
+    .val { font: 600 10.5px 'Segoe UI', Arial, sans-serif; fill: #1a202c; }
+    .legend { font: 500 11.5px 'Segoe UI', Arial, sans-serif; fill: #2d3748; }
+    .note { font: 400 10.5px 'Segoe UI', Arial, sans-serif; fill: #718096; }
+  </style>
+  <rect class="bg" width="820" height="340" rx="6"/>
+  <text x="30" y="32" class="title">Execution Cost &amp; Accuracy Comparison (Held-out Eval, 120 Turns)</text>
+  <text x="30" y="52" class="subtitle">Incremental uses 36.8% fewer tokens/turn, runs 5.18x faster, requires 0 vs 3 retries, and gains +4.17 pp exact accuracy.</text>
+  <text x="205.0" y="82" text-anchor="middle" class="label">Tokens per Turn (lower is better)</text>
+  <line x1="30" y1="275" x2="380" y2="275" class="axis"/>
+  <rect x="85" y="178.7" width="90" height="96.3" rx="4" fill="#2563eb"/>
+  <text x="130.0" y="170.7" text-anchor="middle" class="val">1873</text>
+  <text x="130.0" y="295" text-anchor="middle" class="label">Incremental</text>
+  <rect x="235" y="122.6" width="90" height="152.4" rx="4" fill="#7c3aed"/>
+  <text x="280.0" y="114.6" text-anchor="middle" class="val">2963</text>
+  <text x="280.0" y="295" text-anchor="middle" class="label">Full-History</text>
+  <text x="605.0" y="82" text-anchor="middle" class="label">Latency per Turn in Seconds (lower is better)</text>
+  <line x1="430" y1="275" x2="780" y2="275" class="axis"/>
+  <rect x="485" y="245.7" width="90" height="29.3" rx="4" fill="#2563eb"/>
+  <text x="530.0" y="237.7" text-anchor="middle" class="val">1.95 s</text>
+  <text x="530.0" y="295" text-anchor="middle" class="label">Incremental</text>
+  <rect x="635" y="123.3" width="90" height="151.7" rx="4" fill="#7c3aed"/>
+  <text x="680.0" y="115.3" text-anchor="middle" class="val">10.12 s</text>
+  <text x="680.0" y="295" text-anchor="middle" class="label">Full-History</text>
+  <text x="30" y="324" class="note">Both methods use identical deepseek-flash (T=0.0), shared update validation layer, and max_retries=1 (zero cached calls during cold eval).</text>
+</svg>

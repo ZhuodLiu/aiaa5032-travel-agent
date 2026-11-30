@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-PROMPT_VERSION = "a-2026-11-24"
+PROMPT_VERSION = "a-2026-11-30"
 
 _VOCAB = """Supported constraint values (use exactly these spellings):
 - house_rule: "smoking" | "parties" | "children under 10" | "visitors" | "pets"   (the accommodation must ALLOW it)
@@ -21,12 +21,17 @@ _RULES = """Rules:
 2. Every op except clarify/noop must have "source": the exact words from the user's message it is based on
    (copy them verbatim).
 3. Relative budget changes use scale_budget / adjust_budget; never compute the new amount yourself.
-4. If the request is vague (e.g. "a bit cheaper" without an amount), refers to something you cannot find in
-   the itinerary, or is contradictory, emit a single clarify op with a short question instead of guessing.
+4. If the request is vague (e.g. "a bit cheaper" without an amount, or an ambiguous pronoun such as "that one"
+   or "it" when no specific item is named), refers to something you cannot find in the itinerary, or is
+   contradictory, emit a single clarify op with a short question instead of guessing.
 5. A requirement that none of the supported values can express (pool, wifi, vegetarian, ratings, ...) is an
    "unsupported" op; never map it to a different constraint.
 6. Locks and exclusions need the user's explicit words ("keep the hotel", "replace the lunch on day 2").
-   "Keep the hotel" means lock with field "accommodation" (all nights). Releasing a lock is unlock.
+   "Keep the hotel" means lock with field "accommodation" (all nights). Releasing a lock requires explicit
+   words ("unlock", "remove the lock"); NEVER silently unlock or drop an active lock just because the user
+   asks to replace a locked item — emit the requested exclusion without unlocking so the conflict is caught
+   (or clarify the conflict). Phrases like "looks good" or "everything else stays the same" mean no change
+   (noop), NOT locking all slots.
 7. In the first request, requirements phrased as preferences ("we prefer entire rooms", "we'd like Chinese
    food") are hard constraints, as in TravelPlanner.
 8. If the input contains "given_trip", the trip frame is already known: do not emit set_trip and do not ask

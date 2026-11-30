@@ -1,0 +1,21 @@
+# Module A ablation (proposal A §4.2): incremental ops with schema checks kept
+# and semantic update checks disabled (no provenance check, no lock/exclusion
+# conflict checks, no missing-id rejection, no forced unsupported clarification).
+modules:
+  constraint_manager: incremental
+  retriever: fixed_topk
+  planner: greedy
+  validator: reference
+  policy: rules
+params:
+  constraint_manager: {require_source: true, unsupported_policy: clarify, trip_from_task: false, max_retries: 1, semantic_checks: false}
+  retriever: {k: 20}
+  policy: {expansion_k: 10}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: true
+  broad_expansion: true
+  local_repair: true
+  min_change_objective: true
+  validation_feedback: true
+llm: {temperature: 0.0}

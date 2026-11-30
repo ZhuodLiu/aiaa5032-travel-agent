@@ -389,3 +389,34 @@ def test_dev_gold_replays_through_oracle():
 
 def test_tripframe_placeholder_is_valid():
     TripFrame(org="", dest="", days=0, dates=[], people_number=0)
+
+
+def test_semantic_checks_ablation_bypasses_conflict_and_provenance(spec, plan):
+    # Lock the hotel first
+    locked = apply_ops(spec, [{"op": "lock", "field": "accommodation", "source": "keep"}],
+                       message="keep the hotel", ctx=TaskContext(task_id=spec.task_id, turn=1, plan=plan),
+                       require_source=True).spec
+    # With semantic_checks=True, excluding a locked hotel triggers clarification and missing source errors
+    with_sem = apply_ops(locked, [{"op": "exclude", "field": "accommodation", "source": "replace hotel"}],
+                         message="replace hotel", ctx=TaskContext(task_id=spec.task_id, turn=2, plan=plan),
+                         require_source=True, semantic_checks=True)
+    assert with_sem.status == "clarify"
+    # With semantic_checks=False, schema-valid ops bypass conflict and provenance checks
+    no_sem = apply_ops(locked, [{"op": "exclude", "field": "accommodation", "source": "not in text"}],
+                       message="replace hotel", ctx=TaskContext(task_id=spec.task_id, turn=2, plan=plan),
+                       require_source=True, semantic_checks=False)
+    assert no_sem.status == "ok" and no_sem.spec.excluded() and no_sem.spec.locks()
+
+
+def test_demo_script_runs_all_paths():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("a_demo", ROOT / "scripts" / "a_demo.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)  # type: ignore[union-attr]
+    steps = mod.run_demo(RuleConstraintManager())
+    assert [s["status"] for s in steps] == ["ok", "ok", "clarify", "ok", "clarify", "clarify"]
+    assert steps[1]["constraint_version"] == 2 and steps[2]["constraint_version"] == 2
+    assert steps[3]["constraint_version"] == 3 and steps[5]["constraint_version"] == 3
+    assert any(c["type"] == "budget" and c["value"] == 800 for c in steps[3]["active_constraints"])
+    assert not any(c["type"] == "lock" for c in steps[3]["active_constraints"])

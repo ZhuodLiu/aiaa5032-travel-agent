@@ -65,7 +65,7 @@ class _Base:
 
     def __init__(self, llm: LLMClient | None = None, db: Any = None, require_source: bool = True,
                  unsupported_policy: str = "clarify", trip_from_task: bool = False, max_retries: int = 1,
-                 history_window: int = 6, **_: Any):
+                 history_window: int = 6, semantic_checks: bool = True, **_: Any):
         self._llm = llm
         self.db = db
         self.require_source = require_source
@@ -73,6 +73,7 @@ class _Base:
         self.trip_from_task = trip_from_task
         self.max_retries = max_retries
         self.history_window = history_window
+        self.semantic_checks = semantic_checks
 
     @property
     def llm(self) -> LLMClient:
@@ -112,7 +113,8 @@ class _Base:
         if prev is None and self.trip_from_task and ctx.meta.get("task"):
             ops = [o for o in ops if o["op"] != "set_trip"] + [trip_op_from_task(ctx.meta["task"])]
         return apply_ops(prev, ops, message=message, ctx=ctx, require_source=self.require_source,
-                         sources=sources, unsupported_policy=self.unsupported_policy)  # type: ignore[arg-type]
+                         sources=sources, unsupported_policy=self.unsupported_policy,
+                         semantic_checks=self.semantic_checks)  # type: ignore[arg-type]
 
     def _fallback(self, outcome: Outcome, prev: RequestSpec | None, ctx: TaskContext) -> Outcome:
         """Out of retries: keep the last validated state and ask the user."""

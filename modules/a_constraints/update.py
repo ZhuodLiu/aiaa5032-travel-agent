@@ -91,8 +91,9 @@ def _field_label(slot: str) -> str:
 class _Work:
     """Mutable working copy for one turn."""
 
-    def __init__(self, prev: RequestSpec | None, ctx: TaskContext, message: str):
+    def __init__(self, prev: RequestSpec | None, ctx: TaskContext, message: str, semantic_checks: bool = True):
         self.ctx, self.message, self.turn = ctx, message, ctx.turn
+        self.semantic_checks = semantic_checks
         if prev is None:
             self.spec = RequestSpec(task_id=ctx.task_id, turn=ctx.turn, constraint_version=0,
                                     trip=placeholder_trip(), extras={"trip_incomplete": True})
@@ -198,9 +199,10 @@ def _op_set_trip(w: _Work, op: dict[str, Any]) -> None:
         if frame.model_dump() == w.spec.trip.model_dump():
             w.notes.append("set_trip repeats the current trip frame")
             return
-        w.questions.append("Changing the origin, destination, dates or party size makes this a new trip request. "
-                           "Should I start a new plan from scratch?")
-        return
+        if w.semantic_checks:
+            w.questions.append("Changing the origin, destination, dates or party size makes this a new trip request. "
+                               "Should I start a new plan from scratch?")
+            return
     w.spec.trip = frame
     w.spec.extras.pop("trip_incomplete", None)
     w.changed = True
@@ -243,7 +245,7 @@ def _op_add(w: _Work, op: dict[str, Any]) -> None:
         if any(c.value == value for c in old):
             w.notes.append(f"{type_} {value!r} already active")
             return
-        if type_ == "transportation":
+        if type_ == "transportation" and w.semantic_checks:
             banned = {"no flight": "flight", "no self-driving": "self-driving"}[value]
             for c in w.spec.active("lock"):
                 v = c.value.get("value")
@@ -270,7 +272,10 @@ def _op_withdraw(w: _Work, op: dict[str, Any]) -> None:
     if "id" in op:
         hit = [c for c in w.spec.active() if c.id == op["id"]]
         if not hit:
-            w.errors.append(f"withdraw: no active constraint with id {op['id']!r}")
+            if w.semantic_checks:
+                w.errors.append(f"withdraw: no active constraint with id {op['id']!r}")
+            else:
+                w.notes.append(f"withdraw: ignored missing id {op['id']!r}")
             return
         targets = hit
     else:
@@ -322,12 +327,13 @@ def _op_exclude(w: _Work, op: dict[str, Any]) -> None:
     if not ids:
         w.questions.append("I could not find that item in the current itinerary. Which item would you like to replace?")
         return
-    locked = w.locked_entities()
-    clash = [e for e in ids if e in locked]
-    if clash:
-        w.questions.append(f"{_field_label(locked[clash[0]]).capitalize()} is locked because you asked to keep it. "
-                           "Should I release the lock and replace it?")
-        return
+    if w.semantic_checks:
+        locked = w.locked_entities()
+        clash = [e for e in ids if e in locked]
+        if clash:
+            w.questions.append(f"{_field_label(locked[clash[0]]).capitalize()} is locked because you asked to keep it. "
+                               "Should I release the lock and replace it?")
+            return
     excluded = w.spec.excluded()
     for e in ids:
         if e in excluded:
@@ -346,11 +352,12 @@ def _op_lock(w: _Work, op: dict[str, Any]) -> None:
         return
     excluded = w.spec.excluded()
     current = {c.value["slot"]: c for c in w.spec.active("lock")}
-    for s in slots:
-        value = w.plan.slot_value(s)
-        if set(_entity_ids(value)) & excluded:
-            w.questions.append(f"You asked me to replace {_field_label(s)} but also to keep it. Which one do you want?")
-            return
+    if w.semantic_checks:
+        for s in slots:
+            value = w.plan.slot_value(s)
+            if set(_entity_ids(value)) & excluded:
+                w.questions.append(f"You asked me to replace {_field_label(s)} but also to keep it. Which one do you want?")
+                return
     for s in slots:
         value = w.plan.slot_value(s)
         old = current.get(s)
@@ -378,17 +385,21 @@ def apply_ops(
     require_source: bool = False,
     sources: list[str] | None = None,
     unsupported_policy: Literal["clarify", "record"] = "clarify",
+    semantic_checks: bool = True,
 ) -> Outcome:
     """Apply normalised ops (``ops.normalize_ops``) to ``prev``.
 
     ``sources``: texts a provenance span may quote (default: ``message``;
     full-history reconstruction passes every user turn).
+    ``semantic_checks``: when False (schema-only ablation, proposal A §4.2),
+    skip provenance, lock/exclusion/trip conflict, missing-id, and unsupported
+    clarification checks while keeping schema validation in ``ops.py``.
     """
-    w = _Work(prev, ctx, message)
+    w = _Work(prev, ctx, message, semantic_checks=semantic_checks)
     sources = sources if sources is not None else [message]
     ordered = sorted(ops, key=lambda o: ORDER.get(o["op"], 99))
 
-    if require_source:
+    if require_source and semantic_checks:
         for i, op in enumerate(ops):
             # "trusted" ops come from the system, not the parser: the gold trip frame in controlled
             # runs, or removals implied by a full-state reconstruction (no span to quote)
@@ -416,7 +427,7 @@ def apply_ops(
                 _op_lock(w, op)
             elif k == "unsupported":
                 unsupported.append(op["text"])
-                if unsupported_policy == "clarify":
+                if unsupported_policy == "clarify" and semantic_checks:
                     w.questions.append(f"I cannot check “{op['text']}” against the travel database. "
                                        "Should I plan without this requirement?")
                 else:
