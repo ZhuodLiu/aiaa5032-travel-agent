@@ -1,0 +1,122 @@
+{
+  "n_dialogues": 20,
+  "n_turns": 60,
+  "field": {
+    "precision": 0.9413,
+    "recall": 0.9719,
+    "f1": 0.9564
+  },
+  "field_turn0": {
+    "precision": 0.8993,
+    "recall": 0.9571,
+    "f1": 0.9273
+  },
+  "field_revisions": {
+    "precision": 0.9604,
+    "recall": 0.9783,
+    "f1": 0.9693
+  },
+  "exact_state_accuracy": 0.8333,
+  "exact_by_turn": {
+    "0": 0.9,
+    "1": 0.85,
+    "2": 0.75
+  },
+  "dialogues_all_correct": 0.6,
+  "omission_rate": 0.0251,
+  "lock_retention": 1.0,
+  "unsupported_lock_additions": 8,
+  "unsupported_lock_removals": 0,
+  "clarification": {
+    "precision": 0.625,
+    "recall": 0.7143,
+    "gold": 7,
+    "predicted": 8
+  },
+  "exact_by_category": {
+    "add_constraint": {
+      "acc": 1.0,
+      "n": 5
+    },
+    "ambiguous": {
+      "acc": 0.0,
+      "n": 3
+    },
+    "budget_adjust": {
+      "acc": 1.0,
+      "n": 2
+    },
+    "budget_scale": {
+      "acc": 1.0,
+      "n": 4
+    },
+    "budget_set": {
+      "acc": 1.0,
+      "n": 2
+    },
+    "compound_budget_lock": {
+      "acc": 1.0,
+      "n": 4
+    },
+    "conflict": {
+      "acc": 1.0,
+      "n": 2
+    },
+    "exclude": {
+      "acc": 0.8333,
+      "n": 6
+    },
+    "initial": {
+      "acc": 0.9,
+      "n": 20
+    },
+    "lock": {
+      "acc": 1.0,
+      "n": 6
+    },
+    "noop": {
+      "acc": 0.0,
+      "n": 1
+    },
+    "unlock": {
+      "acc": 0.0,
+      "n": 2
+    },
+    "unsupported": {
+      "acc": 1.0,
+      "n": 2
+    },
+    "withdraw": {
+      "acc": 0.0,
+      "n": 1
+    }
+  },
+  "status_counts": {
+    "clarify": 8,
+    "noop": 2,
+    "ok": 50
+  },
+  "fallbacks": 2,
+  "cost": {
+    "llm_calls": 64,
+    "llm_calls_cached": 0,
+    "tokens": 100863,
+    "tokens_per_turn": 1681.0,
+    "latency_s_per_turn": 9.9415,
+    "retried_turns": 4
+  },
+  "cm": "full_history",
+  "mode": "rollout",
+  "split": "dev.json",
+  "config": "a_full_history",
+  "config_hash": "a4864bae838f",
+  "params": {
+    "require_source": true,
+    "unsupported_policy": "clarify",
+    "trip_from_task": false,
+    "max_retries": 1
+  },
+  "llm_model": "qwen3-8b",
+  "prompt_version": "a-2026-11-30",
+  "run_id": "20261201-223847-full_history-dev-rollout"
+}

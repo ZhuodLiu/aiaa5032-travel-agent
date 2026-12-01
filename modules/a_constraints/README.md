@@ -135,6 +135,22 @@ Paired bootstrap (over 40 base dialogues, `results/20261130-a_comparisons-eval.j
 * `incremental` vs `a_incremental_nosem`: exact accuracy `+0.0583` (`95% CI [0.0250, 0.1000]`, `7` vs `0` disagreed turns); disabling semantic checks drops `conflict` (4/4 -> 0/4) and `unsupported` (3/3 -> 0/3) to 0%.
 * `incremental` rollout vs teacher-forced: `-0.0083` (`1` propagated turn on `validation-123` turn 1); teacher-forced achieves `80/80` (`100%`) across all held-out revision turns. Both turn-0 misses (`validation-019`, `validation-123`) are TravelPlanner queries that omit `people_number`, where `incremental` asks instead of guessing.
 
+**Formal results on team model (`Qwen/Qwen3-8B`, `enable_thinking=False`, `temperature=0.0`, frozen `PROMPT_VERSION="a-2026-11-30"`, HPC2 GPU).**
+
+Archived summaries, comparisons, figures and tables live in `results/20261201-a_*qwen3_8b*.json`, `results/20261201-a_tables_qwen3_8b.md`, `results/qwen3-8b-demo-transcript.md`, and `results/figures/fig{4,5}_*.svg`.
+
+| Config / mode (`qwen3-8b`, eval 120 turns) | Run ID | Exact Acc (T0/T1/T2) | All-OK | Field F1 (Rev F1) | Omission | Unsup. Lock Add | Retries |
+|---|---|---|---:|---:|---:|---:|---:|
+| `a_incremental` (rollout) | `20261201-214601-incremental-eval-rollout` | **0.8167** (0.975 / **0.750** / **0.725**) | **0.6500** | **0.9689** (**0.9617**) | 0.0486 | **2** | **5** |
+| `a_incremental` (teacher-forced) | `20261201-215429-incremental-eval-teacher_forced` | **0.8833** (0.975 / 0.775 / 0.900) | 0.6500 | **0.9847** (**0.9842**) | **0.0198** | **2** | 3 |
+| `a_full_history` (rollout) | `20261201-223055-full_history-eval-rollout` | 0.7333 (0.975 / 0.675 / 0.550) | 0.4250 | 0.9455 (0.9290) | 0.0324 | 20 | 9 |
+| `a_incremental_nosem` (ablation) | `20261201-215515-incremental-eval-rollout` | 0.8417 (1.000 / 0.775 / 0.750) | 0.6750 | 0.9836 (0.9764) | 0.0216 | 2 | 2 |
+
+Key `qwen3-8b` findings (`results/20261201-a_comparisons-qwen3_8b-eval.json`):
+* `incremental` vs `full_history`: exact accuracy `+0.0833` (`22` vs `12` disagreed turns; `95% CI [-0.0333, 0.2083]`), `+0.1750` on Turn 2 (`0.725` vs `0.550`), `+0.2250` on Dialogues All-OK (`0.650` vs `0.425`), `10×` fewer unsupported lock additions (`2` vs `20`), and `2.24×` lower cold A800 latency (`4.45 s/turn` vs `9.94 s/turn` on `dev`). `full_history` drops to `0%` on `withdraw` (0/6), `unlock` (0/4), and `noop` (0/3), where `incremental` scores `100%`, `75%`, and `100%`.
+* Error propagation (`rollout` vs `teacher_forced`): `-0.0667` (`95% CI [-0.1167, -0.0250]`, statistically significant, `0` vs `8` turns), showing measurable error propagation on an 8B model.
+* Semantic-check ablation (`incremental` vs `a_incremental_nosem`): `-0.0250` (`0` vs `3` turns, all in `validation-122` where `qwen3-8b` slightly paraphrased its `source` span on turn 0, triggering strict substring provenance rejection). Contrasting with `deepseek-flash` (`+0.0583`, significant) highlights the precision–recall trade-off of strict verbatim provenance on smaller models.
+
 ## Known limitations / to do
 
 * The revision texts are template paraphrases. Before final submission, a teammate should
