@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from operator import itemgetter
+from time import perf_counter
 from typing import Any
 
 from common import rules
@@ -25,13 +27,34 @@ PRICE_COLUMNS = {"flight": "price", "restaurant": "avg_cost", "accommodation": "
 class CandidateRetriever:
     capabilities = Capabilities(name="retrieval_mvp", supports_locks=True, supports_expansion=True)
 
-    def __init__(self, db: TravelDB, **_: Any):
+    def __init__(self, db: TravelDB, enable_cache: bool = True, **_: Any):
         self.db = db
+        self.enable_cache = bool(enable_cache)
+        self._pool_cache: dict[tuple[Any, ...], tuple[EntityKind, list[str], list[dict[str, Any]]]] = {}
+        self.stats: dict[str, Any] = self._empty_stats()
+
+    @staticmethod
+    def _empty_stats() -> dict[str, Any]:
+        return {
+            "cache_hits": 0,
+            "cache_misses": 0,
+            "retrieve_calls": 0,
+            "expand_calls": 0,
+            "retrieve_ms": 0.0,
+            "expand_ms": 0.0,
+        }
+
+    def reset_stats(self) -> None:
+        self.stats = self._empty_stats()
+
+    def clear_cache(self) -> None:
+        self._pool_cache.clear()
 
     def _rank_ids(self, spec: RequestSpec, kind: EntityKind, rows: list[dict[str, Any]], k: int) -> list[str]:
         return _initial_ids(spec, kind, rows, k)
 
     def retrieve(self, spec: RequestSpec, k: int) -> CandidateSet:
+        t0 = perf_counter()
         keys = _pool_keys(spec)
         locked = _locked_ids(spec)
         pools = {}
@@ -40,6 +63,8 @@ class CandidateRetriever:
             ids = self._rank_ids(spec, pool.kind, rows, max(0, k))
             _set_ids(pool, ids, rows, locked)
             pools[key] = pool
+        self.stats["retrieve_calls"] += 1
+        self.stats["retrieve_ms"] += (perf_counter() - t0) * 1000.0
         return CandidateSet(
             task_id=spec.task_id,
             constraint_version=spec.constraint_version,
@@ -49,8 +74,11 @@ class CandidateRetriever:
         )
 
     def expand(self, spec: RequestSpec, candidates: CandidateSet, targets: list[ExpansionTarget]) -> CandidateSet:
+        t0 = perf_counter()
         if candidates.task_id != spec.task_id:
             raise ValueError("candidate set belongs to a different task")
+        if spec.constraint_version < candidates.constraint_version:
+            raise ValueError("stale expansion request: spec constraint_version is older than candidates")
 
         out = candidates.model_copy(deep=True)
         out.candidate_version += 1
@@ -98,9 +126,36 @@ class CandidateRetriever:
             pool.ids.extend(added)
             pool.exhausted = len(pool.ids) == pool.total_matching
             out.expansions.append(ExpansionRecord(target=target, added_ids=added, exhausted=pool.exhausted))
+        self.stats["expand_calls"] += 1
+        self.stats["expand_ms"] += (perf_counter() - t0) * 1000.0
         return out
 
+    def _cache_key(self, spec: RequestSpec, key: str) -> tuple[Any, ...]:
+        trip = spec.trip
+        predicates = tuple(
+            (c.id, c.type, json.dumps(c.value, sort_keys=True))
+            for c in spec.active(hard=True)
+            if c.type in ("transportation", "room_type", "house_rule", "exclude_entity")
+        )
+        return (
+            str(self.db.path),
+            spec.task_id,
+            spec.constraint_version,
+            key,
+            trip.org,
+            trip.dest,
+            tuple(trip.dates),
+            trip.days,
+            predicates,
+        )
+
     def _eligible_pool(self, spec: RequestSpec, key: str) -> tuple[CandidatePool, list[dict[str, Any]]]:
+        cache_key = self._cache_key(spec, key)
+        if self.enable_cache and cache_key in self._pool_cache:
+            self.stats["cache_hits"] += 1
+            kind, filters, rows = self._pool_cache[cache_key]
+            return CandidatePool(key=key, kind=kind, ids=[], filters=list(filters), total_matching=len(rows)), rows
+        self.stats["cache_misses"] += 1
         trip = spec.trip
         if key in ("flight:out", "flight:back"):
             kind: EntityKind = "flight"
@@ -137,6 +192,8 @@ class CandidateRetriever:
         excluded = {str(c.value) for c in exclusions}
         rows = [row for row in rows if row["id"] not in excluded]
         filters.extend(f"{c.id}:exclude_entity={c.value}" for c in exclusions)
+        if self.enable_cache:
+            self._pool_cache[cache_key] = (kind, list(filters), rows)
         return CandidatePool(key=key, kind=kind, ids=[], filters=filters, total_matching=len(rows)), rows
 
 

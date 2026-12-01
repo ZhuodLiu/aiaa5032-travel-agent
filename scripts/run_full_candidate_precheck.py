@@ -22,10 +22,12 @@ from common.official import official_check
 from contracts.interfaces import TaskContext
 from contracts.registry import build
 from contracts.schemas import DayPlan, Plan, RequestSpec, Transport
+from modules.b_retrieval.eval_metrics import latency_summary
 from modules.d_harness.official_format import to_official
 
 MEALS = ("breakfast", "lunch", "dinner")
 SUPPORTED = {"budget", "transportation", "room_type", "house_rule", "cuisine"}
+PRECHECK_SPLITS = {**SPLITS, "unsat": "unsat_seed.json"}
 
 
 @dataclass(frozen=True)
@@ -57,7 +59,11 @@ def solve(db: TravelDB, spec: RequestSpec, timeout_ms: int) -> tuple[dict[str, A
     solver.set(timeout=timeout_ms)
     people = trip.people_number
     org, dest = trip.org, trip.dest
-    forbidden = {rules.TRANSPORT_FORBIDDEN[c.value] for c in spec.active("transportation", hard=True)}
+    forbidden = set()
+    for constraint in spec.active("transportation", hard=True):
+        if constraint.value not in rules.TRANSPORT_FORBIDDEN:
+            return {"status": "unsupported", "reason": f"unsupported transportation constraint {constraint.value!r}"}, None
+        forbidden.add(rules.TRANSPORT_FORBIDDEN[constraint.value])
     legs = {}
     counts = {}
     for day, start, end in ((1, org, dest), (3, dest, org)):
@@ -165,36 +171,60 @@ def solve(db: TravelDB, spec: RequestSpec, timeout_ms: int) -> tuple[dict[str, A
     return result, Plan(task_id=spec.task_id, plan_version=1, days=days)
 
 
+def resolve_split(name: str) -> Path:
+    if name in PRECHECK_SPLITS:
+        return ROOT / "data" / "splits" / PRECHECK_SPLITS[name]
+    return Path(name)
+
+
+def task_row(task: dict[str, Any], rows: list[dict[str, Any]] | None) -> tuple[dict[str, Any], bool]:
+    if "index" in task:
+        assert rows is not None
+        row = rows[task["index"]]
+        if hashlib.sha1(row["query"].encode()).hexdigest()[:10] != task["query_sha1"]:
+            raise ValueError(f"validation source changed for {task['task_id']}")
+        return row, True
+    query = task.get("query") or (
+        f"Plan a {task['days']}-day trip from {task['org']} to {task['dest']} "
+        f"for {task['people_number']} people, budget ${task['budget']}."
+    )
+    return {**task, "query": query}, False
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--split", default="dev", help="dev | eval | unsat | path to split json")
     parser.add_argument("--timeout-ms", type=int, default=15_000)
-    parser.add_argument("--limit", type=int, default=10)
+    parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    if args.timeout_ms < 1 or args.limit < 1:
+    if args.timeout_ms < 1 or (args.limit is not None and args.limit < 1):
         parser.error("--timeout-ms and --limit must be positive")
 
-    split = ROOT / "data" / "splits" / SPLITS["dev"]
-    tasks = json.loads(split.read_text())[:args.limit]
-    rows = load_rows()
+    split = resolve_split(args.split)
+    tasks = json.loads(split.read_text())[: args.limit]
+    needs_validation_rows = any("index" in task for task in tasks)
+    rows = load_rows() if needs_validation_rows else None
     db = TravelDB()
     parser_module = build("constraint_manager", "oracle", db=db)
     validator = build("validator", "reference", db=db)
     records = []
     for task in tasks:
-        row = rows[task["index"]]
+        row, has_official = task_row(task, rows)
         task_id = task["task_id"]
-        if hashlib.sha1(row["query"].encode()).hexdigest()[:10] != task["query_sha1"]:
-            raise ValueError(f"validation source changed for {task_id}")
         context = TaskContext(task_id=task_id, turn=0, meta={"task": row})
         spec = parser_module.update(row["query"], None, context).spec
         answer, plan = solve(db, spec, args.timeout_ms)
         record = {"task_id": task_id, "route": [spec.trip.org, spec.trip.dest], "budget_usd": spec.budget(), **answer}
         if plan is not None:
             validation = validator.validate(spec, plan)
-            official = official_check(row, to_official(plan, db))
-            verified = (validation.verdict == "pass" and official["pass"]
-                        and validation.recomputed_cost == answer["model_cost_usd"])
+            official = official_check(row, to_official(plan, db)) if has_official else None
+            official_ok = True if official is None else official["pass"]
+            verified = (
+                validation.verdict == "pass"
+                and official_ok
+                and validation.recomputed_cost == answer["model_cost_usd"]
+            )
             record.update(
                 status="feasible" if verified else "unverified",
                 independent_cost_usd=validation.recomputed_cost,
@@ -221,9 +251,14 @@ def main() -> None:
                  "one mandatory day-2 attraction, no optional attractions or final-night lodging",
         "summary": {status: counts[status] for status in
                     ("feasible", "proven_infeasible", "timeout", "unknown", "unverified", "unsupported")},
+        "timing_ms": {
+            "model_build": latency_summary([r["model_build_ms"] for r in records if "model_build_ms" in r]),
+            "z3_check": latency_summary([r["z3_check_ms"] for r in records if "z3_check_ms" in r]),
+        },
         "records": records,
     }
-    out = args.out or ROOT / "runs" / f"{datetime.now():%Y%m%d-%H%M%S-%f}-dev-full-candidates" / "precheck.json"
+    stem = split.stem
+    out = args.out or ROOT / "runs" / f"{datetime.now():%Y%m%d-%H%M%S-%f}-{stem}-full-candidates" / "precheck.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(out)

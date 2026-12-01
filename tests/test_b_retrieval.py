@@ -1,7 +1,15 @@
+import pytest
+
 from common.config import load_config
 from common.trace import read_trace
 from contracts.schemas import BudgetState, Conflict, Constraint, ExpansionTarget, SolveResult
 from modules.b_retrieval import CandidateRetriever, DiverseCandidateRetriever
+from modules.b_retrieval.eval_metrics import (
+    budget_curve,
+    categorize_failures,
+    latency_summary,
+    paired_bootstrap,
+)
 from modules.d_harness import Harness
 from modules.d_harness.retrieval_policy import RetrievalComparisonPolicy
 
@@ -147,3 +155,64 @@ def test_comparison_policy_rotates_and_respects_round_limit(mini_db, spec):
     ]
     state["budget"].expansions = 3
     assert targeted.decide(state).action == broad.decide(state).action == "finish_failure"
+
+
+def test_versioned_cache_hits_same_version_invalidates_on_change_and_rejects_stale(mini_db, spec):
+    retriever = CandidateRetriever(mini_db)
+    initial = retriever.retrieve(spec, k=2)
+    assert retriever.stats["cache_misses"] == 5
+    assert retriever.stats["cache_hits"] == 0
+
+    # Same constraint_version expansion hits the versioned pool cache.
+    expanded = retriever.expand(spec, initial, [ExpansionTarget(pool_key="restaurant:Beta", reason="budget", k=2)])
+    assert retriever.stats["cache_hits"] == 1
+    assert retriever.stats["cache_misses"] == 5
+
+    # Changing constraint_version invalidates cached pools and revalidates.
+    spec.constraint_version += 1
+    spec.constraints.append(Constraint(id="excl", type="exclude_entity", value="restaurant_3"))
+    revalidated = retriever.expand(spec, expanded, [])
+    assert retriever.stats["cache_misses"] == 10
+    assert "restaurant_3" not in revalidated.pools["restaurant:Beta"].ids
+
+    # Older spec constraint_version is rejected as stale.
+    stale = spec.model_copy(deep=True)
+    stale.constraint_version = 1
+    with pytest.raises(ValueError, match="stale"):
+        retriever.expand(stale, revalidated, [])
+
+
+def test_eval_metrics_budget_curve_bootstrap_and_failure_categories():
+    fixed = [
+        {"task_id": "t1", "turn": 0, "valid": False, "new_records": 0, "outcome": "failure",
+         "failure_kind": "infeasible_under_candidates", "failed_checks": []},
+        {"task_id": "t1", "turn": 1, "valid": True, "new_records": 0, "outcome": "success", "failed_checks": []},
+        {"task_id": "t2", "turn": 0, "valid": True, "new_records": 0, "outcome": "success", "failed_checks": []},
+        {"task_id": "t2", "turn": 1, "valid": False, "new_records": 0, "outcome": "failure",
+         "verdict": "violation", "failed_checks": ["locks"]},
+    ]
+    targeted = [
+        {"task_id": "t1", "turn": 0, "valid": True, "new_records": 5, "outcome": "success", "failed_checks": []},
+        {"task_id": "t1", "turn": 1, "valid": True, "new_records": 0, "outcome": "success", "failed_checks": []},
+        {"task_id": "t2", "turn": 0, "valid": True, "new_records": 0, "outcome": "success", "failed_checks": []},
+        {"task_id": "t2", "turn": 1, "valid": True, "new_records": 10, "outcome": "success", "failed_checks": []},
+    ]
+    curve = budget_curve(targeted, caps=(0, 5, 10), turns="all")
+    assert [pt["passed"] for pt in curve] == [2, 3, 4]
+    assert [pt["total"] for pt in curve] == [4, 4, 4]
+
+    boot = paired_bootstrap(fixed, targeted, lambda r: float(r["valid"]), iterations=500, seed=7)
+    assert boot["n_pairs"] == 4
+    assert boot["n_tasks"] == 2
+    assert boot["diff_mean"] == 0.5
+    assert boot["n_disagreements"] == 2
+
+    fails = categorize_failures(fixed)
+    assert fails["n_failures"] == 2
+    assert fails["lock_violations"] == 1
+    assert fails["by_category"]["candidates_exhausted"] == 1
+    assert fails["by_category"]["validation_violation"] == 1
+
+    lat = latency_summary([1.0, 2.0, 3.0, 4.0, 100.0])
+    assert lat["median_ms"] == 3.0
+    assert lat["p95_ms"] > 80.0
