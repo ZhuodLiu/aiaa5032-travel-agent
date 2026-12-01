@@ -3,7 +3,7 @@
 modules:
   constraint_manager: oracle
   retriever: fixed_topk
-  planner: greedy
+  planner: z3
   validator: reference
   policy: llm
 params:

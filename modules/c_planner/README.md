@@ -21,3 +21,9 @@ Implement `Planner.solve(spec, candidates, prev_plan, scope, time_limit_s) -> So
   (heuristic, `exact=False`).
 
 Register with `@register("planner", "<name>")`. See CONTRIBUTING.md.
+
+## Implementations
+
+* `z3` (`z3_planner.py`) is the exact finite-domain implementation used by
+  `configs/full.yaml`. It minimises changed slots during repair, then maximises
+  ratings and minimises cost. `greedy` remains available as the heuristic mock.
