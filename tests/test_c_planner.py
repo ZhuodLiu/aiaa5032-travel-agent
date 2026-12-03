@@ -89,3 +89,16 @@ def test_lock_never_relaxes_hard_filters(mini_db, spec):
     result = solve(mini_db, spec, candidates)
     assert result.status == "infeasible"
     assert "accommodation:Beta" in result.conflict.pool_keys
+
+
+def test_four_cuisines_use_optional_travel_day_meal(mini_db, spec):
+    spec.trip.dates = ["2022-03-01", "2022-03-02", "2022-03-03"]
+    spec.constraints.append(
+        Constraint(id="c2", type="cuisine", value=["Chinese", "Italian", "American", "Mexican"])
+    )
+    candidates = build("retriever", "retrieval_mvp", db=mini_db).retrieve(spec, 6)
+
+    result = solve(mini_db, spec, candidates)
+    assert result.status == "feasible"
+    report = ReferenceValidator(mini_db).validate(spec, result.plan)
+    assert report.verdict == "pass", [c for c in report.checks if c.status != "pass"]

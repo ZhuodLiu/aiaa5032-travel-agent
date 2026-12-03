@@ -482,6 +482,10 @@ class _Formulation:
                     valid.append(value)
         valid = list(dict.fromkeys(valid))
 
+        cuisines = {
+            cuisine for constraint in self.spec.active("cuisine") for cuisine in constraint.value
+        }
+
         for day in range(1, self.n + 1):
             for meal in MEALS:
                 slot = f"day{day}.{meal}"
@@ -494,6 +498,7 @@ class _Formulation:
                         and previous is not None
                         and slot not in self._readonly_slots
                     )
+                    or (bool(cuisines) and slot not in self._readonly_slots)
                 )
                 options: list[str | None] = [] if required else [None]
                 options.extend(valid)
@@ -512,7 +517,8 @@ class _Formulation:
                     price = TravelDB.meal_cost(row, self.trip.people_number)
                     rating = int(round(float(row["rating"]) * 100))
                     self.cost_terms.append(If(variable == i, price, 0))
-                    self.preference_terms.append(If(variable == i, rating, 0))
+                    if required:
+                        self.preference_terms.append(If(variable == i, rating, 0))
 
         meals = list(self._meal_vars)
         for i, first in enumerate(meals):
@@ -525,9 +531,6 @@ class _Formulation:
                         if second_id == first_id:
                             self.optimize.add(Not(And(first_var == first_index, second_var == second_index)))
 
-        cuisines = {
-            cuisine for constraint in self.spec.active("cuisine") for cuisine in constraint.value
-        }
         for cuisine in cuisines:
             choices = []
             for slot, variable in self._meal_vars.items():
