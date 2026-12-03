@@ -2,7 +2,7 @@
 # (no repair, no widening, no expansion). Compare with full.yaml.
 modules:
   constraint_manager: oracle
-  retriever: fixed_topk
+  retriever: retrieval_mvp
   planner: z3
   validator: reference
   policy: rules

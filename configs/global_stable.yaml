@@ -3,7 +3,7 @@
 # full-scope (level 3) repair instead of local-first widening.
 modules:
   constraint_manager: oracle
-  retriever: fixed_topk
+  retriever: retrieval_mvp
   planner: z3
   validator: reference
   policy: rules

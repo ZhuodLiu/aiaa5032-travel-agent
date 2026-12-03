@@ -1,9 +1,10 @@
 # Full closed loop (proposal Table 8): targeted expansion, local-first repair
 # with fallback widening, minimum-change objective, validation feedback.
-# A and B use the shared mocks; C uses the exact Z3 planner.
+# Controlled offline default (oracle constraints + real B retrieval_mvp + real C z3).
+# For live natural-language runs with real Module A (incremental), use configs/full_e2e.yaml.
 modules:
   constraint_manager: oracle
-  retriever: fixed_topk
+  retriever: retrieval_mvp
   planner: z3
   validator: reference
   policy: rules

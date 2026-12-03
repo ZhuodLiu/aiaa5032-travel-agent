@@ -1,0 +1,20 @@
+# Full end-to-end closed loop (all 4 real modules: A=incremental, B=retrieval_mvp, C=z3, D=reference+rules).
+modules:
+  constraint_manager: incremental
+  retriever: retrieval_mvp
+  planner: z3
+  validator: reference
+  policy: rules
+params:
+  constraint_manager: {require_source: true, unsupported_policy: clarify, trip_from_task: false, max_retries: 1}
+  retriever: {k: 10}
+  policy: {expansion_k: 10}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 2, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  targeted_expansion: true
+  broad_expansion: true
+  local_repair: true
+  min_change_objective: true
+  validation_feedback: true
+  revalidate_candidates: true
+llm: {temperature: 0.0}

@@ -2,7 +2,7 @@
 # revision, solve over the full scope from scratch (no minimum-change objective).
 modules:
   constraint_manager: oracle
-  retriever: fixed_topk
+  retriever: retrieval_mvp
   planner: z3
   validator: reference
   policy: rules
