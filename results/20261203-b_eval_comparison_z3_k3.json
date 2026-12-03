@@ -1,0 +1,3363 @@
+{
+  "code_commit": "6830d3311bea874ab850c4044bb91712e6bbd7a7",
+  "split": "three_day_eval.json",
+  "scenarios": "/Users/hanshanding/科广 第一学期/课程/基础AI/final project/aiaa5032-travel-agent/data/splits/revisions_eval_20.json",
+  "full_candidate_reference": "/Users/hanshanding/科广 第一学期/课程/基础AI/final project/aiaa5032-travel-agent/runs/eval-full-candidates.json",
+  "initial_k": 3,
+  "limits_per_turn": {
+    "rounds": 3,
+    "pages_per_round": 2,
+    "page_size": 5,
+    "queries": 6,
+    "new_records": 30
+  },
+  "excluded_shared_turns": [
+    {
+      "task_id": "validation-003",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-007",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-076",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-079",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-120",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    }
+  ],
+  "strategies": {
+    "fixed": {
+      "turn0_returned": 0.65,
+      "turn0_valid": 0.65,
+      "turn0_failure_kinds": {
+        "infeasible": 14
+      },
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.657,
+      "revision_changed_slots_mean": 0.478,
+      "tool_calls_mean": 2.947,
+      "elapsed_s_mean": 0.012,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 73,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 0.65,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 26,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 14
+      },
+      "official_failed_checks": {
+        "empty plan": 14
+      },
+      "config_hash": "62c2a15a30ee",
+      "query_pages": 0,
+      "new_records": 0,
+      "expanded_turns": 0,
+      "valid_revisions": 23,
+      "valid_initial": 26,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 0.6316,
+      "initial_recovery": {
+        "recovered": 0,
+        "initial_fixed_failed_feasible": 14,
+        "recovery_rate": 0.0
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5240,
+        "cache_hits": 0,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.238,
+          "p95_ms": 0.308,
+          "max_ms": 0.426
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 7.0,
+          "p95_ms": 33.3,
+          "max_ms": 90.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 11.148,
+          "p95_ms": 37.306,
+          "max_ms": 94.353
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 26,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 24
+        },
+        "cases": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Myrtle Beach', 'attraction:Myrtle Beach', 'accommodation:Myrtle Beach']"
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Honolulu', 'attraction:Honolulu', 'accommodation:Honolulu']"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:San Juan', 'attraction:San Juan', 'accommodation:San Juan']"
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:St. Louis', 'attraction:St. Louis', 'accommodation:St. Louis']"
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Seattle', 'attraction:Seattle', 'accommodation:Seattle']"
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Appleton', 'attraction:Appleton', 'accommodation:Appleton']"
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore', 'accommodation:Baltimore']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:San Francisco', 'attraction:San Francisco', 'accommodation:San Francisco']"
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Orlando', 'attraction:Orlando']"
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Reno', 'attraction:Reno', 'accommodation:Reno']"
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Reno', 'attraction:Reno', 'accommodation:Reno']"
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Reno', 'attraction:Reno', 'accommodation:Reno']"
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Washington', 'attraction:Washington', 'accommodation:Washington']"
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore']"
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Chicago', 'attraction:Chicago']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Minneapolis', 'attraction:Minneapolis']"
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Knoxville', 'attraction:Knoxville', 'accommodation:Knoxville']"
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Atlanta', 'attraction:Atlanta', 'accommodation:Atlanta']"
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['flight:out', 'flight:back', 'restaurant:Houston', 'attraction:Houston', 'accommodation:Houston']"
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Phoenix', 'attraction:Phoenix', 'accommodation:Phoenix']"
+          }
+        ]
+      }
+    },
+    "targeted": {
+      "turn0_returned": 0.95,
+      "turn0_valid": 0.95,
+      "turn0_failure_kinds": {
+        "infeasible": 2
+      },
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.857,
+      "revision_changed_slots_mean": 0.6,
+      "tool_calls_mean": 3.96,
+      "elapsed_s_mean": 0.032,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 111,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 0.95,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 38,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 2
+      },
+      "official_failed_checks": {
+        "empty plan": 2
+      },
+      "config_hash": "689b9a5b595f",
+      "query_pages": 76,
+      "new_records": 327,
+      "expanded_turns": 24,
+      "valid_revisions": 30,
+      "valid_initial": 38,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 0.9474,
+      "initial_recovery": {
+        "recovered": 12,
+        "initial_fixed_failed_feasible": 14,
+        "recovery_rate": 0.8571
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5240,
+        "cache_hits": 58,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.255,
+          "p95_ms": 0.408,
+          "max_ms": 0.478
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 12.0,
+          "p95_ms": 83.3,
+          "max_ms": 159.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 15.761,
+          "p95_ms": 88.741,
+          "max_ms": 168.92
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 7,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 5
+        },
+        "cases": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:San Juan', 'attraction:San Juan', 'accommodation:San Juan']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
+          }
+        ]
+      }
+    },
+    "broad": {
+      "turn0_returned": 0.925,
+      "turn0_valid": 0.925,
+      "turn0_failure_kinds": {
+        "infeasible": 3
+      },
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.829,
+      "revision_changed_slots_mean": 0.552,
+      "tool_calls_mean": 4.307,
+      "elapsed_s_mean": 0.035,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 124,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 0.925,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 37,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 3
+      },
+      "official_failed_checks": {
+        "empty plan": 3
+      },
+      "config_hash": "a5f938f9f1a8",
+      "query_pages": 102,
+      "new_records": 465,
+      "expanded_turns": 24,
+      "valid_revisions": 29,
+      "valid_initial": 37,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 0.9211,
+      "initial_recovery": {
+        "recovered": 11,
+        "initial_fixed_failed_feasible": 14,
+        "recovery_rate": 0.7857
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5240,
+        "cache_hits": 102,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.256,
+          "p95_ms": 0.463,
+          "max_ms": 0.537
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 12.0,
+          "p95_ms": 111.2,
+          "max_ms": 141.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 15.677,
+          "p95_ms": 120.243,
+          "max_ms": 149.962
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 9,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 7
+        },
+        "cases": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Honolulu', 'attraction:Honolulu']"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:San Juan', 'attraction:San Juan']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Phoenix', 'attraction:Phoenix']"
+          }
+        ]
+      }
+    }
+  },
+  "budget_curves": {
+    "fixed": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 5,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 10,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 15,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 20,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 25,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 30,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 5,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 10,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 15,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 20,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 25,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 30,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 5,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 10,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 15,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 20,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 25,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 30,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        }
+      ]
+    },
+    "targeted": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 5,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 10,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 15,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 20,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 25,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 30,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 5,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 10,
+          "passed": 37,
+          "total": 40,
+          "pass_rate": 0.925
+        },
+        {
+          "max_new_records": 15,
+          "passed": 37,
+          "total": 40,
+          "pass_rate": 0.925
+        },
+        {
+          "max_new_records": 20,
+          "passed": 37,
+          "total": 40,
+          "pass_rate": 0.925
+        },
+        {
+          "max_new_records": 25,
+          "passed": 37,
+          "total": 40,
+          "pass_rate": 0.925
+        },
+        {
+          "max_new_records": 30,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 5,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 10,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        },
+        {
+          "max_new_records": 15,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        },
+        {
+          "max_new_records": 20,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        },
+        {
+          "max_new_records": 25,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        },
+        {
+          "max_new_records": 30,
+          "passed": 30,
+          "total": 35,
+          "pass_rate": 0.8571
+        }
+      ]
+    },
+    "broad": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 5,
+          "passed": 49,
+          "total": 75,
+          "pass_rate": 0.6533
+        },
+        {
+          "max_new_records": 10,
+          "passed": 57,
+          "total": 75,
+          "pass_rate": 0.76
+        },
+        {
+          "max_new_records": 15,
+          "passed": 58,
+          "total": 75,
+          "pass_rate": 0.7733
+        },
+        {
+          "max_new_records": 20,
+          "passed": 62,
+          "total": 75,
+          "pass_rate": 0.8267
+        },
+        {
+          "max_new_records": 25,
+          "passed": 64,
+          "total": 75,
+          "pass_rate": 0.8533
+        },
+        {
+          "max_new_records": 30,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 5,
+          "passed": 26,
+          "total": 40,
+          "pass_rate": 0.65
+        },
+        {
+          "max_new_records": 10,
+          "passed": 30,
+          "total": 40,
+          "pass_rate": 0.75
+        },
+        {
+          "max_new_records": 15,
+          "passed": 31,
+          "total": 40,
+          "pass_rate": 0.775
+        },
+        {
+          "max_new_records": 20,
+          "passed": 34,
+          "total": 40,
+          "pass_rate": 0.85
+        },
+        {
+          "max_new_records": 25,
+          "passed": 35,
+          "total": 40,
+          "pass_rate": 0.875
+        },
+        {
+          "max_new_records": 30,
+          "passed": 37,
+          "total": 40,
+          "pass_rate": 0.925
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 5,
+          "passed": 23,
+          "total": 35,
+          "pass_rate": 0.6571
+        },
+        {
+          "max_new_records": 10,
+          "passed": 27,
+          "total": 35,
+          "pass_rate": 0.7714
+        },
+        {
+          "max_new_records": 15,
+          "passed": 27,
+          "total": 35,
+          "pass_rate": 0.7714
+        },
+        {
+          "max_new_records": 20,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 25,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        },
+        {
+          "max_new_records": 30,
+          "passed": 29,
+          "total": 35,
+          "pass_rate": 0.8286
+        }
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "targeted_vs_fixed": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.6533,
+        "mean_b": 0.9067,
+        "diff_mean": 0.2533,
+        "ci95_low": 0.1609,
+        "ci95_high": 0.3607,
+        "n_disagreements": 19,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 0.65,
+        "mean_b": 0.95,
+        "diff_mean": 0.3,
+        "ci95_low": 0.175,
+        "ci95_high": 0.45,
+        "n_disagreements": 12,
+        "disagreements": [
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.6571,
+        "mean_b": 0.8571,
+        "diff_mean": 0.2,
+        "ci95_low": 0.0625,
+        "ci95_high": 0.3529,
+        "n_disagreements": 7,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 1.0133,
+        "diff_mean": 1.0133,
+        "ci95_low": 0.6316,
+        "ci95_high": 1.4648,
+        "n_disagreements": 24,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 4.36,
+        "diff_mean": 4.36,
+        "ci95_low": 2.6854,
+        "ci95_high": 6.3816,
+        "n_disagreements": 24,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 22.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.2444,
+        "mean_b": 0.2444,
+        "diff_mean": -0.0,
+        "ci95_low": -0.009,
+        "ci95_high": 0.0091,
+        "n_disagreements": 48,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.426,
+            "b": 0.478
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.25,
+            "b": 0.241
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.233,
+            "b": 0.215
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.251
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.235,
+            "b": 0.247
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.234,
+            "b": 0.225
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.277,
+            "b": 0.348
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.264,
+            "b": 0.279
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 0.223,
+            "b": 0.259
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.22,
+            "b": 0.214
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.205,
+            "b": 0.208
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.282
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.265,
+            "b": 0.255
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.295,
+            "b": 0.24
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.254,
+            "b": 0.262
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.21,
+            "b": 0.205
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 2,
+            "a": 0.22,
+            "b": 0.225
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 0,
+            "a": 0.226,
+            "b": 0.218
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 0.226,
+            "b": 0.225
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 1,
+            "a": 0.206,
+            "b": 0.205
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 13.9184,
+        "mean_b": 13.6735,
+        "diff_mean": -0.2449,
+        "ci95_low": -0.8491,
+        "ci95_high": 0.2083,
+        "n_disagreements": 21,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 12.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 8.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 14.0,
+            "b": 13.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 10.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 72.0,
+            "b": 69.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 11.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 90.0,
+            "b": 77.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 11.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-063",
+            "turn": 2,
+            "a": 13.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-064",
+            "turn": 0,
+            "a": 11.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-065",
+            "turn": 0,
+            "a": 8.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-069",
+            "turn": 0,
+            "a": 4.0,
+            "b": 5.0
+          },
+          {
+            "task_id": "validation-073",
+            "turn": 0,
+            "a": 11.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 1,
+            "a": 43.0,
+            "b": 44.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 2,
+            "a": 34.0,
+            "b": 37.0
+          },
+          {
+            "task_id": "validation-077",
+            "turn": 1,
+            "a": 13.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-078",
+            "turn": 0,
+            "a": 10.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 0,
+            "a": 9.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-121",
+            "turn": 0,
+            "a": 7.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-126",
+            "turn": 0,
+            "a": 6.0,
+            "b": 5.0
+          }
+        ]
+      }
+    },
+    "broad_vs_fixed": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.6533,
+        "mean_b": 0.88,
+        "diff_mean": 0.2267,
+        "ci95_low": 0.1343,
+        "ci95_high": 0.3333,
+        "n_disagreements": 17,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 0.65,
+        "mean_b": 0.925,
+        "diff_mean": 0.275,
+        "ci95_low": 0.15,
+        "ci95_high": 0.425,
+        "n_disagreements": 11,
+        "disagreements": [
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.6571,
+        "mean_b": 0.8286,
+        "diff_mean": 0.1714,
+        "ci95_low": 0.0541,
+        "ci95_high": 0.3235,
+        "n_disagreements": 6,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 1.36,
+        "diff_mean": 1.36,
+        "ci95_low": 0.9195,
+        "ci95_high": 1.8734,
+        "n_disagreements": 24,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 6.2,
+        "diff_mean": 6.2,
+        "ci95_low": 4.1714,
+        "ci95_high": 8.6,
+        "n_disagreements": 24,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 29.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 21.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.0,
+            "b": 24.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.0,
+            "b": 18.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.0,
+            "b": 20.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 29.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 0.0,
+            "b": 16.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 0.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 20.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 26.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 0.0,
+            "b": 25.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 0.2444,
+        "mean_b": 0.2414,
+        "diff_mean": -0.003,
+        "ci95_low": -0.0121,
+        "ci95_high": 0.0062,
+        "n_disagreements": 46,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.426,
+            "b": 0.353
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.25,
+            "b": 0.235
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.233,
+            "b": 0.22
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.364
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.235,
+            "b": 0.231
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.234,
+            "b": 0.244
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.277,
+            "b": 0.282
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.264,
+            "b": 0.256
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 0.223,
+            "b": 0.272
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.22,
+            "b": 0.207
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.205,
+            "b": 0.206
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.228
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.265,
+            "b": 0.26
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.295,
+            "b": 0.247
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.254,
+            "b": 0.261
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.21,
+            "b": 0.196
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 2,
+            "a": 0.22,
+            "b": 0.227
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 0,
+            "a": 0.226,
+            "b": 0.231
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 0.226,
+            "b": 0.217
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 1,
+            "a": 0.206,
+            "b": 0.207
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 49,
+        "n_tasks": 29,
+        "mean_a": 13.9184,
+        "mean_b": 14.0612,
+        "diff_mean": 0.1429,
+        "ci95_low": -0.434,
+        "ci95_high": 1.0217,
+        "n_disagreements": 15,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 12.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 14.0,
+            "b": 13.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 11.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 72.0,
+            "b": 70.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 90.0,
+            "b": 108.0
+          },
+          {
+            "task_id": "validation-065",
+            "turn": 0,
+            "a": 8.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-069",
+            "turn": 0,
+            "a": 4.0,
+            "b": 5.0
+          },
+          {
+            "task_id": "validation-073",
+            "turn": 0,
+            "a": 11.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 1,
+            "a": 43.0,
+            "b": 38.0
+          },
+          {
+            "task_id": "validation-075",
+            "turn": 0,
+            "a": 9.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-077",
+            "turn": 1,
+            "a": 13.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-121",
+            "turn": 0,
+            "a": 7.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 0,
+            "a": 8.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 2,
+            "a": 33.0,
+            "b": 31.0
+          },
+          {
+            "task_id": "validation-126",
+            "turn": 0,
+            "a": 6.0,
+            "b": 5.0
+          }
+        ]
+      }
+    },
+    "targeted_vs_broad": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.88,
+        "mean_b": 0.9067,
+        "diff_mean": 0.0267,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0676,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 0.925,
+        "mean_b": 0.95,
+        "diff_mean": 0.025,
+        "ci95_low": 0.0,
+        "ci95_high": 0.075,
+        "n_disagreements": 1,
+        "disagreements": [
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.8286,
+        "mean_b": 0.8571,
+        "diff_mean": 0.0286,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0882,
+        "n_disagreements": 1,
+        "disagreements": [
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 1.36,
+        "mean_b": 1.0133,
+        "diff_mean": -0.3467,
+        "ci95_low": -0.6176,
+        "ci95_high": -0.0976,
+        "n_disagreements": 11,
+        "disagreements": [
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 2.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 6.2,
+        "mean_b": 4.36,
+        "diff_mean": -1.84,
+        "ci95_low": -3.0704,
+        "ci95_high": -0.679,
+        "n_disagreements": 20,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 29.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 21.0,
+            "b": 22.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 24.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 18.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 10.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 20.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 29.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 16.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 10.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 27.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 20.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 10.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 26.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 25.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 12.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "a": 30.0,
+            "b": 25.0
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "a": 29.0,
+            "b": 25.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 37,
+        "mean_a": 0.9091,
+        "mean_b": 0.5758,
+        "diff_mean": -0.3333,
+        "ci95_low": -0.623,
+        "ci95_high": -0.0597,
+        "n_disagreements": 10,
+        "disagreements": [
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 2.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 37,
+        "mean_a": 4.1061,
+        "mean_b": 2.4394,
+        "diff_mean": -1.6667,
+        "ci95_low": -2.9859,
+        "ci95_high": -0.3867,
+        "n_disagreements": 15,
+        "disagreements": [
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 24.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 18.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 10.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 20.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 29.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 16.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 10.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 27.0,
+            "b": 9.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 20.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 1,
+            "a": 10.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-123",
+            "turn": 0,
+            "a": 25.0,
+            "b": 8.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 10.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-134",
+            "turn": 0,
+            "a": 12.0,
+            "b": 6.0
+          }
+        ]
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 37,
+        "mean_a": 0.2741,
+        "mean_b": 0.2567,
+        "diff_mean": -0.0175,
+        "ci95_low": -0.0323,
+        "ci95_high": -0.0042,
+        "n_disagreements": 63,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.353,
+            "b": 0.478
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.235,
+            "b": 0.241
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.306,
+            "b": 0.302
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.22,
+            "b": 0.215
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.364,
+            "b": 0.251
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.231,
+            "b": 0.247
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.244,
+            "b": 0.225
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.282,
+            "b": 0.348
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.256,
+            "b": 0.279
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.259
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.207,
+            "b": 0.214
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.206,
+            "b": 0.208
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.228,
+            "b": 0.282
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.413,
+            "b": 0.277
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.26,
+            "b": 0.255
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.247,
+            "b": 0.24
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.37,
+            "b": 0.284
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.261,
+            "b": 0.262
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.31,
+            "b": 0.278
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.196,
+            "b": 0.205
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 37,
+        "mean_a": 32.4697,
+        "mean_b": 26.3485,
+        "diff_mean": -6.1212,
+        "ci95_low": -10.8462,
+        "ci95_high": -1.9231,
+        "n_disagreements": 34,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 52.0,
+            "b": 26.0
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 8.0,
+            "b": 7.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 10.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 10.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 90.0,
+            "b": 78.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 70.0,
+            "b": 69.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 11.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 110.0,
+            "b": 50.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 108.0,
+            "b": 77.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 53.0,
+            "b": 58.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 137.0,
+            "b": 86.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 11.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 114.0,
+            "b": 84.0
+          },
+          {
+            "task_id": "validation-019",
+            "turn": 0,
+            "a": 91.0,
+            "b": 68.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 0,
+            "a": 57.0,
+            "b": 55.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 1,
+            "a": 66.0,
+            "b": 56.0
+          },
+          {
+            "task_id": "validation-060",
+            "turn": 2,
+            "a": 63.0,
+            "b": 55.0
+          },
+          {
+            "task_id": "validation-063",
+            "turn": 2,
+            "a": 13.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-064",
+            "turn": 0,
+            "a": 11.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 0,
+            "a": 141.0,
+            "b": 83.0
+          }
+        ]
+      }
+    }
+  },
+  "planner": "z3",
+  "c_planner_commit": "37d4a1c2c5586d269c2f19677bdc2839dc48a50a"
+}

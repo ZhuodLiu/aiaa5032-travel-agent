@@ -204,6 +204,12 @@ class Session:
         assert spec is not None and delta is not None
         touched = set(delta.added + delta.removed + delta.modified)
         if cand is not None and not any(c.type in FILTER_TYPES for c in spec.constraints if c.id in touched):
+            if self.h.features.get("revalidate_candidates") and cand.constraint_version != spec.constraint_version:
+                b = s["budget"].model_copy()
+                b.tool_calls += 1
+                cand = self.h.b.expand(spec, cand, [])
+                self.tracer.event("retrieve", reused=True, revalidated=True, candidates=cand)
+                return {"candidates": cand, "budget": b}
             self.tracer.event("retrieve", reused=True, candidate_version=cand.candidate_version)
             return {}
         b = s["budget"].model_copy()
@@ -277,8 +283,11 @@ class Session:
         b.expansions += 1
         before = len(s["candidates"].expansions)  # type: ignore[union-attr]
         cand = self.h.b.expand(s["spec"], s["candidates"], targets)
-        self.tracer.event("expand", broad=params.get("broad", False), targets=targets,
-                          added={r.target.pool_key: r.added_ids for r in cand.expansions[before:]})
+        pages = cand.expansions[before:]
+        added: dict[str, list[str]] = {}
+        for page in pages:
+            added.setdefault(page.target.pool_key, []).extend(page.added_ids)
+        self.tracer.event("expand", broad=params.get("broad", False), targets=targets, pages=pages, added=added)
         has_prev = s.get("accepted_plan") is not None
         level = initial_scope_level(has_prev, self.h.features)  # local-first again on the larger pool
         nxt = NextAction(action="call_c_repair" if has_prev else "call_c_solve",

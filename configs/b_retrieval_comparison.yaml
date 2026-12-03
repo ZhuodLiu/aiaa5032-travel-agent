@@ -1,0 +1,15 @@
+modules:
+  constraint_manager: oracle
+  retriever: retrieval_mvp
+  planner: greedy
+  validator: reference
+  policy: retrieval_comparison
+params:
+  retriever: {k: 20}
+  policy: {strategy: targeted, page_size: 5, pages_per_round: 2}
+budget: {max_tool_calls: 20, max_repair_rounds: 3, max_expansions: 3, max_elapsed_s: 120, solver_time_limit_s: 15}
+features:
+  local_repair: false
+  min_change_objective: true
+  validation_feedback: true
+  revalidate_candidates: true

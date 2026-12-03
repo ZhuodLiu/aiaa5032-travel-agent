@@ -1,0 +1,1893 @@
+{
+  "code_commit": "6830d3311bea874ab850c4044bb91712e6bbd7a7",
+  "split": "three_day_eval.json",
+  "scenarios": "aiaa5032-travel-agent/data/splits/revisions_eval_20.json",
+  "full_candidate_reference": "aiaa5032-travel-agent/runs/eval-full-candidates.json",
+  "initial_k": 10,
+  "limits_per_turn": {
+    "rounds": 3,
+    "pages_per_round": 2,
+    "page_size": 5,
+    "queries": 6,
+    "new_records": 30
+  },
+  "excluded_shared_turns": [
+    {
+      "task_id": "validation-003",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-007",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-076",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-079",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    },
+    {
+      "task_id": "validation-122",
+      "turn": 2,
+      "reason": "no validated pre-turn plan"
+    }
+  ],
+  "strategies": {
+    "fixed": {
+      "turn0_returned": 0.95,
+      "turn0_valid": 0.95,
+      "turn0_failure_kinds": {
+        "infeasible": 2
+      },
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.8,
+      "revision_changed_slots_mean": 0.643,
+      "tool_calls_mean": 2.947,
+      "elapsed_s_mean": 0.002,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 73,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 0.95,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 38,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 2
+      },
+      "official_failed_checks": {
+        "empty plan": 2
+      },
+      "config_hash": "5e0b4d31c90c",
+      "query_pages": 0,
+      "new_records": 0,
+      "expanded_turns": 0,
+      "valid_revisions": 28,
+      "valid_initial": 38,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 0.9474,
+      "initial_recovery": {
+        "recovered": 0,
+        "initial_fixed_failed_feasible": 2,
+        "recovery_rate": 0.0
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5243,
+        "cache_hits": 0,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.261,
+          "p95_ms": 0.405,
+          "max_ms": 0.872
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 0.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 3.215,
+          "p95_ms": 5.026,
+          "max_ms": 6.245
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 9,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 7
+        },
+        "cases": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2716 > budget 2400); pools not searched exhaustively: ['restaurant:Honolulu', 'attraction:Honolulu', 'accommodation:Honolulu']"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 1228 > budget 1120); pools not searched exhaustively: ['restaurant:San Juan', 'attraction:San Juan']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2646 > budget 1700); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2291 > budget 2100); pools not searched exhaustively: ['restaurant:Minneapolis', 'attraction:Minneapolis']"
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2182 > budget 1760); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 1562 > budget 1500); pools not searched exhaustively: ['restaurant:Atlanta', 'attraction:Atlanta']"
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2334 > budget 2000); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
+          }
+        ]
+      }
+    },
+    "targeted": {
+      "turn0_returned": 1.0,
+      "turn0_valid": 1.0,
+      "turn0_failure_kinds": {},
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.8,
+      "revision_changed_slots_mean": 0.643,
+      "tool_calls_mean": 3.373,
+      "elapsed_s_mean": 0.003,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 89,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 1.0,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 40,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 0
+      },
+      "official_failed_checks": {},
+      "config_hash": "58bfd5d575eb",
+      "query_pages": 32,
+      "new_records": 141,
+      "expanded_turns": 7,
+      "valid_revisions": 28,
+      "valid_initial": 40,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 1.0,
+      "initial_recovery": {
+        "recovered": 2,
+        "initial_fixed_failed_feasible": 2,
+        "recovery_rate": 1.0
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5243,
+        "cache_hits": 17,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.251,
+          "p95_ms": 0.452,
+          "max_ms": 0.502
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 2.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 3.318,
+          "p95_ms": 6.915,
+          "max_ms": 25.188
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 7,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 5
+        },
+        "cases": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2691 > budget 2400); pools not searched exhaustively: ['attraction:Honolulu']"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 1212 > budget 1120); pools not searched exhaustively: ['attraction:San Juan']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2560 > budget 1700); pools not searched exhaustively: ['restaurant:Baltimore', 'attraction:Baltimore']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2261 > budget 2100); pools not searched exhaustively: ['attraction:Minneapolis']"
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2126 > budget 1760); pools not searched exhaustively: ['attraction:Detroit']"
+          }
+        ]
+      }
+    },
+    "broad": {
+      "turn0_returned": 1.0,
+      "turn0_valid": 1.0,
+      "turn0_failure_kinds": {},
+      "released_unverified": 0,
+      "revision_turns": 35,
+      "revision_valid": 0.8,
+      "revision_changed_slots_mean": 0.643,
+      "tool_calls_mean": 3.453,
+      "elapsed_s_mean": 0.003,
+      "llm_tokens_total": 0,
+      "policy": {
+        "decisions": 92,
+        "llm": 0,
+        "illegal": 0,
+        "vetoed": 0,
+        "guarded": 0
+      },
+      "official_pass_rate": 1.0,
+      "agreement": 1.0,
+      "confusion": {
+        "both_pass": 40,
+        "validator_pass_official_fail": 0,
+        "validator_fail_official_pass": 0,
+        "both_fail": 0
+      },
+      "official_failed_checks": {},
+      "config_hash": "63bda1fc5824",
+      "query_pages": 38,
+      "new_records": 183,
+      "expanded_turns": 7,
+      "valid_revisions": 28,
+      "valid_initial": 40,
+      "n_tasks": 40,
+      "reference_feasible": 38,
+      "feasibility_preservation_rate": 1.0,
+      "initial_recovery": {
+        "recovered": 2,
+        "initial_fixed_failed_feasible": 2,
+        "recovery_rate": 1.0
+      },
+      "db_and_cache": {
+        "sqlite_selects": 357,
+        "rows_read": 5243,
+        "cache_hits": 33,
+        "cache_misses": 365
+      },
+      "latency_ms": {
+        "retrieval": {
+          "n": 75,
+          "median_ms": 0.246,
+          "p95_ms": 0.468,
+          "max_ms": 3.262
+        },
+        "solver": {
+          "n": 75,
+          "median_ms": 0.0,
+          "p95_ms": 0.0,
+          "max_ms": 1.0
+        },
+        "turn": {
+          "n": 75,
+          "median_ms": 3.302,
+          "p95_ms": 7.175,
+          "max_ms": 17.746
+        }
+      },
+      "failure_analysis": {
+        "n_failures": 7,
+        "lock_violations": 0,
+        "by_category": {
+          "clarification_or_unsupported": 2,
+          "infeasible": 5
+        },
+        "cases": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2691 > budget 2400); pools not searched exhaustively: ['restaurant:Honolulu']"
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 1212 > budget 1120); pools not searched exhaustively: ['restaurant:San Juan']"
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 2,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2580 > budget 1700); pools not searched exhaustively: ['restaurant:Baltimore']"
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 1,
+            "category": "clarification_or_unsupported",
+            "outcome": "clarify",
+            "failure_kind": null,
+            "failed_checks": [],
+            "message": "I need a clarification before planning."
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no feasible plan within the retrieved candidates and all unlocked slots (cheapest plan within the candidates and scope costs 2261 > budget 2100); pools not searched exhaustively: ['restaurant:Minneapolis']"
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "category": "infeasible",
+            "outcome": "failure",
+            "failure_kind": "infeasible",
+            "failed_checks": [],
+            "message": "no plan found although every relevant candidate pool was searched (cheapest plan within the candidates and scope costs 2126 > budget 1760); the planner is heuristic, so this is not a proof of infeasibility"
+          }
+        ]
+      }
+    }
+  },
+  "budget_curves": {
+    "fixed": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 5,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 10,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 15,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 20,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 25,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 30,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 5,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 10,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 15,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 20,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 25,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 30,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 5,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 10,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 15,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 20,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 25,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 30,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        }
+      ]
+    },
+    "targeted": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 5,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 10,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        },
+        {
+          "max_new_records": 15,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        },
+        {
+          "max_new_records": 20,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        },
+        {
+          "max_new_records": 25,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        },
+        {
+          "max_new_records": 30,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 5,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 10,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        },
+        {
+          "max_new_records": 15,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        },
+        {
+          "max_new_records": 20,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        },
+        {
+          "max_new_records": 25,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        },
+        {
+          "max_new_records": 30,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 5,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 10,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 15,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 20,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 25,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 30,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        }
+      ]
+    },
+    "broad": {
+      "all_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 5,
+          "passed": 66,
+          "total": 75,
+          "pass_rate": 0.88
+        },
+        {
+          "max_new_records": 10,
+          "passed": 67,
+          "total": 75,
+          "pass_rate": 0.8933
+        },
+        {
+          "max_new_records": 15,
+          "passed": 67,
+          "total": 75,
+          "pass_rate": 0.8933
+        },
+        {
+          "max_new_records": 20,
+          "passed": 67,
+          "total": 75,
+          "pass_rate": 0.8933
+        },
+        {
+          "max_new_records": 25,
+          "passed": 67,
+          "total": 75,
+          "pass_rate": 0.8933
+        },
+        {
+          "max_new_records": 30,
+          "passed": 68,
+          "total": 75,
+          "pass_rate": 0.9067
+        }
+      ],
+      "initial_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 5,
+          "passed": 38,
+          "total": 40,
+          "pass_rate": 0.95
+        },
+        {
+          "max_new_records": 10,
+          "passed": 39,
+          "total": 40,
+          "pass_rate": 0.975
+        },
+        {
+          "max_new_records": 15,
+          "passed": 39,
+          "total": 40,
+          "pass_rate": 0.975
+        },
+        {
+          "max_new_records": 20,
+          "passed": 39,
+          "total": 40,
+          "pass_rate": 0.975
+        },
+        {
+          "max_new_records": 25,
+          "passed": 39,
+          "total": 40,
+          "pass_rate": 0.975
+        },
+        {
+          "max_new_records": 30,
+          "passed": 40,
+          "total": 40,
+          "pass_rate": 1.0
+        }
+      ],
+      "revision_turns": [
+        {
+          "max_new_records": 0,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 5,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 10,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 15,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 20,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 25,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 30,
+          "passed": 28,
+          "total": 35,
+          "pass_rate": 0.8
+        }
+      ]
+    }
+  },
+  "paired_comparisons": {
+    "targeted_vs_fixed": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.88,
+        "mean_b": 0.9067,
+        "diff_mean": 0.0267,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0704,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 0.95,
+        "mean_b": 1.0,
+        "diff_mean": 0.05,
+        "ci95_low": 0.0,
+        "ci95_high": 0.125,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.8,
+        "mean_b": 0.8,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 0.4267,
+        "diff_mean": 0.4267,
+        "ci95_low": 0.1389,
+        "ci95_high": 0.7632,
+        "n_disagreements": 7,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 1.88,
+        "diff_mean": 1.88,
+        "ci95_low": 0.6265,
+        "ci95_high": 3.3562,
+        "n_disagreements": 7,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 22.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 24.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "a": 0.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 18.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.2803,
+        "mean_b": 0.2601,
+        "diff_mean": -0.0202,
+        "ci95_low": -0.0379,
+        "ci95_high": -0.0046,
+        "n_disagreements": 66,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.536,
+            "b": 0.449
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.326,
+            "b": 0.234
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.304,
+            "b": 0.239
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.308,
+            "b": 0.236
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.269
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.242,
+            "b": 0.245
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.285,
+            "b": 0.273
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.298,
+            "b": 0.292
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.269,
+            "b": 0.303
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 0.245,
+            "b": 0.206
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.204,
+            "b": 0.2
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.195,
+            "b": 0.252
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.263,
+            "b": 0.213
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.229,
+            "b": 0.231
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.22,
+            "b": 0.207
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.265,
+            "b": 0.233
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.237,
+            "b": 0.234
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.279,
+            "b": 0.27
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.331,
+            "b": 0.256
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.261,
+            "b": 0.204
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0303,
+        "diff_mean": 0.0303,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1017,
+        "n_disagreements": 1,
+        "disagreements": [
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          }
+        ]
+      }
+    },
+    "broad_vs_fixed": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.88,
+        "mean_b": 0.9067,
+        "diff_mean": 0.0267,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0704,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 0.95,
+        "mean_b": 1.0,
+        "diff_mean": 0.05,
+        "ci95_low": 0.0,
+        "ci95_high": 0.125,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.8,
+        "mean_b": 0.8,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 0.5067,
+        "diff_mean": 0.5067,
+        "ci95_low": 0.175,
+        "ci95_high": 0.8955,
+        "n_disagreements": 7,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 6.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 6.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.0,
+        "mean_b": 2.44,
+        "diff_mean": 2.44,
+        "ci95_low": 0.8442,
+        "ci95_high": 4.3014,
+        "n_disagreements": 7,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 0.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-076",
+            "turn": 1,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "a": 0.0,
+            "b": 30.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 0.0,
+            "b": 28.0
+          },
+          {
+            "task_id": "validation-129",
+            "turn": 0,
+            "a": 0.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 0.0,
+            "b": 28.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.2803,
+        "mean_b": 0.3177,
+        "diff_mean": 0.0373,
+        "ci95_low": -0.0352,
+        "ci95_high": 0.1561,
+        "n_disagreements": 66,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.536,
+            "b": 0.392
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.326,
+            "b": 0.233
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.304,
+            "b": 0.229
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.308,
+            "b": 0.231
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.272,
+            "b": 0.264
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.242,
+            "b": 0.217
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.285,
+            "b": 0.268
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.298,
+            "b": 0.291
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.269,
+            "b": 0.322
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 0.245,
+            "b": 0.206
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.204,
+            "b": 0.217
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.195,
+            "b": 0.261
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.263,
+            "b": 0.24
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.229,
+            "b": 0.212
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.22,
+            "b": 0.197
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.265,
+            "b": 0.232
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.237,
+            "b": 0.232
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.279,
+            "b": 0.227
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 0.331,
+            "b": 0.256
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.261,
+            "b": 0.195
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 66,
+        "n_tasks": 38,
+        "mean_a": 0.0,
+        "mean_b": 0.0455,
+        "diff_mean": 0.0455,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1053,
+        "n_disagreements": 3,
+        "disagreements": [
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-075",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          }
+        ]
+      }
+    },
+    "targeted_vs_broad": {
+      "valid_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.9067,
+        "mean_b": 0.9067,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "valid_initial": {
+        "n_pairs": 40,
+        "n_tasks": 40,
+        "mean_a": 1.0,
+        "mean_b": 1.0,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "valid_revisions": {
+        "n_pairs": 35,
+        "n_tasks": 20,
+        "mean_a": 0.8,
+        "mean_b": 0.8,
+        "diff_mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0,
+        "n_disagreements": 0,
+        "disagreements": []
+      },
+      "query_pages_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 0.5067,
+        "mean_b": 0.4267,
+        "diff_mean": -0.08,
+        "ci95_low": -0.2192,
+        "ci95_high": 0.0,
+        "n_disagreements": 2,
+        "disagreements": [
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 6.0,
+            "b": 4.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_all": {
+        "n_pairs": 75,
+        "n_tasks": 40,
+        "mean_a": 2.44,
+        "mean_b": 1.88,
+        "diff_mean": -0.56,
+        "ci95_low": -1.2192,
+        "ci95_high": -0.087,
+        "n_disagreements": 5,
+        "disagreements": [
+          {
+            "task_id": "validation-003",
+            "turn": 1,
+            "a": 27.0,
+            "b": 22.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 1,
+            "a": 30.0,
+            "b": 24.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 2,
+            "a": 30.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-122",
+            "turn": 1,
+            "a": 28.0,
+            "b": 18.0
+          },
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 28.0,
+            "b": 10.0
+          }
+        ]
+      },
+      "query_pages_joint_valid": {
+        "n_pairs": 68,
+        "n_tasks": 40,
+        "mean_a": 0.1176,
+        "mean_b": 0.0588,
+        "diff_mean": -0.0588,
+        "ci95_low": -0.1967,
+        "ci95_high": 0.0,
+        "n_disagreements": 1,
+        "disagreements": [
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 6.0,
+            "b": 2.0
+          }
+        ]
+      },
+      "new_records_joint_valid": {
+        "n_pairs": 68,
+        "n_tasks": 40,
+        "mean_a": 0.5588,
+        "mean_b": 0.2941,
+        "diff_mean": -0.2647,
+        "ci95_low": -0.8852,
+        "ci95_high": 0.0,
+        "n_disagreements": 1,
+        "disagreements": [
+          {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 28.0,
+            "b": 10.0
+          }
+        ]
+      },
+      "retrieval_ms_joint_valid": {
+        "n_pairs": 68,
+        "n_tasks": 40,
+        "mean_a": 0.3204,
+        "mean_b": 0.262,
+        "diff_mean": -0.0584,
+        "ci95_low": -0.1651,
+        "ci95_high": 0.0075,
+        "n_disagreements": 66,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 0,
+            "a": 0.392,
+            "b": 0.449
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 1,
+            "a": 0.233,
+            "b": 0.234
+          },
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 0.229,
+            "b": 0.239
+          },
+          {
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 0.231,
+            "b": 0.236
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 0.264,
+            "b": 0.269
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 0.217,
+            "b": 0.245
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 2,
+            "a": 0.268,
+            "b": 0.273
+          },
+          {
+            "task_id": "validation-003",
+            "turn": 0,
+            "a": 0.291,
+            "b": 0.292
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 0.322,
+            "b": 0.303
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 0.217,
+            "b": 0.2
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 0.261,
+            "b": 0.252
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 0,
+            "a": 0.24,
+            "b": 0.213
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 0.212,
+            "b": 0.231
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 0.197,
+            "b": 0.207
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 0,
+            "a": 0.232,
+            "b": 0.233
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 0.232,
+            "b": 0.234
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 0.227,
+            "b": 0.27
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 0.195,
+            "b": 0.204
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 2,
+            "a": 0.285,
+            "b": 0.273
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 0.239,
+            "b": 0.259
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 68,
+        "n_tasks": 40,
+        "mean_a": 0.0441,
+        "mean_b": 0.0294,
+        "diff_mean": -0.0147,
+        "ci95_low": -0.0877,
+        "ci95_high": 0.0714,
+        "n_disagreements": 4,
+        "disagreements": [
+          {
+            "task_id": "validation-018",
+            "turn": 0,
+            "a": 1.0,
+            "b": 0.0
+          },
+          {
+            "task_id": "validation-075",
+            "turn": 0,
+            "a": 1.0,
+            "b": 0.0
+          },
+          {
+            "task_id": "validation-079",
+            "turn": 0,
+            "a": 0.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 0,
+            "a": 1.0,
+            "b": 0.0
+          }
+        ]
+      }
+    }
+  }
+}

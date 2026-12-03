@@ -206,14 +206,20 @@ class RulePolicy:
                 action = repair_action(s)
                 assert action is not None
                 return action
-            pools = open_pools(s)
             if b.expansions < b.max_expansions:
-                clues = [k for k in (sr.conflict.pool_keys if sr.conflict else []) if k in pools]
-                if f["targeted_expansion"] and clues:
-                    return expand_action(s, clues, broad=False, k=self.expansion_k)
-                if f["broad_expansion"] and not s.get("broad_done") and pools:
-                    return expand_action(s, pools, broad=True, k=self.expansion_k)
+                action = self._expansion(s, sr)
+                if action is not None:
+                    return action
         return scoped_failure(s)
+
+    def _expansion(self, s: dict[str, Any], sr: SolveResult) -> NextAction | None:
+        pools = open_pools(s)
+        clues = [key for key in (sr.conflict.pool_keys if sr.conflict else []) if key in pools]
+        if self.features["targeted_expansion"] and clues:
+            return expand_action(s, clues, broad=False, k=self.expansion_k)
+        if self.features["broad_expansion"] and not s.get("broad_done") and pools:
+            return expand_action(s, pools, broad=True, k=self.expansion_k)
+        return None
 
 
 POLICY_SYSTEM = (

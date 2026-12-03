@@ -1,0 +1,5474 @@
+{
+  "solver": "independent offline Z3 precheck",
+  "z3_version": "5.4.1",
+  "repo_commit": "6830d3311bea874ab850c4044bb91712e6bbd7a7",
+  "split": "three_day_eval.json",
+  "n_tasks": 40,
+  "z3_timeout_ms_per_task": 15000,
+  "candidate_source": "complete route/date and city queries of local official TravelPlanner SQLite",
+  "scope": "initial, three-day, one destination, outbound on day 1 and return on day 3, all allowed modes and destination bookings, optional travel-day meals, one mandatory day-2 attraction, no optional attractions or final-night lodging",
+  "summary": {
+    "feasible": 38,
+    "proven_infeasible": 0,
+    "timeout": 0,
+    "unknown": 0,
+    "unverified": 2,
+    "unsupported": 0
+  },
+  "timing_ms": {
+    "model_build": {
+      "n": 40,
+      "median_ms": 15.619,
+      "p95_ms": 24.63,
+      "max_ms": 30.764
+    },
+    "z3_check": {
+      "n": 40,
+      "median_ms": 4.561,
+      "p95_ms": 8.84,
+      "max_ms": 62.741
+    }
+  },
+  "records": [
+    {
+      "task_id": "validation-000",
+      "route": [
+        "Washington",
+        "Myrtle Beach"
+      ],
+      "budget_usd": 1400,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 19,
+        "origin_restaurants": 18,
+        "destination_restaurants": 28,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 24.786,
+      "z3_check_ms": 7.001,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 699,
+      "independent_cost_usd": 699,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-000",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Washington to Myrtle Beach",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Washington",
+              "dest": "Myrtle Beach",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_5004",
+            "lunch": "restaurant_8180",
+            "dinner": "restaurant_6503",
+            "attractions": [],
+            "accommodation": "accommodation_4764"
+          },
+          {
+            "day": 2,
+            "current_city": "Myrtle Beach",
+            "transportation": null,
+            "breakfast": "restaurant_271",
+            "lunch": "restaurant_1896",
+            "dinner": "restaurant_2978",
+            "attractions": [
+              "attraction_4324"
+            ],
+            "accommodation": "accommodation_4764"
+          },
+          {
+            "day": 3,
+            "current_city": "from Myrtle Beach to Washington",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Myrtle Beach",
+              "dest": "Washington",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_282",
+            "lunch": "restaurant_7195",
+            "dinner": "restaurant_4704",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-001",
+      "route": [
+        "Oakland",
+        "Tucson"
+      ],
+      "budget_usd": 1400,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 3,
+        "day3_route_date_flights": 0,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 13,
+        "origin_restaurants": 30,
+        "destination_restaurants": 27,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 17.279,
+      "z3_check_ms": 4.721,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 463,
+      "independent_cost_usd": 463,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-001",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Oakland to Tucson",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Oakland",
+              "dest": "Tucson",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_3990",
+            "lunch": "restaurant_6079",
+            "dinner": "restaurant_7346",
+            "attractions": [],
+            "accommodation": "accommodation_2614"
+          },
+          {
+            "day": 2,
+            "current_city": "Tucson",
+            "transportation": null,
+            "breakfast": "restaurant_7008",
+            "lunch": "restaurant_8006",
+            "dinner": "restaurant_8966",
+            "attractions": [
+              "attraction_3585"
+            ],
+            "accommodation": "accommodation_2614"
+          },
+          {
+            "day": 3,
+            "current_city": "from Tucson to Oakland",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Tucson",
+              "dest": "Oakland",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_2658",
+            "lunch": "restaurant_3988",
+            "dinner": "restaurant_8997",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-002",
+      "route": [
+        "Buffalo",
+        "Atlanta"
+      ],
+      "budget_usd": 1100,
+      "candidate_counts": {
+        "day1_route_date_flights": 3,
+        "day1_allowed_legs": 5,
+        "day3_route_date_flights": 3,
+        "day3_allowed_legs": 5,
+        "destination_accommodations": 11,
+        "origin_restaurants": 27,
+        "destination_restaurants": 39,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 18.419,
+      "z3_check_ms": 5.355,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 670,
+      "independent_cost_usd": 670,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-002",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Buffalo to Atlanta",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Buffalo",
+              "dest": "Atlanta",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_116",
+            "lunch": "restaurant_7548",
+            "dinner": "restaurant_7881",
+            "attractions": [],
+            "accommodation": "accommodation_4824"
+          },
+          {
+            "day": 2,
+            "current_city": "Atlanta",
+            "transportation": null,
+            "breakfast": "restaurant_8628",
+            "lunch": "restaurant_7559",
+            "dinner": "restaurant_1014",
+            "attractions": [
+              "attraction_3207"
+            ],
+            "accommodation": "accommodation_4824"
+          },
+          {
+            "day": 3,
+            "current_city": "from Atlanta to Buffalo",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Atlanta",
+              "dest": "Buffalo",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_1163",
+            "lunch": "restaurant_9549",
+            "dinner": "restaurant_6336",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-003",
+      "route": [
+        "Ontario",
+        "Honolulu"
+      ],
+      "budget_usd": 3200,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 1,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 1,
+        "destination_accommodations": 18,
+        "origin_restaurants": 26,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.968,
+      "z3_check_ms": 4.59,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 2984,
+      "independent_cost_usd": 2984,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-003",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Ontario to Honolulu",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Ontario",
+              "dest": "Honolulu",
+              "flight_id": "F3584294"
+            },
+            "breakfast": "restaurant_8303",
+            "lunch": "restaurant_7658",
+            "dinner": "restaurant_2474",
+            "attractions": [],
+            "accommodation": "accommodation_4442"
+          },
+          {
+            "day": 2,
+            "current_city": "Honolulu",
+            "transportation": null,
+            "breakfast": "restaurant_3657",
+            "lunch": "restaurant_3698",
+            "dinner": "restaurant_577",
+            "attractions": [
+              "attraction_4267"
+            ],
+            "accommodation": "accommodation_4442"
+          },
+          {
+            "day": 3,
+            "current_city": "from Honolulu to Ontario",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Honolulu",
+              "dest": "Ontario",
+              "flight_id": "F3584327"
+            },
+            "breakfast": "restaurant_44",
+            "lunch": "restaurant_683",
+            "dinner": "restaurant_5268",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-007",
+      "route": [
+        "Boston",
+        "San Juan"
+      ],
+      "budget_usd": 1400,
+      "candidate_counts": {
+        "day1_route_date_flights": 4,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 4,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 11,
+        "origin_restaurants": 35,
+        "destination_restaurants": 34,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 18.3,
+      "z3_check_ms": 5.352,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1395,
+      "independent_cost_usd": 1395,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-007",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Boston to San Juan",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Boston",
+              "dest": "San Juan",
+              "flight_id": "F3774524"
+            },
+            "breakfast": "restaurant_1632",
+            "lunch": "restaurant_169",
+            "dinner": "restaurant_1765",
+            "attractions": [],
+            "accommodation": "accommodation_1370"
+          },
+          {
+            "day": 2,
+            "current_city": "San Juan",
+            "transportation": null,
+            "breakfast": "restaurant_6225",
+            "lunch": "restaurant_8885",
+            "dinner": "restaurant_1010",
+            "attractions": [
+              "attraction_3606"
+            ],
+            "accommodation": "accommodation_1370"
+          },
+          {
+            "day": 3,
+            "current_city": "from San Juan to Boston",
+            "transportation": {
+              "mode": "flight",
+              "origin": "San Juan",
+              "dest": "Boston",
+              "flight_id": "F3764590"
+            },
+            "breakfast": "restaurant_1952",
+            "lunch": "restaurant_9233",
+            "dinner": "restaurant_8515",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-008",
+      "route": [
+        "Sarasota",
+        "Philadelphia"
+      ],
+      "budget_usd": 2100,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 3,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 10,
+        "origin_restaurants": 31,
+        "destination_restaurants": 29,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 15.891,
+      "z3_check_ms": 4.291,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1714,
+      "independent_cost_usd": 1714,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-008",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Sarasota to Philadelphia",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Sarasota",
+              "dest": "Philadelphia",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_6103",
+            "lunch": "restaurant_4397",
+            "dinner": "restaurant_5117",
+            "attractions": [],
+            "accommodation": "accommodation_2088"
+          },
+          {
+            "day": 2,
+            "current_city": "Philadelphia",
+            "transportation": null,
+            "breakfast": "restaurant_9256",
+            "lunch": "restaurant_7638",
+            "dinner": "restaurant_497",
+            "attractions": [
+              "attraction_4522"
+            ],
+            "accommodation": "accommodation_2088"
+          },
+          {
+            "day": 3,
+            "current_city": "from Philadelphia to Sarasota",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Philadelphia",
+              "dest": "Sarasota",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_1665",
+            "lunch": "restaurant_3752",
+            "dinner": "restaurant_9379",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-009",
+      "route": [
+        "Minneapolis",
+        "St. Louis"
+      ],
+      "budget_usd": 1000,
+      "candidate_counts": {
+        "day1_route_date_flights": 4,
+        "day1_allowed_legs": 6,
+        "day3_route_date_flights": 6,
+        "day3_allowed_legs": 8,
+        "destination_accommodations": 14,
+        "origin_restaurants": 37,
+        "destination_restaurants": 26,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 15.407,
+      "z3_check_ms": 4.544,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 991,
+      "independent_cost_usd": 991,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-009",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Minneapolis to St. Louis",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Minneapolis",
+              "dest": "St. Louis",
+              "flight_id": "F3491757"
+            },
+            "breakfast": "restaurant_3063",
+            "lunch": "restaurant_5415",
+            "dinner": "restaurant_4338",
+            "attractions": [],
+            "accommodation": "accommodation_3357"
+          },
+          {
+            "day": 2,
+            "current_city": "St. Louis",
+            "transportation": null,
+            "breakfast": "restaurant_8312",
+            "lunch": "restaurant_8785",
+            "dinner": "restaurant_4617",
+            "attractions": [
+              "attraction_3510"
+            ],
+            "accommodation": "accommodation_3357"
+          },
+          {
+            "day": 3,
+            "current_city": "from St. Louis to Minneapolis",
+            "transportation": {
+              "mode": "flight",
+              "origin": "St. Louis",
+              "dest": "Minneapolis",
+              "flight_id": "F3830375"
+            },
+            "breakfast": "restaurant_6989",
+            "lunch": "restaurant_5991",
+            "dinner": "restaurant_6299",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-010",
+      "route": [
+        "Minneapolis",
+        "Seattle"
+      ],
+      "budget_usd": 1800,
+      "candidate_counts": {
+        "day1_route_date_flights": 7,
+        "day1_allowed_legs": 9,
+        "day3_route_date_flights": 7,
+        "day3_allowed_legs": 9,
+        "destination_accommodations": 12,
+        "origin_restaurants": 37,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 19.857,
+      "z3_check_ms": 4.882,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1716,
+      "independent_cost_usd": 1716,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-010",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Minneapolis to Seattle",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Minneapolis",
+              "dest": "Seattle",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4124",
+            "lunch": "restaurant_6118",
+            "dinner": "restaurant_5670",
+            "attractions": [],
+            "accommodation": "accommodation_4452"
+          },
+          {
+            "day": 2,
+            "current_city": "Seattle",
+            "transportation": null,
+            "breakfast": "restaurant_9334",
+            "lunch": "restaurant_172",
+            "dinner": "restaurant_2127",
+            "attractions": [
+              "attraction_608"
+            ],
+            "accommodation": "accommodation_4452"
+          },
+          {
+            "day": 3,
+            "current_city": "from Seattle to Minneapolis",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Seattle",
+              "dest": "Minneapolis",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_3063",
+            "lunch": "restaurant_2101",
+            "dinner": "restaurant_4378",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-011",
+      "route": [
+        "St. Petersburg",
+        "Appleton"
+      ],
+      "budget_usd": 1200,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 1,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 1,
+        "destination_accommodations": 14,
+        "origin_restaurants": 19,
+        "destination_restaurants": 36,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.14,
+      "z3_check_ms": 4.13,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1186,
+      "independent_cost_usd": 1186,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-011",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from St. Petersburg to Appleton",
+            "transportation": {
+              "mode": "flight",
+              "origin": "St. Petersburg",
+              "dest": "Appleton",
+              "flight_id": "F3574992"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_2725"
+          },
+          {
+            "day": 2,
+            "current_city": "Appleton",
+            "transportation": null,
+            "breakfast": "restaurant_9035",
+            "lunch": "restaurant_2073",
+            "dinner": "restaurant_6459",
+            "attractions": [
+              "attraction_3998"
+            ],
+            "accommodation": "accommodation_2725"
+          },
+          {
+            "day": 3,
+            "current_city": "from Appleton to St. Petersburg",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Appleton",
+              "dest": "St. Petersburg",
+              "flight_id": "F3578689"
+            },
+            "breakfast": "restaurant_6496",
+            "lunch": "restaurant_8666",
+            "dinner": "restaurant_4046",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-012",
+      "route": [
+        "Pittsburgh",
+        "Baltimore"
+      ],
+      "budget_usd": 1200,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 3,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 3,
+        "destination_accommodations": 17,
+        "origin_restaurants": 29,
+        "destination_restaurants": 43,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 20.061,
+      "z3_check_ms": 5.22,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1027,
+      "independent_cost_usd": 1027,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-012",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Pittsburgh to Baltimore",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Pittsburgh",
+              "dest": "Baltimore",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4723",
+            "lunch": "restaurant_1560",
+            "dinner": "restaurant_3690",
+            "attractions": [],
+            "accommodation": "accommodation_171"
+          },
+          {
+            "day": 2,
+            "current_city": "Baltimore",
+            "transportation": null,
+            "breakfast": "restaurant_7885",
+            "lunch": "restaurant_7228",
+            "dinner": "restaurant_729",
+            "attractions": [
+              "attraction_2410"
+            ],
+            "accommodation": "accommodation_171"
+          },
+          {
+            "day": 3,
+            "current_city": "from Baltimore to Pittsburgh",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Baltimore",
+              "dest": "Pittsburgh",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_665",
+            "lunch": "restaurant_7563",
+            "dinner": "restaurant_5833",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-016",
+      "route": [
+        "St. Louis",
+        "Washington"
+      ],
+      "budget_usd": 1500,
+      "candidate_counts": {
+        "day1_route_date_flights": 9,
+        "day1_allowed_legs": 11,
+        "day3_route_date_flights": 9,
+        "day3_allowed_legs": 11,
+        "destination_accommodations": 14,
+        "origin_restaurants": 26,
+        "destination_restaurants": 18,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 30.764,
+      "z3_check_ms": 3.668,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1396,
+      "independent_cost_usd": 1396,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-016",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from St. Louis to Washington",
+            "transportation": {
+              "mode": "flight",
+              "origin": "St. Louis",
+              "dest": "Washington",
+              "flight_id": "F3937819"
+            },
+            "breakfast": null,
+            "lunch": "restaurant_9092",
+            "dinner": "restaurant_1939",
+            "attractions": [],
+            "accommodation": "accommodation_1680"
+          },
+          {
+            "day": 2,
+            "current_city": "Washington",
+            "transportation": null,
+            "breakfast": "restaurant_1032",
+            "lunch": "restaurant_283",
+            "dinner": "restaurant_3284",
+            "attractions": [
+              "attraction_3273"
+            ],
+            "accommodation": "accommodation_1680"
+          },
+          {
+            "day": 3,
+            "current_city": "from Washington to St. Louis",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Washington",
+              "dest": "St. Louis",
+              "flight_id": "F3787445"
+            },
+            "breakfast": "restaurant_4704",
+            "lunch": "restaurant_3786",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-018",
+      "route": [
+        "Seattle",
+        "San Francisco"
+      ],
+      "budget_usd": 900,
+      "candidate_counts": {
+        "day1_route_date_flights": 19,
+        "day1_allowed_legs": 21,
+        "day3_route_date_flights": 17,
+        "day3_allowed_legs": 19,
+        "destination_accommodations": 11,
+        "origin_restaurants": 30,
+        "destination_restaurants": 27,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 17.836,
+      "z3_check_ms": 4.262,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 890,
+      "independent_cost_usd": 890,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-018",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Seattle to San Francisco",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Seattle",
+              "dest": "San Francisco",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_3749",
+            "lunch": "restaurant_6795",
+            "dinner": "restaurant_7799",
+            "attractions": [],
+            "accommodation": "accommodation_2757"
+          },
+          {
+            "day": 2,
+            "current_city": "San Francisco",
+            "transportation": null,
+            "breakfast": "restaurant_1619",
+            "lunch": "restaurant_1433",
+            "dinner": "restaurant_4133",
+            "attractions": [
+              "attraction_5219"
+            ],
+            "accommodation": "accommodation_2757"
+          },
+          {
+            "day": 3,
+            "current_city": "from San Francisco to Seattle",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "San Francisco",
+              "dest": "Seattle",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_7893",
+            "lunch": "restaurant_1889",
+            "dinner": "restaurant_8566",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-019",
+      "route": [
+        "Providence",
+        "Orlando"
+      ],
+      "budget_usd": 1800,
+      "candidate_counts": {
+        "day1_route_date_flights": 6,
+        "day1_allowed_legs": 8,
+        "day3_route_date_flights": 6,
+        "day3_allowed_legs": 8,
+        "destination_accommodations": 10,
+        "origin_restaurants": 21,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.101,
+      "z3_check_ms": 4.451,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1794,
+      "independent_cost_usd": 1794,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-019",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Providence to Orlando",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Providence",
+              "dest": "Orlando",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_4029",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_4132"
+          },
+          {
+            "day": 2,
+            "current_city": "Orlando",
+            "transportation": null,
+            "breakfast": "restaurant_2824",
+            "lunch": "restaurant_2269",
+            "dinner": "restaurant_4404",
+            "attractions": [
+              "attraction_1308"
+            ],
+            "accommodation": "accommodation_4132"
+          },
+          {
+            "day": 3,
+            "current_city": "from Orlando to Providence",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Orlando",
+              "dest": "Providence",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": "restaurant_6830",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-060",
+      "route": [
+        "New York",
+        "Reno"
+      ],
+      "budget_usd": 11300,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 1,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 1,
+        "destination_accommodations": 10,
+        "origin_restaurants": 23,
+        "destination_restaurants": 35,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.378,
+      "z3_check_ms": 4.06,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 11288,
+      "independent_cost_usd": 11288,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-060",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from New York to Reno",
+            "transportation": {
+              "mode": "flight",
+              "origin": "New York",
+              "dest": "Reno",
+              "flight_id": "F3767722"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_2919"
+          },
+          {
+            "day": 2,
+            "current_city": "Reno",
+            "transportation": null,
+            "breakfast": "restaurant_8600",
+            "lunch": "restaurant_3351",
+            "dinner": "restaurant_9526",
+            "attractions": [
+              "attraction_5097"
+            ],
+            "accommodation": "accommodation_2919"
+          },
+          {
+            "day": 3,
+            "current_city": "from Reno to New York",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Reno",
+              "dest": "New York",
+              "flight_id": "F3765934"
+            },
+            "breakfast": null,
+            "lunch": "restaurant_705",
+            "dinner": "restaurant_6223",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-063",
+      "route": [
+        "Salt Lake City",
+        "Burbank"
+      ],
+      "budget_usd": 7600,
+      "candidate_counts": {
+        "day1_route_date_flights": 5,
+        "day1_allowed_legs": 7,
+        "day3_route_date_flights": 5,
+        "day3_allowed_legs": 7,
+        "destination_accommodations": 9,
+        "origin_restaurants": 25,
+        "destination_restaurants": 31,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 16.983,
+      "z3_check_ms": 3.999,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 6349,
+      "independent_cost_usd": 6349,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-063",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Salt Lake City to Burbank",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Salt Lake City",
+              "dest": "Burbank",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_27",
+            "lunch": "restaurant_8190",
+            "dinner": "restaurant_5794",
+            "attractions": [],
+            "accommodation": "accommodation_635"
+          },
+          {
+            "day": 2,
+            "current_city": "Burbank",
+            "transportation": null,
+            "breakfast": "restaurant_2350",
+            "lunch": "restaurant_4782",
+            "dinner": "restaurant_6785",
+            "attractions": [
+              "attraction_3637"
+            ],
+            "accommodation": "accommodation_635"
+          },
+          {
+            "day": 3,
+            "current_city": "from Burbank to Salt Lake City",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Burbank",
+              "dest": "Salt Lake City",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4042",
+            "lunch": "restaurant_676",
+            "dinner": "restaurant_1520",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-064",
+      "route": [
+        "Denver",
+        "Bozeman"
+      ],
+      "budget_usd": 7000,
+      "candidate_counts": {
+        "day1_route_date_flights": 6,
+        "day1_allowed_legs": 8,
+        "day3_route_date_flights": 9,
+        "day3_allowed_legs": 11,
+        "destination_accommodations": 12,
+        "origin_restaurants": 22,
+        "destination_restaurants": 28,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.37,
+      "z3_check_ms": 3.677,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 6646,
+      "independent_cost_usd": 6646,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-064",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Denver to Bozeman",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Denver",
+              "dest": "Bozeman",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_5202",
+            "lunch": "restaurant_9427",
+            "dinner": "restaurant_4720",
+            "attractions": [],
+            "accommodation": "accommodation_1743"
+          },
+          {
+            "day": 2,
+            "current_city": "Bozeman",
+            "transportation": null,
+            "breakfast": "restaurant_8847",
+            "lunch": "restaurant_7291",
+            "dinner": "restaurant_5990",
+            "attractions": [
+              "attraction_4838"
+            ],
+            "accommodation": "accommodation_1743"
+          },
+          {
+            "day": 3,
+            "current_city": "from Bozeman to Denver",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Bozeman",
+              "dest": "Denver",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_9016",
+            "lunch": "restaurant_8718",
+            "dinner": "restaurant_5208",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-065",
+      "route": [
+        "Manchester",
+        "Charlotte"
+      ],
+      "budget_usd": 4800,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 3,
+        "day3_allowed_legs": 3,
+        "destination_accommodations": 14,
+        "origin_restaurants": 35,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.02,
+      "z3_check_ms": 4.332,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 4792,
+      "independent_cost_usd": 4792,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-065",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Manchester to Charlotte",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Manchester",
+              "dest": "Charlotte",
+              "flight_id": "F3785421"
+            },
+            "breakfast": "restaurant_3739",
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_782"
+          },
+          {
+            "day": 2,
+            "current_city": "Charlotte",
+            "transportation": null,
+            "breakfast": "restaurant_9375",
+            "lunch": "restaurant_5692",
+            "dinner": "restaurant_4942",
+            "attractions": [
+              "attraction_2929"
+            ],
+            "accommodation": "accommodation_782"
+          },
+          {
+            "day": 3,
+            "current_city": "from Charlotte to Manchester",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Charlotte",
+              "dest": "Manchester",
+              "flight_id": "F3786316"
+            },
+            "breakfast": "restaurant_7134",
+            "lunch": "restaurant_6959",
+            "dinner": "restaurant_2390",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-068",
+      "route": [
+        "Panama City",
+        "Nashville"
+      ],
+      "budget_usd": 2900,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 8,
+        "origin_restaurants": 28,
+        "destination_restaurants": 23,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 11.878,
+      "z3_check_ms": 3.504,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1418,
+      "independent_cost_usd": 1418,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-068",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Panama City to Nashville",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Panama City",
+              "dest": "Nashville",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_5531",
+            "lunch": "restaurant_7572",
+            "dinner": "restaurant_7304",
+            "attractions": [],
+            "accommodation": "accommodation_1763"
+          },
+          {
+            "day": 2,
+            "current_city": "Nashville",
+            "transportation": null,
+            "breakfast": "restaurant_1563",
+            "lunch": "restaurant_8380",
+            "dinner": "restaurant_2159",
+            "attractions": [
+              "attraction_842"
+            ],
+            "accommodation": "accommodation_1763"
+          },
+          {
+            "day": 3,
+            "current_city": "from Nashville to Panama City",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Nashville",
+              "dest": "Panama City",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4414",
+            "lunch": "restaurant_9398",
+            "dinner": "restaurant_3036",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-069",
+      "route": [
+        "Valparaiso",
+        "Belleville"
+      ],
+      "budget_usd": 6600,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 1,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 1,
+        "destination_accommodations": 20,
+        "origin_restaurants": 35,
+        "destination_restaurants": 27,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.04,
+      "z3_check_ms": 4.422,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 6590,
+      "independent_cost_usd": 6590,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-069",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Valparaiso to Belleville",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Valparaiso",
+              "dest": "Belleville",
+              "flight_id": "F3579167"
+            },
+            "breakfast": null,
+            "lunch": "restaurant_8412",
+            "dinner": "restaurant_1439",
+            "attractions": [],
+            "accommodation": "accommodation_4601"
+          },
+          {
+            "day": 2,
+            "current_city": "Belleville",
+            "transportation": null,
+            "breakfast": "restaurant_2266",
+            "lunch": "restaurant_8469",
+            "dinner": "restaurant_2866",
+            "attractions": [
+              "attraction_984"
+            ],
+            "accommodation": "accommodation_4601"
+          },
+          {
+            "day": 3,
+            "current_city": "from Belleville to Valparaiso",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Belleville",
+              "dest": "Valparaiso",
+              "flight_id": "F3571908"
+            },
+            "breakfast": "restaurant_3694",
+            "lunch": "restaurant_4211",
+            "dinner": "restaurant_3281",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-073",
+      "route": [
+        "Charlotte",
+        "Hilton Head"
+      ],
+      "budget_usd": 7000,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 13,
+        "origin_restaurants": 30,
+        "destination_restaurants": 31,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 18.373,
+      "z3_check_ms": 4.217,
+      "z3_status": "sat",
+      "status": "unverified",
+      "model_cost_usd": 4214,
+      "independent_cost_usd": 4214,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": false,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            false,
+            "The cuisine Italian is not satisfied."
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-073",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Charlotte to Hilton Head",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Charlotte",
+              "dest": "Hilton Head",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_1781",
+            "lunch": "restaurant_5193",
+            "dinner": "restaurant_6096",
+            "attractions": [],
+            "accommodation": "accommodation_4154"
+          },
+          {
+            "day": 2,
+            "current_city": "Hilton Head",
+            "transportation": null,
+            "breakfast": "restaurant_771",
+            "lunch": "restaurant_8668",
+            "dinner": "restaurant_4067",
+            "attractions": [
+              "attraction_529"
+            ],
+            "accommodation": "accommodation_4154"
+          },
+          {
+            "day": 3,
+            "current_city": "from Hilton Head to Charlotte",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Hilton Head",
+              "dest": "Charlotte",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4942",
+            "lunch": "restaurant_2768",
+            "dinner": "restaurant_9479",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-074",
+      "route": [
+        "Jacksonville",
+        "Washington"
+      ],
+      "budget_usd": 1000,
+      "candidate_counts": {
+        "day1_route_date_flights": 8,
+        "day1_allowed_legs": 10,
+        "day3_route_date_flights": 6,
+        "day3_allowed_legs": 8,
+        "destination_accommodations": 14,
+        "origin_restaurants": 65,
+        "destination_restaurants": 18,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 17.109,
+      "z3_check_ms": 8.34,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 994,
+      "independent_cost_usd": 994,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-074",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Jacksonville to Washington",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Jacksonville",
+              "dest": "Washington",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1680"
+          },
+          {
+            "day": 2,
+            "current_city": "Washington",
+            "transportation": null,
+            "breakfast": "restaurant_6768",
+            "lunch": "restaurant_282",
+            "dinner": "restaurant_6503",
+            "attractions": [
+              "attraction_3274"
+            ],
+            "accommodation": "accommodation_1680"
+          },
+          {
+            "day": 3,
+            "current_city": "from Washington to Jacksonville",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Washington",
+              "dest": "Jacksonville",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_5446",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-075",
+      "route": [
+        "Appleton",
+        "Charlotte"
+      ],
+      "budget_usd": 9500,
+      "candidate_counts": {
+        "day1_route_date_flights": 1,
+        "day1_allowed_legs": 3,
+        "day3_route_date_flights": 1,
+        "day3_allowed_legs": 3,
+        "destination_accommodations": 14,
+        "origin_restaurants": 36,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.635,
+      "z3_check_ms": 4.072,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 6504,
+      "independent_cost_usd": 6504,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-075",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Appleton to Charlotte",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Appleton",
+              "dest": "Charlotte",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_8033",
+            "lunch": "restaurant_2073",
+            "dinner": "restaurant_468",
+            "attractions": [],
+            "accommodation": "accommodation_568"
+          },
+          {
+            "day": 2,
+            "current_city": "Charlotte",
+            "transportation": null,
+            "breakfast": "restaurant_9137",
+            "lunch": "restaurant_3091",
+            "dinner": "restaurant_5692",
+            "attractions": [
+              "attraction_2939"
+            ],
+            "accommodation": "accommodation_568"
+          },
+          {
+            "day": 3,
+            "current_city": "from Charlotte to Appleton",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Charlotte",
+              "dest": "Appleton",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_3739",
+            "lunch": "restaurant_2628",
+            "dinner": "restaurant_2146",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-076",
+      "route": [
+        "Cleveland",
+        "Baltimore"
+      ],
+      "budget_usd": 1700,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 17,
+        "origin_restaurants": 20,
+        "destination_restaurants": 43,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.201,
+      "z3_check_ms": 6.14,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1692,
+      "independent_cost_usd": 1692,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-076",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Cleveland to Baltimore",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Cleveland",
+              "dest": "Baltimore",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_122"
+          },
+          {
+            "day": 2,
+            "current_city": "Baltimore",
+            "transportation": null,
+            "breakfast": "restaurant_7563",
+            "lunch": "restaurant_2310",
+            "dinner": "restaurant_220",
+            "attractions": [
+              "attraction_2410"
+            ],
+            "accommodation": "accommodation_122"
+          },
+          {
+            "day": 3,
+            "current_city": "from Baltimore to Cleveland",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Baltimore",
+              "dest": "Cleveland",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_3447",
+            "dinner": "restaurant_667",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-077",
+      "route": [
+        "Chicago",
+        "Albuquerque"
+      ],
+      "budget_usd": 1600,
+      "candidate_counts": {
+        "day1_route_date_flights": 4,
+        "day1_allowed_legs": 6,
+        "day3_route_date_flights": 4,
+        "day3_allowed_legs": 6,
+        "destination_accommodations": 8,
+        "origin_restaurants": 24,
+        "destination_restaurants": 39,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.479,
+      "z3_check_ms": 4.51,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1595,
+      "independent_cost_usd": 1595,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-077",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Chicago to Albuquerque",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Chicago",
+              "dest": "Albuquerque",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1739"
+          },
+          {
+            "day": 2,
+            "current_city": "Albuquerque",
+            "transportation": null,
+            "breakfast": "restaurant_569",
+            "lunch": "restaurant_8725",
+            "dinner": "restaurant_9439",
+            "attractions": [
+              "attraction_818"
+            ],
+            "accommodation": "accommodation_4801"
+          },
+          {
+            "day": 3,
+            "current_city": "from Albuquerque to Chicago",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Albuquerque",
+              "dest": "Chicago",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_3214",
+            "dinner": "restaurant_2124",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-078",
+      "route": [
+        "Eugene",
+        "Los Angeles"
+      ],
+      "budget_usd": 1700,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 12,
+        "origin_restaurants": 26,
+        "destination_restaurants": 29,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 12.635,
+      "z3_check_ms": 3.809,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1337,
+      "independent_cost_usd": 1337,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-078",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Eugene to Los Angeles",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Eugene",
+              "dest": "Los Angeles",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_2659",
+            "lunch": "restaurant_7676",
+            "dinner": "restaurant_4814",
+            "attractions": [],
+            "accommodation": "accommodation_4813"
+          },
+          {
+            "day": 2,
+            "current_city": "Los Angeles",
+            "transportation": null,
+            "breakfast": "restaurant_5528",
+            "lunch": "restaurant_1365",
+            "dinner": "restaurant_4791",
+            "attractions": [
+              "attraction_4997"
+            ],
+            "accommodation": "accommodation_4813"
+          },
+          {
+            "day": 3,
+            "current_city": "from Los Angeles to Eugene",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Los Angeles",
+              "dest": "Eugene",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_7616",
+            "lunch": "restaurant_1398",
+            "dinner": "restaurant_4556",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-079",
+      "route": [
+        "Atlanta",
+        "Chicago"
+      ],
+      "budget_usd": 1900,
+      "candidate_counts": {
+        "day1_route_date_flights": 22,
+        "day1_allowed_legs": 24,
+        "day3_route_date_flights": 21,
+        "day3_allowed_legs": 23,
+        "destination_accommodations": 13,
+        "origin_restaurants": 39,
+        "destination_restaurants": 24,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 16.636,
+      "z3_check_ms": 4.43,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1890,
+      "independent_cost_usd": 1890,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            null,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-079",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Atlanta to Chicago",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Atlanta",
+              "dest": "Chicago",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_3163"
+          },
+          {
+            "day": 2,
+            "current_city": "Chicago",
+            "transportation": null,
+            "breakfast": "restaurant_1510",
+            "lunch": "restaurant_2360",
+            "dinner": "restaurant_5811",
+            "attractions": [
+              "attraction_3805"
+            ],
+            "accommodation": "accommodation_3163"
+          },
+          {
+            "day": 3,
+            "current_city": "from Chicago to Atlanta",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Chicago",
+              "dest": "Atlanta",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_7599",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-120",
+      "route": [
+        "Asheville",
+        "Minneapolis"
+      ],
+      "budget_usd": 2300,
+      "candidate_counts": {
+        "day1_route_date_flights": 0,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 0,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 17,
+        "origin_restaurants": 20,
+        "destination_restaurants": 37,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.292,
+      "z3_check_ms": 6.158,
+      "z3_status": "sat",
+      "status": "unverified",
+      "model_cost_usd": 2289,
+      "independent_cost_usd": 2289,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": false,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            false,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-120",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Asheville to Minneapolis",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Asheville",
+              "dest": "Minneapolis",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_9257",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1311"
+          },
+          {
+            "day": 2,
+            "current_city": "Minneapolis",
+            "transportation": null,
+            "breakfast": "restaurant_6650",
+            "lunch": "restaurant_250",
+            "dinner": "restaurant_6118",
+            "attractions": [
+              "attraction_551"
+            ],
+            "accommodation": "accommodation_1311"
+          },
+          {
+            "day": 3,
+            "current_city": "from Minneapolis to Asheville",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Minneapolis",
+              "dest": "Asheville",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_9498",
+            "lunch": null,
+            "dinner": "restaurant_8131",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-121",
+      "route": [
+        "Ithaca",
+        "Newark"
+      ],
+      "budget_usd": 1200,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 3,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 3,
+        "destination_accommodations": 15,
+        "origin_restaurants": 36,
+        "destination_restaurants": 33,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.713,
+      "z3_check_ms": 4.718,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1180,
+      "independent_cost_usd": 1180,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-121",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Ithaca to Newark",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Ithaca",
+              "dest": "Newark",
+              "flight_id": "F3924332"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": "restaurant_5198",
+            "attractions": [],
+            "accommodation": "accommodation_4981"
+          },
+          {
+            "day": 2,
+            "current_city": "Newark",
+            "transportation": null,
+            "breakfast": "restaurant_2440",
+            "lunch": "restaurant_5339",
+            "dinner": "restaurant_3278",
+            "attractions": [
+              "attraction_177"
+            ],
+            "accommodation": "accommodation_4981"
+          },
+          {
+            "day": 3,
+            "current_city": "from Newark to Ithaca",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Newark",
+              "dest": "Ithaca",
+              "flight_id": "F3923348"
+            },
+            "breakfast": "restaurant_5444",
+            "lunch": "restaurant_8099",
+            "dinner": "restaurant_473",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-122",
+      "route": [
+        "Nashville",
+        "Detroit"
+      ],
+      "budget_usd": 2200,
+      "candidate_counts": {
+        "day1_route_date_flights": 6,
+        "day1_allowed_legs": 7,
+        "day3_route_date_flights": 6,
+        "day3_allowed_legs": 7,
+        "destination_accommodations": 11,
+        "origin_restaurants": 23,
+        "destination_restaurants": 28,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 15.88,
+      "z3_check_ms": 3.685,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 2182,
+      "independent_cost_usd": 2182,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-122",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Nashville to Detroit",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Nashville",
+              "dest": "Detroit",
+              "flight_id": "F3557342"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": "restaurant_3506",
+            "attractions": [],
+            "accommodation": "accommodation_4543"
+          },
+          {
+            "day": 2,
+            "current_city": "Detroit",
+            "transportation": null,
+            "breakfast": "restaurant_5952",
+            "lunch": "restaurant_1140",
+            "dinner": "restaurant_2683",
+            "attractions": [
+              "attraction_5244"
+            ],
+            "accommodation": "accommodation_4543"
+          },
+          {
+            "day": 3,
+            "current_city": "from Detroit to Nashville",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Detroit",
+              "dest": "Nashville",
+              "flight_id": "F3525027"
+            },
+            "breakfast": "restaurant_257",
+            "lunch": "restaurant_3470",
+            "dinner": "restaurant_4043",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-123",
+      "route": [
+        "Atlanta",
+        "Knoxville"
+      ],
+      "budget_usd": 1000,
+      "candidate_counts": {
+        "day1_route_date_flights": 6,
+        "day1_allowed_legs": 7,
+        "day3_route_date_flights": 7,
+        "day3_allowed_legs": 8,
+        "destination_accommodations": 17,
+        "origin_restaurants": 39,
+        "destination_restaurants": 23,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 16.312,
+      "z3_check_ms": 4.579,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1000,
+      "independent_cost_usd": 1000,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-123",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Atlanta to Knoxville",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Atlanta",
+              "dest": "Knoxville",
+              "flight_id": "F3645549"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_858"
+          },
+          {
+            "day": 2,
+            "current_city": "Knoxville",
+            "transportation": null,
+            "breakfast": "restaurant_6224",
+            "lunch": "restaurant_8540",
+            "dinner": "restaurant_1865",
+            "attractions": [
+              "attraction_4390"
+            ],
+            "accommodation": "accommodation_858"
+          },
+          {
+            "day": 3,
+            "current_city": "from Knoxville to Atlanta",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Knoxville",
+              "dest": "Atlanta",
+              "flight_id": "F3528859"
+            },
+            "breakfast": "restaurant_1197",
+            "lunch": "restaurant_5045",
+            "dinner": "restaurant_9163",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-124",
+      "route": [
+        "New York",
+        "Charleston"
+      ],
+      "budget_usd": 1600,
+      "candidate_counts": {
+        "day1_route_date_flights": 8,
+        "day1_allowed_legs": 10,
+        "day3_route_date_flights": 11,
+        "day3_allowed_legs": 13,
+        "destination_accommodations": 20,
+        "origin_restaurants": 23,
+        "destination_restaurants": 62,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 24.622,
+      "z3_check_ms": 5.993,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1438,
+      "independent_cost_usd": 1438,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-124",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from New York to Charleston",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "New York",
+              "dest": "Charleston",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_9446",
+            "lunch": "restaurant_6812",
+            "dinner": "restaurant_5517",
+            "attractions": [],
+            "accommodation": "accommodation_128"
+          },
+          {
+            "day": 2,
+            "current_city": "Charleston",
+            "transportation": null,
+            "breakfast": "restaurant_6869",
+            "lunch": "restaurant_7125",
+            "dinner": "restaurant_8541",
+            "attractions": [
+              "attraction_234"
+            ],
+            "accommodation": "accommodation_128"
+          },
+          {
+            "day": 3,
+            "current_city": "from Charleston to New York",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Charleston",
+              "dest": "New York",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_3027",
+            "lunch": "restaurant_6227",
+            "dinner": "restaurant_7061",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-126",
+      "route": [
+        "Daytona Beach",
+        "Atlanta"
+      ],
+      "budget_usd": 2100,
+      "candidate_counts": {
+        "day1_route_date_flights": 4,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 4,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 11,
+        "origin_restaurants": 35,
+        "destination_restaurants": 39,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 15.83,
+      "z3_check_ms": 4.82,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 2073,
+      "independent_cost_usd": 2073,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-126",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Daytona Beach to Atlanta",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Daytona Beach",
+              "dest": "Atlanta",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_3288"
+          },
+          {
+            "day": 2,
+            "current_city": "Atlanta",
+            "transportation": null,
+            "breakfast": "restaurant_7559",
+            "lunch": "restaurant_8441",
+            "dinner": "restaurant_2061",
+            "attractions": [
+              "attraction_3200"
+            ],
+            "accommodation": "accommodation_3288"
+          },
+          {
+            "day": 3,
+            "current_city": "from Atlanta to Daytona Beach",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Atlanta",
+              "dest": "Daytona Beach",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_7853",
+            "lunch": "restaurant_8716",
+            "dinner": "restaurant_1848",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-129",
+      "route": [
+        "South Bend",
+        "Atlanta"
+      ],
+      "budget_usd": 1500,
+      "candidate_counts": {
+        "day1_route_date_flights": 3,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 3,
+        "destination_accommodations": 11,
+        "origin_restaurants": 17,
+        "destination_restaurants": 39,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.657,
+      "z3_check_ms": 4.581,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1494,
+      "independent_cost_usd": 1494,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-129",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from South Bend to Atlanta",
+            "transportation": {
+              "mode": "flight",
+              "origin": "South Bend",
+              "dest": "Atlanta",
+              "flight_id": "F3648988"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_4824"
+          },
+          {
+            "day": 2,
+            "current_city": "Atlanta",
+            "transportation": null,
+            "breakfast": "restaurant_5045",
+            "lunch": "restaurant_7258",
+            "dinner": "restaurant_2899",
+            "attractions": [
+              "attraction_3210"
+            ],
+            "accommodation": "accommodation_4824"
+          },
+          {
+            "day": 3,
+            "current_city": "from Atlanta to South Bend",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Atlanta",
+              "dest": "South Bend",
+              "flight_id": "F3637050"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": "restaurant_4229",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-130",
+      "route": [
+        "Los Angeles",
+        "Detroit"
+      ],
+      "budget_usd": 2000,
+      "candidate_counts": {
+        "day1_route_date_flights": 7,
+        "day1_allowed_legs": 7,
+        "day3_route_date_flights": 8,
+        "day3_allowed_legs": 8,
+        "destination_accommodations": 11,
+        "origin_restaurants": 29,
+        "destination_restaurants": 28,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 17.191,
+      "z3_check_ms": 62.741,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1996,
+      "independent_cost_usd": 1996,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-130",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Los Angeles to Detroit",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Los Angeles",
+              "dest": "Detroit",
+              "flight_id": "F3496477"
+            },
+            "breakfast": "restaurant_1120",
+            "lunch": "restaurant_8035",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1907"
+          },
+          {
+            "day": 2,
+            "current_city": "Detroit",
+            "transportation": null,
+            "breakfast": "restaurant_8956",
+            "lunch": "restaurant_8789",
+            "dinner": "restaurant_5952",
+            "attractions": [
+              "attraction_5243"
+            ],
+            "accommodation": "accommodation_1907"
+          },
+          {
+            "day": 3,
+            "current_city": "from Detroit to Los Angeles",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Detroit",
+              "dest": "Los Angeles",
+              "flight_id": "F3545846"
+            },
+            "breakfast": null,
+            "lunch": "restaurant_851",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-132",
+      "route": [
+        "Houston",
+        "Pensacola"
+      ],
+      "budget_usd": 1100,
+      "candidate_counts": {
+        "day1_route_date_flights": 5,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 5,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 12,
+        "origin_restaurants": 31,
+        "destination_restaurants": 38,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 19.382,
+      "z3_check_ms": 5.007,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1094,
+      "independent_cost_usd": 1094,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-132",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Houston to Pensacola",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Houston",
+              "dest": "Pensacola",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1445"
+          },
+          {
+            "day": 2,
+            "current_city": "Pensacola",
+            "transportation": null,
+            "breakfast": "restaurant_186",
+            "lunch": "restaurant_288",
+            "dinner": "restaurant_415",
+            "attractions": [
+              "attraction_4988"
+            ],
+            "accommodation": "accommodation_1445"
+          },
+          {
+            "day": 3,
+            "current_city": "from Pensacola to Houston",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Pensacola",
+              "dest": "Houston",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": "restaurant_1920",
+            "dinner": "restaurant_8149",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-134",
+      "route": [
+        "Santa Ana",
+        "Houston"
+      ],
+      "budget_usd": 3000,
+      "candidate_counts": {
+        "day1_route_date_flights": 4,
+        "day1_allowed_legs": 5,
+        "day3_route_date_flights": 4,
+        "day3_allowed_legs": 5,
+        "destination_accommodations": 10,
+        "origin_restaurants": 35,
+        "destination_restaurants": 31,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 15.07,
+      "z3_check_ms": 4.777,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 2992,
+      "independent_cost_usd": 2992,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-134",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Santa Ana to Houston",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Santa Ana",
+              "dest": "Houston",
+              "flight_id": "F3897390"
+            },
+            "breakfast": null,
+            "lunch": "restaurant_7655",
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_124"
+          },
+          {
+            "day": 2,
+            "current_city": "Houston",
+            "transportation": null,
+            "breakfast": "restaurant_3943",
+            "lunch": "restaurant_2503",
+            "dinner": "restaurant_4227",
+            "attractions": [
+              "attraction_1943"
+            ],
+            "accommodation": "accommodation_124"
+          },
+          {
+            "day": 3,
+            "current_city": "from Houston to Santa Ana",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Houston",
+              "dest": "Santa Ana",
+              "flight_id": "F3986111"
+            },
+            "breakfast": "restaurant_6845",
+            "lunch": "restaurant_8696",
+            "dinner": "restaurant_2552",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-136",
+      "route": [
+        "Cincinnati",
+        "Philadelphia"
+      ],
+      "budget_usd": 2000,
+      "candidate_counts": {
+        "day1_route_date_flights": 3,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 3,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 10,
+        "origin_restaurants": 28,
+        "destination_restaurants": 29,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 16.137,
+      "z3_check_ms": 3.951,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1994,
+      "independent_cost_usd": 1994,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-136",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Cincinnati to Philadelphia",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Cincinnati",
+              "dest": "Philadelphia",
+              "flight_id": "F4051997"
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_1873"
+          },
+          {
+            "day": 2,
+            "current_city": "Philadelphia",
+            "transportation": null,
+            "breakfast": "restaurant_4977",
+            "lunch": "restaurant_5633",
+            "dinner": "restaurant_701",
+            "attractions": [
+              "attraction_4521"
+            ],
+            "accommodation": "accommodation_1873"
+          },
+          {
+            "day": 3,
+            "current_city": "from Philadelphia to Cincinnati",
+            "transportation": {
+              "mode": "flight",
+              "origin": "Philadelphia",
+              "dest": "Cincinnati",
+              "flight_id": "F3793489"
+            },
+            "breakfast": "restaurant_230",
+            "lunch": "restaurant_3752",
+            "dinner": "restaurant_5135",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-137",
+      "route": [
+        "Elmira",
+        "Detroit"
+      ],
+      "budget_usd": 2200,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 4,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 4,
+        "destination_accommodations": 11,
+        "origin_restaurants": 37,
+        "destination_restaurants": 28,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 14.257,
+      "z3_check_ms": 18.35,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 2196,
+      "independent_cost_usd": 2196,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            null,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-137",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Elmira to Detroit",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Elmira",
+              "dest": "Detroit",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_2961"
+          },
+          {
+            "day": 2,
+            "current_city": "Detroit",
+            "transportation": null,
+            "breakfast": "restaurant_2446",
+            "lunch": "restaurant_5952",
+            "dinner": "restaurant_8956",
+            "attractions": [
+              "attraction_5236"
+            ],
+            "accommodation": "accommodation_2961"
+          },
+          {
+            "day": 3,
+            "current_city": "from Detroit to Elmira",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Detroit",
+              "dest": "Elmira",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_4734",
+            "lunch": "restaurant_8035",
+            "dinner": "restaurant_1554",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-138",
+      "route": [
+        "Fort Wayne",
+        "Charlotte"
+      ],
+      "budget_usd": 1900,
+      "candidate_counts": {
+        "day1_route_date_flights": 2,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 2,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 14,
+        "origin_restaurants": 24,
+        "destination_restaurants": 30,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.331,
+      "z3_check_ms": 4.602,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1894,
+      "independent_cost_usd": 1894,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            null,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            true,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-138",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from Fort Wayne to Charlotte",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Fort Wayne",
+              "dest": "Charlotte",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": null,
+            "attractions": [],
+            "accommodation": "accommodation_568"
+          },
+          {
+            "day": 2,
+            "current_city": "Charlotte",
+            "transportation": null,
+            "breakfast": "restaurant_5659",
+            "lunch": "restaurant_3298",
+            "dinner": "restaurant_4851",
+            "attractions": [
+              "attraction_2923"
+            ],
+            "accommodation": "accommodation_568"
+          },
+          {
+            "day": 3,
+            "current_city": "from Charlotte to Fort Wayne",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Charlotte",
+              "dest": "Fort Wayne",
+              "flight_id": null
+            },
+            "breakfast": null,
+            "lunch": null,
+            "dinner": "restaurant_5370",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    },
+    {
+      "task_id": "validation-139",
+      "route": [
+        "El Paso",
+        "Phoenix"
+      ],
+      "budget_usd": 1900,
+      "candidate_counts": {
+        "day1_route_date_flights": 7,
+        "day1_allowed_legs": 2,
+        "day3_route_date_flights": 7,
+        "day3_allowed_legs": 2,
+        "destination_accommodations": 16,
+        "origin_restaurants": 30,
+        "destination_restaurants": 24,
+        "destination_attractions": 20
+      },
+      "model_build_ms": 13.092,
+      "z3_check_ms": 4.129,
+      "z3_status": "sat",
+      "status": "feasible",
+      "model_cost_usd": 1892,
+      "independent_cost_usd": 1892,
+      "validator_verdict": "pass",
+      "validator_issues": [],
+      "official": {
+        "pass": true,
+        "commonsense": {
+          "is_reasonable_visiting_city": [
+            true,
+            null
+          ],
+          "is_valid_restaurants": [
+            true,
+            null
+          ],
+          "is_valid_attractions": [
+            true,
+            null
+          ],
+          "is_valid_accommodation": [
+            true,
+            null
+          ],
+          "is_valid_transportation": [
+            true,
+            null
+          ],
+          "is_valid_information_in_current_city": [
+            true,
+            null
+          ],
+          "is_valid_information_in_sandbox": [
+            true,
+            null
+          ],
+          "is_not_absent": [
+            true,
+            null
+          ]
+        },
+        "hard": {
+          "valid_cuisine": [
+            true,
+            null
+          ],
+          "valid_room_rule": [
+            true,
+            null
+          ],
+          "valid_transportation": [
+            true,
+            null
+          ],
+          "valid_room_type": [
+            null,
+            null
+          ],
+          "valid_cost": [
+            true,
+            null
+          ]
+        },
+        "error": null
+      },
+      "witness": {
+        "schema_version": "0.1.0",
+        "task_id": "validation-139",
+        "plan_version": 1,
+        "days": [
+          {
+            "day": 1,
+            "current_city": "from El Paso to Phoenix",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "El Paso",
+              "dest": "Phoenix",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_2243",
+            "lunch": "restaurant_6896",
+            "dinner": "restaurant_4591",
+            "attractions": [],
+            "accommodation": "accommodation_3141"
+          },
+          {
+            "day": 2,
+            "current_city": "Phoenix",
+            "transportation": null,
+            "breakfast": "restaurant_5207",
+            "lunch": "restaurant_2323",
+            "dinner": "restaurant_5767",
+            "attractions": [
+              "attraction_2012"
+            ],
+            "accommodation": "accommodation_3141"
+          },
+          {
+            "day": 3,
+            "current_city": "from Phoenix to El Paso",
+            "transportation": {
+              "mode": "self-driving",
+              "origin": "Phoenix",
+              "dest": "El Paso",
+              "flight_id": null
+            },
+            "breakfast": "restaurant_8170",
+            "lunch": "restaurant_1260",
+            "dinner": "restaurant_6743",
+            "attractions": [],
+            "accommodation": null
+          }
+        ],
+        "extras": {}
+      }
+    }
+  ]
+}
