@@ -1,0 +1,422 @@
+{
+ "validation-000": [
+  {
+   "text": "Reduce the budget by 25% and keep this hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.75
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the breakfast on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.breakfast"
+    }
+   ]
+  }
+ ],
+ "validation-002": [
+  {
+   "text": "Please reduce the budget by $200.",
+   "ops": [
+    {
+     "op": "set_budget",
+     "value": 900
+    }
+   ]
+  },
+  {
+   "text": "Please keep both flights.",
+   "ops": [
+    {
+     "op": "lock",
+     "field": "transportation"
+    }
+   ]
+  }
+ ],
+ "validation-003": [
+  {
+   "text": "Reduce the budget by 25% and keep this hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.75
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Please swap the dinner on day 1 for something else.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day1.dinner"
+    }
+   ]
+  }
+ ],
+ "validation-007": [
+  {
+   "text": "Reduce the budget by 20% and keep this hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Remove the hotel lock; all other requirements stay.",
+   "ops": [
+    {
+     "op": "unlock",
+     "field": "accommodation"
+    }
+   ]
+  }
+ ],
+ "validation-008": [
+  {
+   "text": "Please find a different hotel.",
+   "ops": [
+    {
+     "op": "exclude",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Great, thanks. Keep everything else as is.",
+   "ops": []
+  }
+ ],
+ "validation-009": [
+  {
+   "text": "I don't like the hotel, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Great, thanks. Keep everything else as is.",
+   "ops": []
+  }
+ ],
+ "validation-010": [
+  {
+   "text": "I don't like the breakfast on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.breakfast"
+    }
+   ]
+  },
+  {
+   "text": "Our budget is now $1,400.",
+   "ops": [
+    {
+     "op": "set_budget",
+     "value": 1400
+    }
+   ]
+  }
+ ],
+ "validation-011": [
+  {
+   "text": "We'd also like to try Italian food.",
+   "ops": [
+    {
+     "op": "add",
+     "type": "cuisine",
+     "value": [
+      "Italian"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Replace the attractions on day 2.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.attractions"
+    }
+   ]
+  }
+ ],
+ "validation-016": [
+  {
+   "text": "Please cut the budget by 10%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.9
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the dinner on day 1, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day1.dinner"
+    }
+   ]
+  }
+ ],
+ "validation-019": [
+  {
+   "text": "Please include some Indian restaurants as well.",
+   "ops": [
+    {
+     "op": "add",
+     "type": "cuisine",
+     "value": [
+      "Indian"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Replace the attractions on day 2.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.attractions"
+    }
+   ]
+  }
+ ],
+ "validation-060": [
+  {
+   "text": "We don't want to drive ourselves.",
+   "ops": [
+    {
+     "op": "add",
+     "type": "transportation",
+     "value": "no self-driving"
+    }
+   ]
+  },
+  {
+   "text": "We no longer need the accommodation to allow children under 10.",
+   "ops": [
+    {
+     "op": "withdraw",
+     "type": "house_rule"
+    }
+   ]
+  }
+ ],
+ "validation-063": [
+  {
+   "text": "We also need an accommodation where smoking is allowed.",
+   "ops": [
+    {
+     "op": "add",
+     "type": "house_rule",
+     "value": "smoking"
+    }
+   ]
+  },
+  {
+   "text": "We no longer care about the room type.",
+   "ops": [
+    {
+     "op": "withdraw",
+     "type": "room_type"
+    }
+   ]
+  }
+ ],
+ "validation-074": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "I don't like the breakfast on day 2, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.breakfast"
+    }
+   ]
+  }
+ ],
+ "validation-076": [
+  {
+   "text": "I don't like the hotel, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Looks good, everything else stays the same.",
+   "ops": []
+  }
+ ],
+ "validation-077": [
+  {
+   "text": "We no longer care about the room type.",
+   "ops": [
+    {
+     "op": "withdraw",
+     "type": "room_type"
+    }
+   ]
+  },
+  {
+   "text": "We loved the dinner on day 2, please keep it.",
+   "ops": [
+    {
+     "op": "lock",
+     "slot": "day2.dinner"
+    }
+   ]
+  }
+ ],
+ "validation-078": [
+  {
+   "text": "We'd also like to try French food.",
+   "ops": [
+    {
+     "op": "add",
+     "type": "cuisine",
+     "value": [
+      "French"
+     ]
+    }
+   ]
+  },
+  {
+   "text": "I don't like the attractions on day 2, swap them.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.attractions"
+    }
+   ]
+  }
+ ],
+ "validation-079": [
+  {
+   "text": "I don't like the dinner on day 1, please replace it.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day1.dinner"
+    }
+   ]
+  },
+  {
+   "text": "Our budget is now $1,600.",
+   "ops": [
+    {
+     "op": "set_budget",
+     "value": 1600
+    }
+   ]
+  }
+ ],
+ "validation-120": [
+  {
+   "text": "Please swap the breakfast on day 2 for something else.",
+   "ops": [
+    {
+     "op": "exclude",
+     "slot": "day2.breakfast"
+    }
+   ]
+  },
+  {
+   "text": "Our budget is now $2,100.",
+   "ops": [
+    {
+     "op": "set_budget",
+     "value": 2100
+    }
+   ]
+  }
+ ],
+ "validation-121": [
+  {
+   "text": "Can you lower our budget by $100?",
+   "ops": [
+    {
+     "op": "set_budget",
+     "value": 1100
+    }
+   ]
+  },
+  {
+   "text": "Please keep both flights.",
+   "ops": [
+    {
+     "op": "lock",
+     "field": "transportation"
+    }
+   ]
+  }
+ ],
+ "validation-122": [
+  {
+   "text": "Please cut the budget by 20%, but keep the hotel.",
+   "ops": [
+    {
+     "op": "scale_budget",
+     "factor": 0.8
+    },
+    {
+     "op": "lock",
+     "field": "accommodation"
+    }
+   ]
+  },
+  {
+   "text": "Remove the hotel lock; all other requirements stay.",
+   "ops": [
+    {
+     "op": "unlock",
+     "field": "accommodation"
+    }
+   ]
+  }
+ ]
+}
