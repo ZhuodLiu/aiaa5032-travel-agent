@@ -1,10 +1,10 @@
 # Full closed loop (proposal Table 8): targeted expansion, local-first repair
 # with fallback widening, minimum-change objective, validation feedback.
-# Modules are the mocks until A/B/C register their implementations.
+# A and B use the shared mocks; C uses the exact Z3 planner.
 modules:
   constraint_manager: oracle
   retriever: fixed_topk
-  planner: greedy
+  planner: z3
   validator: reference
   policy: rules
 params:

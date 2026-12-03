@@ -39,7 +39,8 @@ def test_revision_cycle(session, task):
     assert r1.validation.recomputed_cost <= 600
     assert r1.plan.day(1).accommodation == hotel and r1.plan.day(2).accommodation == hotel
     assert r1.budget.expansions == 1
-    assert r1.changed_slots == ["day2.dinner"]  # only the most expensive meal changes
+    assert len(r1.changed_slots) == 1  # Z3 changes one meal; tied meal assignments may vary
+    assert r1.changed_slots[0].startswith("day2.")
 
     # replace one entity: exactly that slot changes
     lunch = r1.plan.day(2).lunch
@@ -52,7 +53,7 @@ def test_revision_cycle(session, task):
     r3 = session.handle_turn("Make it $100.", meta={"revision": [{"op": "set_budget", "value": 100}]})
     assert r3.outcome == "failure"
     assert r3.extras["kind"] == "infeasible"
-    assert r3.extras["proved"] is False  # the greedy mock is heuristic: never claims a proof
+    assert r3.extras["proved"] is True  # Z3 exhaustively proved infeasibility in the supplied candidates
     assert session.accepted_plan.plan_version == r2.plan.plan_version  # the user keeps the last good plan
 
 
