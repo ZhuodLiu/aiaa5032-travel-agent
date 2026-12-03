@@ -18,6 +18,7 @@ import argparse
 import json
 import time
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +55,7 @@ def main() -> None:
     ap.add_argument("--config", default="full", help="config used to produce the seed plans")
     ap.add_argument("--validator", default="reference", help="validator under test: reference | llm_judge")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--workers", type=int, default=1, help="concurrent validator calls (use ~16 for LLM judges)")
     args = ap.parse_args()
 
     db = TravelDB()
@@ -66,24 +68,33 @@ def main() -> None:
     run_id = f"{time.strftime('%Y%m%d-%H%M%S')}-faults-{args.validator}"
     harness = Harness(args.config, db=db, trace_dir=ROOT / "runs" / "traces", run_id=run_id)
 
-    records: list[dict[str, Any]] = []
+    cases: list[tuple[dict[str, Any], str, Any, Any, Fault | None, bool]] = []
     for t in tasks:
         res = harness.session(t["task_id"], meta={"task": rows[t["index"]]}).handle_turn(rows[t["index"]]["query"])
         if res.outcome != "success" or res.plan is None or res.spec is None:
             continue
-        cases = [("clean", res.spec, res.plan, None, True)]
-        cases += [(f.name, f.spec, f.plan, f, f.official_scope) for f in inject_all(db, res.spec, res.plan)]
-        for name, spec, plan, fault, official_scope in cases:
-            report = validator.validate(spec, plan)
-            off = official_check(spec_to_query(spec, t["level"]), to_official(plan, db))
-            records.append({
-                "task_id": t["task_id"], "fault": name, "official_scope": official_scope,
-                "validator_verdict": report.verdict,
-                "validator_detects": report.verdict != "pass",
-                "validator_right_check": right_check(report, fault),
-                "official_detects": not off["pass"],
-                "validator_tokens": report.extras.get("tokens", 0),
-            })
+        cases.append((t, "clean", res.spec, res.plan, None, True))
+        cases += [(t, f.name, f.spec, f.plan, f, f.official_scope) for f in inject_all(db, res.spec, res.plan)]
+
+    def judge(case: tuple) -> Any:
+        _, _, spec, plan, _, _ = case
+        return validator.validate(spec, plan)
+
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        reports = list(pool.map(judge, cases))
+
+    records: list[dict[str, Any]] = []
+    for (t, name, spec, plan, fault, official_scope), report in zip(cases, reports, strict=True):
+        off = official_check(spec_to_query(spec, t["level"]), to_official(plan, db))
+        records.append({
+            "task_id": t["task_id"], "fault": name, "official_scope": official_scope,
+            "validator_verdict": report.verdict,
+            "validator_detects": report.verdict != "pass",
+            "validator_right_check": right_check(report, fault),
+            "official_detects": not off["pass"],
+            "validator_tokens": report.extras.get("tokens", 0),
+            "validator_flags": sorted({c.check for c in report.checks if c.status != "pass"}),
+        })
 
     by: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for r in records:

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import math
 import sqlite3
+import threading
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -73,9 +74,18 @@ class TravelDB:
         if not path.exists():
             raise FileNotFoundError(f"{path} not found; run scripts/build_db.py first")
         self.path = path
-        self.conn = sqlite3.connect(f"file:{path}?mode=ro", uri=True, check_same_thread=False)
-        self.conn.row_factory = sqlite3.Row
+        self._local = threading.local()
         self._cities: dict[str, str] | None = None
+
+    @property
+    def conn(self) -> sqlite3.Connection:
+        """One read-only connection per thread, so concurrent experiments are safe."""
+        c = getattr(self._local, "conn", None)
+        if c is None:
+            c = sqlite3.connect(f"file:{self.path}?mode=ro", uri=True)
+            c.row_factory = sqlite3.Row
+            self._local.conn = c
+        return c
 
     # ------------------------------------------------------------- lookups
     def get(self, entity_id: str) -> dict[str, Any] | None:
@@ -172,7 +182,10 @@ class TravelDB:
         """Render an entity the way TravelPlanner's evaluator expects it,
         e.g. ``"Catfish Charlie's, Myrtle Beach"``. Flights get the full
         ``"Flight Number: F…, from X to Y, Departure Time: …, Arrival Time: …"``."""
-        row = self.get(entity_id)
+        try:
+            row = self.get(entity_id)
+        except ValueError:  # malformed id (e.g. an unresolved marker from the plan parser)
+            return None
         if row is None:
             return None
         if kind_of(entity_id) == "flight":

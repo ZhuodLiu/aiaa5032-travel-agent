@@ -43,9 +43,15 @@ JUDGE_RULE_OF_CHECK = {
     "cuisine": 9, "transportation": 9, "lock": 10, "exclude": 10,
 }
 
-SYSTEM = ("You are a meticulous auditor of travel plans. Judge only from the evidence given. If a "
-          "requirement cannot be checked from the evidence, the verdict is insufficient_info. Reply with "
-          "one JSON object only.")
+SYSTEM = ("You are a meticulous auditor of travel plans. Check every rule against the plan and the database "
+          "records. Report a violation only when specific records or values show it; never report a rule merely "
+          "because it exists. If every rule holds, the verdict is pass with an empty violation list. If a "
+          "requirement cannot be checked from the evidence, the verdict is insufficient_info. Reply with one JSON "
+          "object only.")
+REPLY_FORMAT = ('Reply as JSON: {"verdict": "pass" | "violation" | "insufficient_info", "violations": '
+                '[{"slot": "<slot id, e.g. dayN.lunch, or plan>", "rule": <rule number>, '
+                '"evidence": "<record ids and values that show it>", "reason": "<short>"}]}. '
+                'Use "violations": [] when the verdict is pass.')
 
 
 def describe_constraint(c: Any) -> str:
@@ -117,20 +123,24 @@ def render_prompt(db: TravelDB, spec: RequestSpec, plan: Plan) -> str:
     rules = "\n".join(f"{i}. {r}" for i, r in enumerate(RULES, 1))
     return (f"## Request\nFrom {t.org} to {t.dest}, {t.days} days ({', '.join(t.dates)}), {t.people_number} "
             f"people, visiting {t.visiting_city_number} city(ies).\nRequirements:\n{cons}\n\n## Rules\n{rules}\n\n"
-            f"## Plan\n{render_plan(plan)}\n\n## Database records\n" + "\n".join(records) +
-            '\n\nReply as JSON: {"verdict": "pass" | "violation" | "insufficient_info", "violations": '
-            '[{"slot": "day2.lunch", "rule": <rule number>, "reason": "<short>"}]}')
+            f"## Plan\n{render_plan(plan)}\n\n## Database records\n" + "\n".join(records) + "\n\n" + REPLY_FORMAT)
 
 
 @register("validator", "llm_judge")
 class LLMJudgeValidator:
-    def __init__(self, db: TravelDB, llm: LLMClient, max_tokens: int = 1200, **_: Any):
-        self.db, self.llm, self.max_tokens = db, llm, max_tokens
+    """``thinking=True`` lets a hybrid-reasoning model (Qwen3) reason before
+    answering: slower and costlier, but the fairer "strong judge" baseline."""
+
+    def __init__(self, db: TravelDB, llm: LLMClient, thinking: bool = False, max_tokens: int | None = None,
+                 **_: Any):
+        self.db, self.llm, self.thinking = db, llm, thinking
+        self.max_tokens = max_tokens or (8192 if thinking else 1200)
 
     def validate(self, spec: RequestSpec, plan: Plan, prev_plan: Plan | None = None) -> ValidationReport:
         prompt = render_prompt(self.db, spec, plan)
+        mode = {"chat_template_kwargs": {"enable_thinking": self.thinking}}
         resp = self.llm.chat([{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}],
-                             json_mode=True, max_tokens=self.max_tokens, tag="judge")
+                             json_mode=not self.thinking, max_tokens=self.max_tokens, tag="judge", extra_body=mode)
         extras: dict[str, Any] = {"tokens": resp.prompt_tokens + resp.completion_tokens, "raw": resp.text[:2000]}
         try:
             out = resp.json()
@@ -145,8 +155,9 @@ class LLMJudgeValidator:
         checks = []
         for v in violations:
             v = v if isinstance(v, dict) else {"reason": str(v)}
-            checks.append(CheckResult(check=f"judge_rule_{v.get('rule', '?')}", status="fail",
-                                      slot=v.get("slot") or None, message=str(v.get("reason", ""))[:300]))
+            msg = "; ".join(str(v[k]) for k in ("reason", "evidence") if v.get(k))
+            checks.append(CheckResult(check=f"judge_rule_{str(v.get('rule', '?')).strip()}", status="fail",
+                                      slot=v.get("slot") or None, message=msg[:400]))
         if verdict == "violation" and not checks:
             checks.append(CheckResult(check="judge_rule_?", status="fail", message="violation without details"))
         if verdict == "pass":
@@ -157,3 +168,11 @@ class LLMJudgeValidator:
         return ValidationReport(task_id=spec.task_id, plan_version=plan.plan_version, verdict=final, checks=checks,
                                 violated_slots=sorted({c.slot for c in checks if c.status == "fail" and c.slot}),
                                 extras=extras)
+
+
+@register("validator", "llm_judge_thinking")
+class LLMJudgeThinkingValidator(LLMJudgeValidator):
+    """The same judge with Qwen3's reasoning enabled."""
+
+    def __init__(self, db: TravelDB, llm: LLMClient, **kw: Any):
+        super().__init__(db, llm, thinking=True, **kw)

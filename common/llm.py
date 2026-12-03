@@ -6,8 +6,10 @@ to a local Ollama/vLLM Qwen, an OpenAI model, or a university endpoint.
 * Every call is counted (calls, tokens, estimated USD) so experiment cost is
   comparable across configurations. The harness reads ``client.stats``.
 
-Configure via environment or constructor:
-    LLM_MODEL=qwen3:8b LLM_BASE_URL=http://localhost:11434/v1 LLM_API_KEY=ollama
+Configure via environment, a git-ignored ``.env`` at the repo root (see
+``.env.example``), or the constructor:
+    LLM_MODEL=qwen3-8b LLM_BASE_URL=http://127.0.0.1:18000/v1 LLM_API_KEY=...
+    LLM_EXTRA_BODY='{"chat_template_kwargs": {"enable_thinking": false}}'   # vLLM + Qwen3: no thinking
 """
 
 from __future__ import annotations
@@ -22,9 +24,28 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from types import SimpleNamespace
 from typing import Any
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CACHE = ROOT / ".cache" / "llm"
+
+
+def load_dotenv(path: Path = ROOT / ".env") -> None:
+    """Minimal KEY=VALUE loader; existing environment variables win."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in "'\"":
+            value = value[1:-1]
+        os.environ.setdefault(key.strip(), value)
+
+
+load_dotenv()
 
 
 @dataclass
@@ -86,10 +107,13 @@ class LLMClient:
         price_per_mtok: tuple[float, float] = (0.0, 0.0),  # (input, output) USD per million tokens
         temperature: float = 0.0,
         max_retries: int = 2,
+        extra_body: dict[str, Any] | None = None,  # provider-specific request fields
     ):
         self.model = model or os.environ.get("LLM_MODEL", "qwen3:8b")
         self.base_url = base_url or os.environ.get("LLM_BASE_URL", "http://localhost:11434/v1")
         self.api_key = api_key or os.environ.get("LLM_API_KEY", "ollama")
+        env_extra = os.environ.get("LLM_EXTRA_BODY")
+        self.extra_body = extra_body if extra_body is not None else (json.loads(env_extra) if env_extra else None)
         self.cache_dir = Path(cache_dir) if cache_dir else None
         self.price = price_per_mtok
         self.temperature = temperature
@@ -113,6 +137,7 @@ class LLMClient:
         temperature: float | None = None,
         max_tokens: int | None = None,
         tag: str = "",
+        extra_body: dict[str, Any] | None = None,  # per-call override, merged over the client's extra_body
     ) -> LLMResponse:
         params: dict[str, Any] = {
             "model": self.model,
@@ -123,6 +148,9 @@ class LLMClient:
             params["max_tokens"] = max_tokens
         if json_mode:
             params["response_format"] = {"type": "json_object"}
+        merged = {**(self.extra_body or {}), **(extra_body or {})}
+        if merged:
+            params["extra_body"] = merged
 
         key = self._cache_key(params)
         cached = self._cache_get(key)
@@ -154,7 +182,13 @@ class LLMClient:
         if self._client is None:
             from openai import OpenAI  # imported lazily so the package is optional at import time
 
-            self._client = OpenAI(base_url=self.base_url, api_key=self.api_key, max_retries=self.max_retries)
+            kwargs: dict[str, Any] = {}
+            if urlparse(self.base_url).hostname in ("localhost", "127.0.0.1", "::1"):
+                import httpx  # an SSH tunnel on this machine must not go through HTTP(S)_PROXY
+
+                kwargs["http_client"] = httpx.Client(trust_env=False, timeout=600)
+            self._client = OpenAI(base_url=self.base_url, api_key=self.api_key, max_retries=self.max_retries,
+                                  **kwargs)
         return self._client.chat.completions.create(**params)
 
     def _cache_key(self, params: dict[str, Any]) -> str:
@@ -187,10 +221,12 @@ class ScriptedLLMClient(LLMClient):
         super().__init__(model="scripted", base_url="none", api_key="none", cache_dir=None, **kwargs)
         self.replies = replies
         self.prompts: list[list[dict[str, str]]] = []
+        self.requests: list[dict[str, Any]] = []  # full request parameters, for assertions
 
     def _call(self, params: dict[str, Any]) -> Any:
         messages = params["messages"]
         self.prompts.append(messages)
+        self.requests.append(params)
         if callable(self.replies):
             text = self.replies(messages)
         elif self.replies:

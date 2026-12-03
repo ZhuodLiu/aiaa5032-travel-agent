@@ -7,8 +7,8 @@
 | `policy.py` | rule-based next-action policy (proposal Table 5); feature flags give the baselines |
 | `faults.py` | fault-injection operators with expected detections |
 | `official_format.py` | id-based plan -> TravelPlanner strings; spec -> official query row |
-| `official_parser.py` | TravelPlanner strings or "Day N:" text -> id-based plan, resolving names like the official evaluator |
-| `judge.py` | `validator:llm_judge`, the learned baseline for RQ-D1 (same rules and evidence as the validator) |
+| `official_parser.py` | TravelPlanner strings or "Day N:" text -> id-based plan; strict mode resolves names exactly like the official evaluator, lenient mode (B0/B1) also drops text copied after a ";" |
+| `judge.py` | `validator:llm_judge` / `llm_judge_thinking`: the learned baseline for RQ-D1 (same rules and evidence as the validator; without / with Qwen3 reasoning) |
 | `baselines.py` | `planner:llm_direct`: TravelPlanner's direct prompt over fixed candidates (B0; B1 with validator feedback) |
 
 Policies (`policy.py`): `rules` (default), `llm` (the LLM picks from the full action menu; illegal choices

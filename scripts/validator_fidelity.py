@@ -23,6 +23,7 @@ import json
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -75,7 +76,8 @@ DESTINATION = [check("ext_destination")]  # the official evaluator checks the de
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=None, help="only tasks with this many days")
-    ap.add_argument("--validator", default="reference", help="reference | llm_judge (verdicts only)")
+    ap.add_argument("--validator", default="reference", help="reference | llm_judge | llm_judge_thinking (verdicts only)")
+    ap.add_argument("--workers", type=int, default=1, help="concurrent validator calls (use ~16 for LLM judges)")
     args = ap.parse_args()
 
     db = TravelDB()
@@ -88,24 +90,30 @@ def main() -> None:
     per_cat: dict[str, Counter] = defaultdict(Counter)
     overall: Counter = Counter()
     disagreements: list[dict[str, Any]] = []
+    items = []
     for ex in examples:
         i = ex["idx"] - 1
         row = rows[i]
         if args.days and row["days"] != args.days:
             continue
         tid = f"validation-{i:03d}"
+        spec = oracle.update(row["query"], None, TaskContext(task_id=tid, turn=0, meta={"task": row})).spec
+        parsed = parser.parse(ex["plan"], task_id=tid, n_days=row["days"]) if ex["plan"] else None
+        items.append((ex, row, spec, parsed))
+    with ThreadPoolExecutor(max_workers=max(1, args.workers)) as pool:
+        reports = list(pool.map(lambda it: validator.validate(it[2], it[3].plan) if it[3] else None, items))
+
+    for (ex, row, _spec, parsed), report in zip(items, reports, strict=True):
         off = official_check(row, ex["plan"] or [])
         overall["plans"] += 1
-        if not ex["plan"]:
+        if parsed is None:
             overall["empty"] += 1
             continue
-        spec = oracle.update(row["query"], None, TaskContext(task_id=tid, turn=0, meta={"task": row})).spec
-        parsed = parser.parse(ex["plan"], task_id=tid, n_days=row["days"])
         overall["with_unresolved_entities"] += parsed.unresolved > 0
         overall["with_unknown_transport"] += any(d.transportation and d.transportation.mode == "unknown"
                                                  for d in parsed.plan.days)
-        report = validator.validate(spec, parsed.plan)
         overall[f"official_{'pass' if off['pass'] else 'fail'}__D_{report.verdict}"] += 1
+        overall["tokens"] += report.extras.get("tokens", 0)
         if not per_category:
             continue
 
