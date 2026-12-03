@@ -1,0 +1,5117 @@
+[
+ {
+  "task_id": "validation-004",
+  "level": "easy",
+  "script": 7,
+  "task": {
+   "org": "West Palm Beach",
+   "dest": "Atlanta",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-13', '2022-03-14', '2022-03-15']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "900",
+   "query": "Please assist me in devising a travel plan that departs from West Palm Beach and heads to Atlanta, lasting 3 days from March 13th, 2022 to March 15th, 2022. It should accommodate 1 person and adhere to a budget of $900.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Please assist me in devising a travel plan that departs from West Palm Beach and heads to Atlanta, lasting 3 days from March 13th, 2022 to March 15th, 2022. It should accommodate 1 person and adhere to a budget of $900.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "Atlanta",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 900,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Make sure the hotel has free parking.",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "This requirement cannot be checked against the database."
+     }
+    ],
+    "category": "unsupported",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-004",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from West Palm Beach to Atlanta",
+       "transportation": {
+        "mode": "flight",
+        "origin": "West Palm Beach",
+        "dest": "Atlanta",
+        "flight_id": "F1259401"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_6400",
+       "attractions": [
+        "attraction_3500"
+       ],
+       "accommodation": "accommodation_510"
+      },
+      {
+       "day": 2,
+       "current_city": "Atlanta",
+       "transportation": null,
+       "breakfast": "restaurant_6401",
+       "lunch": "restaurant_6402",
+       "dinner": "restaurant_6403",
+       "attractions": [
+        "attraction_3501",
+        "attraction_3502"
+       ],
+       "accommodation": "accommodation_510"
+      },
+      {
+       "day": 3,
+       "current_city": "from Atlanta to West Palm Beach",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Atlanta",
+        "dest": "West Palm Beach",
+        "flight_id": "F1259403"
+       },
+       "breakfast": "restaurant_6404",
+       "lunch": "restaurant_6405",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "Atlanta",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 900,
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   },
+   {
+    "text": "Can we reduce our budget by 25 percent?",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.75
+     }
+    ],
+    "category": "budget_scale",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-004",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from West Palm Beach to Atlanta",
+       "transportation": {
+        "mode": "flight",
+        "origin": "West Palm Beach",
+        "dest": "Atlanta",
+        "flight_id": "F1259401"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_6400",
+       "attractions": [
+        "attraction_3500"
+       ],
+       "accommodation": "accommodation_510"
+      },
+      {
+       "day": 2,
+       "current_city": "Atlanta",
+       "transportation": null,
+       "breakfast": "restaurant_6401",
+       "lunch": "restaurant_6402",
+       "dinner": "restaurant_6403",
+       "attractions": [
+        "attraction_3501",
+        "attraction_3502"
+       ],
+       "accommodation": "accommodation_510"
+      },
+      {
+       "day": 3,
+       "current_city": "from Atlanta to West Palm Beach",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Atlanta",
+        "dest": "West Palm Beach",
+        "flight_id": "F1259403"
+       },
+       "breakfast": "restaurant_6404",
+       "lunch": "restaurant_6405",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "Atlanta",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 675,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-005",
+  "level": "easy",
+  "script": 5,
+  "task": {
+   "org": "Detroit",
+   "dest": "San Diego",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-05', '2022-03-06', '2022-03-07']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "3000",
+   "query": "Please assist in crafting a travel plan for a solo traveller, journeying from Detroit to San Diego for 3 days, from March 5th to March 7th, 2022. The travel plan should accommodate a total budget of $3,000.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Please assist in crafting a travel plan for a solo traveller, journeying from Detroit to San Diego for 3 days, from March 5th to March 7th, 2022. The travel plan should accommodate a total budget of $3,000.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Detroit",
+      "dest": "San Diego",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3000,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We don't want to drive ourselves.",
+    "ops": [
+     {
+      "op": "add",
+      "type": "transportation",
+      "value": "no self-driving"
+     }
+    ],
+    "category": "add_constraint",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-005",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Detroit to San Diego",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Detroit",
+        "dest": "San Diego",
+        "flight_id": "F2803284"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1283",
+       "attractions": [
+        "attraction_3383"
+       ],
+       "accommodation": "accommodation_1693"
+      },
+      {
+       "day": 2,
+       "current_city": "San Diego",
+       "transportation": null,
+       "breakfast": "restaurant_1284",
+       "lunch": "restaurant_1285",
+       "dinner": "restaurant_1286",
+       "attractions": [
+        "attraction_3384",
+        "attraction_3385"
+       ],
+       "accommodation": "accommodation_1693"
+      },
+      {
+       "day": 3,
+       "current_city": "from San Diego to Detroit",
+       "transportation": {
+        "mode": "flight",
+        "origin": "San Diego",
+        "dest": "Detroit",
+        "flight_id": "F2803286"
+       },
+       "breakfast": "restaurant_1287",
+       "lunch": "restaurant_1288",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Detroit",
+      "dest": "San Diego",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3000,
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Private rooms only, please.",
+    "ops": [
+     {
+      "op": "add",
+      "type": "room_type",
+      "value": "private room"
+     }
+    ],
+    "category": "add_constraint",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-005",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Detroit to San Diego",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Detroit",
+        "dest": "San Diego",
+        "flight_id": "F2803284"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1283",
+       "attractions": [
+        "attraction_3383"
+       ],
+       "accommodation": "accommodation_1693"
+      },
+      {
+       "day": 2,
+       "current_city": "San Diego",
+       "transportation": null,
+       "breakfast": "restaurant_1284",
+       "lunch": "restaurant_1285",
+       "dinner": "restaurant_1286",
+       "attractions": [
+        "attraction_3384",
+        "attraction_3385"
+       ],
+       "accommodation": "accommodation_1693"
+      },
+      {
+       "day": 3,
+       "current_city": "from San Diego to Detroit",
+       "transportation": {
+        "mode": "flight",
+        "origin": "San Diego",
+        "dest": "Detroit",
+        "flight_id": "F2803286"
+       },
+       "breakfast": "restaurant_1287",
+       "lunch": "restaurant_1288",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Detroit",
+      "dest": "San Diego",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3000,
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "private room",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-006",
+  "level": "easy",
+  "script": 3,
+  "task": {
+   "org": "Missoula",
+   "dest": "Dallas",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-23', '2022-03-24', '2022-03-25']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "1900",
+   "query": "Please create a travel plan for a 3-day trip from Missoula to Dallas scheduled from March 23rd to March 25th, 2022. The budget for this trip is set at $1,900.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Please create a travel plan for a 3-day trip from Missoula to Dallas scheduled from March 23rd to March 25th, 2022. The budget for this trip is set at $1,900.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Missoula",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-23",
+       "2022-03-24",
+       "2022-03-25"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Could you make it a bit cheaper?",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "How much should the budget be reduced?"
+     }
+    ],
+    "category": "ambiguous",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-006",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Missoula to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Missoula",
+        "dest": "Dallas",
+        "flight_id": "F1670879"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5878",
+       "attractions": [
+        "attraction_2978"
+       ],
+       "accommodation": "accommodation_3488"
+      },
+      {
+       "day": 2,
+       "current_city": "Dallas",
+       "transportation": null,
+       "breakfast": "restaurant_5879",
+       "lunch": "restaurant_5880",
+       "dinner": "restaurant_5881",
+       "attractions": [
+        "attraction_2979",
+        "attraction_2980"
+       ],
+       "accommodation": "accommodation_3488"
+      },
+      {
+       "day": 3,
+       "current_city": "from Dallas to Missoula",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Missoula",
+        "flight_id": "F1670881"
+       },
+       "breakfast": "restaurant_5882",
+       "lunch": "restaurant_5883",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Missoula",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-23",
+       "2022-03-24",
+       "2022-03-25"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   },
+   {
+    "text": "Let's cut the budget by 10%.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.9
+     }
+    ],
+    "category": "budget_scale",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-006",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Missoula to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Missoula",
+        "dest": "Dallas",
+        "flight_id": "F1670879"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5878",
+       "attractions": [
+        "attraction_2978"
+       ],
+       "accommodation": "accommodation_3488"
+      },
+      {
+       "day": 2,
+       "current_city": "Dallas",
+       "transportation": null,
+       "breakfast": "restaurant_5879",
+       "lunch": "restaurant_5880",
+       "dinner": "restaurant_5881",
+       "attractions": [
+        "attraction_2979",
+        "attraction_2980"
+       ],
+       "accommodation": "accommodation_3488"
+      },
+      {
+       "day": 3,
+       "current_city": "from Dallas to Missoula",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Missoula",
+        "flight_id": "F1670881"
+       },
+       "breakfast": "restaurant_5882",
+       "lunch": "restaurant_5883",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Missoula",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-23",
+       "2022-03-24",
+       "2022-03-25"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1710,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-013",
+  "level": "easy",
+  "script": 8,
+  "task": {
+   "org": "Denver",
+   "dest": "Appleton",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-04', '2022-03-05', '2022-03-06']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "1800",
+   "query": "Could you arrange a travel plan for me starting from Denver and going to Appleton for 3 days, specifically from March 4th to March 6th, 2022? I'm traveling alone and I have a budget of $1,800 for this trip.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Could you arrange a travel plan for me starting from Denver and going to Appleton for 3 days, specifically from March 4th to March 6th, 2022? I'm traveling alone and I have a budget of $1,800 for this trip.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Appleton",
+      "days": 3,
+      "dates": [
+       "2022-03-04",
+       "2022-03-05",
+       "2022-03-06"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1800,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please include some Italian restaurants as well.",
+    "ops": [
+     {
+      "op": "add",
+      "type": "cuisine",
+      "value": [
+       "Italian"
+      ]
+     }
+    ],
+    "category": "add_constraint",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-013",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Denver to Appleton",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Denver",
+        "dest": "Appleton",
+        "flight_id": "F1373618"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1617",
+       "attractions": [
+        "attraction_1717"
+       ],
+       "accommodation": "accommodation_4827"
+      },
+      {
+       "day": 2,
+       "current_city": "Appleton",
+       "transportation": null,
+       "breakfast": "restaurant_1618",
+       "lunch": "restaurant_1619",
+       "dinner": "restaurant_1620",
+       "attractions": [
+        "attraction_1718",
+        "attraction_1719"
+       ],
+       "accommodation": "accommodation_4827"
+      },
+      {
+       "day": 3,
+       "current_city": "from Appleton to Denver",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Appleton",
+        "dest": "Denver",
+        "flight_id": "F1373620"
+       },
+       "breakfast": "restaurant_1621",
+       "lunch": "restaurant_1622",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Appleton",
+      "days": 3,
+      "dates": [
+       "2022-03-04",
+       "2022-03-05",
+       "2022-03-06"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1800,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Italian"
+       ],
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "I don't like the attractions on day 2, swap them.",
+    "ops": [
+     {
+      "op": "exclude",
+      "slot": "day2.attractions"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-013",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Denver to Appleton",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Denver",
+        "dest": "Appleton",
+        "flight_id": "F1373618"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1617",
+       "attractions": [
+        "attraction_1717"
+       ],
+       "accommodation": "accommodation_4827"
+      },
+      {
+       "day": 2,
+       "current_city": "Appleton",
+       "transportation": null,
+       "breakfast": "restaurant_1618",
+       "lunch": "restaurant_1619",
+       "dinner": "restaurant_1620",
+       "attractions": [
+        "attraction_1718",
+        "attraction_1719"
+       ],
+       "accommodation": "accommodation_4827"
+      },
+      {
+       "day": 3,
+       "current_city": "from Appleton to Denver",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Appleton",
+        "dest": "Denver",
+        "flight_id": "F1373620"
+       },
+       "breakfast": "restaurant_1621",
+       "lunch": "restaurant_1622",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Appleton",
+      "days": 3,
+      "dates": [
+       "2022-03-04",
+       "2022-03-05",
+       "2022-03-06"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1800,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Italian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "attraction_1718",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "attraction_1719",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-014",
+  "level": "easy",
+  "script": 4,
+  "task": {
+   "org": "St. Louis",
+   "dest": "Las Vegas",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-29', '2022-03-30', '2022-03-31']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "1300",
+   "query": "Please arrange a 3-day trip for me departing from St. Louis and visiting Las Vegas from March 29th to March 31st, 2022. My budget for this journey is $1,300.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Please arrange a 3-day trip for me departing from St. Louis and visiting Las Vegas from March 29th to March 31st, 2022. My budget for this journey is $1,300.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "St. Louis",
+      "dest": "Las Vegas",
+      "days": 3,
+      "dates": [
+       "2022-03-29",
+       "2022-03-30",
+       "2022-03-31"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1300,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "I don't like the dinner on day 1, please replace it.",
+    "ops": [
+     {
+      "op": "exclude",
+      "slot": "day1.dinner"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-014",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from St. Louis to Las Vegas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "St. Louis",
+        "dest": "Las Vegas",
+        "flight_id": "F3849068"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7067",
+       "attractions": [
+        "attraction_1167"
+       ],
+       "accommodation": "accommodation_3977"
+      },
+      {
+       "day": 2,
+       "current_city": "Las Vegas",
+       "transportation": null,
+       "breakfast": "restaurant_7068",
+       "lunch": "restaurant_7069",
+       "dinner": "restaurant_7070",
+       "attractions": [
+        "attraction_1168",
+        "attraction_1169"
+       ],
+       "accommodation": "accommodation_3977"
+      },
+      {
+       "day": 3,
+       "current_city": "from Las Vegas to St. Louis",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Las Vegas",
+        "dest": "St. Louis",
+        "flight_id": "F3849070"
+       },
+       "breakfast": "restaurant_7071",
+       "lunch": "restaurant_7072",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "St. Louis",
+      "dest": "Las Vegas",
+      "days": 3,
+      "dates": [
+       "2022-03-29",
+       "2022-03-30",
+       "2022-03-31"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1300,
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_7067",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please set the total budget to $1,100.",
+    "ops": [
+     {
+      "op": "set_budget",
+      "value": 1100
+     }
+    ],
+    "category": "budget_set",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-014",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from St. Louis to Las Vegas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "St. Louis",
+        "dest": "Las Vegas",
+        "flight_id": "F3849068"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_16105",
+       "attractions": [
+        "attraction_1167"
+       ],
+       "accommodation": "accommodation_3977"
+      },
+      {
+       "day": 2,
+       "current_city": "Las Vegas",
+       "transportation": null,
+       "breakfast": "restaurant_7068",
+       "lunch": "restaurant_7069",
+       "dinner": "restaurant_7070",
+       "attractions": [
+        "attraction_1168",
+        "attraction_1169"
+       ],
+       "accommodation": "accommodation_3977"
+      },
+      {
+       "day": 3,
+       "current_city": "from Las Vegas to St. Louis",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Las Vegas",
+        "dest": "St. Louis",
+        "flight_id": "F3849070"
+       },
+       "breakfast": "restaurant_7071",
+       "lunch": "restaurant_7072",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "St. Louis",
+      "dest": "Las Vegas",
+      "days": 3,
+      "dates": [
+       "2022-03-29",
+       "2022-03-30",
+       "2022-03-31"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_7067",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1100,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-015",
+  "level": "easy",
+  "script": 0,
+  "task": {
+   "org": "Spokane",
+   "dest": "San Francisco",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-03', '2022-03-04', '2022-03-05']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "1200",
+   "query": "Could you help me organize a 3-day journey from Spokane to San Francisco from March 3rd to March 5th, 2022? This trip is for 1 person with a budget of $1,200.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Could you help me organize a 3-day journey from Spokane to San Francisco from March 3rd to March 5th, 2022? This trip is for 1 person with a budget of $1,200.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Spokane",
+      "dest": "San Francisco",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1200,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please cut the budget by 20%, but keep the hotel.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.8
+     },
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "compound_budget_lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-015",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Spokane to San Francisco",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Spokane",
+        "dest": "San Francisco",
+        "flight_id": "F3741194"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7193",
+       "attractions": [
+        "attraction_1293"
+       ],
+       "accommodation": "accommodation_4803"
+      },
+      {
+       "day": 2,
+       "current_city": "San Francisco",
+       "transportation": null,
+       "breakfast": "restaurant_7194",
+       "lunch": "restaurant_7195",
+       "dinner": "restaurant_7196",
+       "attractions": [
+        "attraction_1294",
+        "attraction_1295"
+       ],
+       "accommodation": "accommodation_4803"
+      },
+      {
+       "day": 3,
+       "current_city": "from San Francisco to Spokane",
+       "transportation": {
+        "mode": "flight",
+        "origin": "San Francisco",
+        "dest": "Spokane",
+        "flight_id": "F3741196"
+       },
+       "breakfast": "restaurant_7197",
+       "lunch": "restaurant_7198",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Spokane",
+      "dest": "San Francisco",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 960,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_4803"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_4803"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "I don't like the breakfast on day 2, please replace it.",
+    "ops": [
+     {
+      "op": "exclude",
+      "slot": "day2.breakfast"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-015",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Spokane to San Francisco",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Spokane",
+        "dest": "San Francisco",
+        "flight_id": "F3741194"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7193",
+       "attractions": [
+        "attraction_1293"
+       ],
+       "accommodation": "accommodation_4803"
+      },
+      {
+       "day": 2,
+       "current_city": "San Francisco",
+       "transportation": null,
+       "breakfast": "restaurant_7194",
+       "lunch": "restaurant_7195",
+       "dinner": "restaurant_7196",
+       "attractions": [
+        "attraction_1294",
+        "attraction_1295"
+       ],
+       "accommodation": "accommodation_4803"
+      },
+      {
+       "day": 3,
+       "current_city": "from San Francisco to Spokane",
+       "transportation": {
+        "mode": "flight",
+        "origin": "San Francisco",
+        "dest": "Spokane",
+        "flight_id": "F3741196"
+       },
+       "breakfast": "restaurant_7197",
+       "lunch": "restaurant_7198",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Spokane",
+      "dest": "San Francisco",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 960,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_4803"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_4803"
+       },
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_7194",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-017",
+  "level": "easy",
+  "script": 9,
+  "task": {
+   "org": "Denver",
+   "dest": "Palm Springs",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-27', '2022-03-28', '2022-03-29']",
+   "people_number": "1",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "2200",
+   "query": "Could you design a 3-day travel itinerary from Denver to Palm Springs for 1 person? The travel should span from March 27th to March 29th, 2022. The travel budget is set at $2,200. No specific local constraints are given.",
+   "level": "easy"
+  },
+  "turns": [
+   {
+    "text": "Could you design a 3-day travel itinerary from Denver to Palm Springs for 1 person? The travel should span from March 27th to March 29th, 2022. The travel budget is set at $2,200. No specific local constraints are given.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Palm Springs",
+      "days": 3,
+      "dates": [
+       "2022-03-27",
+       "2022-03-28",
+       "2022-03-29"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2200,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We will bring our dog, so the accommodation must allow pets.",
+    "ops": [
+     {
+      "op": "add",
+      "type": "house_rule",
+      "value": "pets"
+     }
+    ],
+    "category": "add_constraint",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-017",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Denver to Palm Springs",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Denver",
+        "dest": "Palm Springs",
+        "flight_id": "F2087680"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1679",
+       "attractions": [
+        "attraction_3779"
+       ],
+       "accommodation": "accommodation_1389"
+      },
+      {
+       "day": 2,
+       "current_city": "Palm Springs",
+       "transportation": null,
+       "breakfast": "restaurant_1680",
+       "lunch": "restaurant_1681",
+       "dinner": "restaurant_1682",
+       "attractions": [
+        "attraction_3780",
+        "attraction_3781"
+       ],
+       "accommodation": "accommodation_1389"
+      },
+      {
+       "day": 3,
+       "current_city": "from Palm Springs to Denver",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Palm Springs",
+        "dest": "Denver",
+        "flight_id": "F2087682"
+       },
+       "breakfast": "restaurant_1683",
+       "lunch": "restaurant_1684",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Palm Springs",
+      "days": 3,
+      "dates": [
+       "2022-03-27",
+       "2022-03-28",
+       "2022-03-29"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2200,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "pets",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We loved the dinner on day 2, please keep it.",
+    "ops": [
+     {
+      "op": "lock",
+      "slot": "day2.dinner"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-017",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Denver to Palm Springs",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Denver",
+        "dest": "Palm Springs",
+        "flight_id": "F2087680"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1679",
+       "attractions": [
+        "attraction_3779"
+       ],
+       "accommodation": "accommodation_1389"
+      },
+      {
+       "day": 2,
+       "current_city": "Palm Springs",
+       "transportation": null,
+       "breakfast": "restaurant_1680",
+       "lunch": "restaurant_1681",
+       "dinner": "restaurant_1682",
+       "attractions": [
+        "attraction_3780",
+        "attraction_3781"
+       ],
+       "accommodation": "accommodation_1389"
+      },
+      {
+       "day": 3,
+       "current_city": "from Palm Springs to Denver",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Palm Springs",
+        "dest": "Denver",
+        "flight_id": "F2087682"
+       },
+       "breakfast": "restaurant_1683",
+       "lunch": "restaurant_1684",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Denver",
+      "dest": "Palm Springs",
+      "days": 3,
+      "dates": [
+       "2022-03-27",
+       "2022-03-28",
+       "2022-03-29"
+      ],
+      "people_number": 1,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2200,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "pets",
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.dinner",
+        "value": "restaurant_1682"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-061",
+  "level": "medium",
+  "script": 3,
+  "task": {
+   "org": "Milwaukee",
+   "dest": "New York",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-24', '2022-03-25', '2022-03-26']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': 'not shared room', 'transportation': None}",
+   "budget": "1900",
+   "query": "Please create a 3-day travel plan for two people, starting from Milwaukee and heading to New York. We are planning to visit from March 24th to March 26th, 2022. We have a budget of $1,900 and prefer to have non-shared rooms for our accommodations.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Please create a 3-day travel plan for two people, starting from Milwaukee and heading to New York. We are planning to visit from March 24th to March 26th, 2022. We have a budget of $1,900 and prefer to have non-shared rooms for our accommodations.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Milwaukee",
+      "dest": "New York",
+      "days": 3,
+      "dates": [
+       "2022-03-24",
+       "2022-03-25",
+       "2022-03-26"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Could you make it a bit cheaper?",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "How much should the budget be reduced?"
+     }
+    ],
+    "category": "ambiguous",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-061",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Milwaukee to New York",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Milwaukee",
+        "dest": "New York",
+        "flight_id": "F1199672"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5671",
+       "attractions": [
+        "attraction_3771"
+       ],
+       "accommodation": "accommodation_1881"
+      },
+      {
+       "day": 2,
+       "current_city": "New York",
+       "transportation": null,
+       "breakfast": "restaurant_5672",
+       "lunch": "restaurant_5673",
+       "dinner": "restaurant_5674",
+       "attractions": [
+        "attraction_3772",
+        "attraction_3773"
+       ],
+       "accommodation": "accommodation_1881"
+      },
+      {
+       "day": 3,
+       "current_city": "from New York to Milwaukee",
+       "transportation": {
+        "mode": "flight",
+        "origin": "New York",
+        "dest": "Milwaukee",
+        "flight_id": "F1199674"
+       },
+       "breakfast": "restaurant_5675",
+       "lunch": "restaurant_5676",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Milwaukee",
+      "dest": "New York",
+      "days": 3,
+      "dates": [
+       "2022-03-24",
+       "2022-03-25",
+       "2022-03-26"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   },
+   {
+    "text": "Reduce it by 10 percent.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.9
+     }
+    ],
+    "category": "budget_scale",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-061",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Milwaukee to New York",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Milwaukee",
+        "dest": "New York",
+        "flight_id": "F1199672"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5671",
+       "attractions": [
+        "attraction_3771"
+       ],
+       "accommodation": "accommodation_1881"
+      },
+      {
+       "day": 2,
+       "current_city": "New York",
+       "transportation": null,
+       "breakfast": "restaurant_5672",
+       "lunch": "restaurant_5673",
+       "dinner": "restaurant_5674",
+       "attractions": [
+        "attraction_3772",
+        "attraction_3773"
+       ],
+       "accommodation": "accommodation_1881"
+      },
+      {
+       "day": 3,
+       "current_city": "from New York to Milwaukee",
+       "transportation": {
+        "mode": "flight",
+        "origin": "New York",
+        "dest": "Milwaukee",
+        "flight_id": "F1199674"
+       },
+       "breakfast": "restaurant_5675",
+       "lunch": "restaurant_5676",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Milwaukee",
+      "dest": "New York",
+      "days": 3,
+      "dates": [
+       "2022-03-24",
+       "2022-03-25",
+       "2022-03-26"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1710,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-062",
+  "level": "medium",
+  "script": 6,
+  "task": {
+   "org": "Salt Lake City",
+   "dest": "Twin Falls",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-25', '2022-03-26', '2022-03-27']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': None, 'cuisine': ['Chinese', 'Mexican'], 'room type': None, 'transportation': None}",
+   "budget": "1600",
+   "query": "Can you help me put together a 3-day travel plan for 2 people, departing from Salt Lake City and heading to Twin Falls, taking place from March 25th to March 27th, 2022? Our budget is $1,600. Regarding dining options, we are interested in enjoying both Chinese and Mexican meals.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Can you help me put together a 3-day travel plan for 2 people, departing from Salt Lake City and heading to Twin Falls, taking place from March 25th to March 27th, 2022? Our budget is $1,600. Regarding dining options, we are interested in enjoying both Chinese and Mexican meals.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Salt Lake City",
+      "dest": "Twin Falls",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1600,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "Mexican"
+       ],
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We can add another $300 to the budget.",
+    "ops": [
+     {
+      "op": "set_budget",
+      "value": 1900
+     }
+    ],
+    "category": "budget_adjust",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-062",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Salt Lake City to Twin Falls",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Salt Lake City",
+        "dest": "Twin Falls",
+        "flight_id": "F2198318"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4317",
+       "attractions": [
+        "attraction_2417"
+       ],
+       "accommodation": "accommodation_3327"
+      },
+      {
+       "day": 2,
+       "current_city": "Twin Falls",
+       "transportation": null,
+       "breakfast": "restaurant_4318",
+       "lunch": "restaurant_4319",
+       "dinner": "restaurant_4320",
+       "attractions": [
+        "attraction_2418",
+        "attraction_2419"
+       ],
+       "accommodation": "accommodation_3327"
+      },
+      {
+       "day": 3,
+       "current_city": "from Twin Falls to Salt Lake City",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Twin Falls",
+        "dest": "Salt Lake City",
+        "flight_id": "F2198320"
+       },
+       "breakfast": "restaurant_4321",
+       "lunch": "restaurant_4322",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Salt Lake City",
+      "dest": "Twin Falls",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "Mexican"
+       ],
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please keep both flights.",
+    "ops": [
+     {
+      "op": "lock",
+      "field": "transportation"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-062",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Salt Lake City to Twin Falls",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Salt Lake City",
+        "dest": "Twin Falls",
+        "flight_id": "F2198318"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4317",
+       "attractions": [
+        "attraction_2417"
+       ],
+       "accommodation": "accommodation_12365"
+      },
+      {
+       "day": 2,
+       "current_city": "Twin Falls",
+       "transportation": null,
+       "breakfast": "restaurant_4318",
+       "lunch": "restaurant_4319",
+       "dinner": "restaurant_4320",
+       "attractions": [
+        "attraction_2418",
+        "attraction_2419"
+       ],
+       "accommodation": "accommodation_12365"
+      },
+      {
+       "day": 3,
+       "current_city": "from Twin Falls to Salt Lake City",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Twin Falls",
+        "dest": "Salt Lake City",
+        "flight_id": "F2198320"
+       },
+       "breakfast": "restaurant_4321",
+       "lunch": "restaurant_4322",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Salt Lake City",
+      "dest": "Twin Falls",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "Mexican"
+       ],
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1900,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.transportation",
+        "value": {
+         "mode": "flight",
+         "origin": "Salt Lake City",
+         "dest": "Twin Falls",
+         "flight_id": "F2198318"
+        }
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day3.transportation",
+        "value": {
+         "mode": "flight",
+         "origin": "Twin Falls",
+         "dest": "Salt Lake City",
+         "flight_id": "F2198320"
+        }
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-066",
+  "level": "medium",
+  "script": 4,
+  "task": {
+   "org": "Baton Rouge",
+   "dest": "Dallas",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-25', '2022-03-26', '2022-03-27']",
+   "people_number": "4",
+   "local_constraint": "{'house rule': 'smoking', 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "5500",
+   "query": "Can you assist in creating a travel itinerary departing Baton Rouge and heading to Dallas for a duration of 3 days, from March 25th to March 27th, 2022? The plan will be for a group of 4 people and will have a total budget of $5,500. It's crucial for us to find accommodations where smoking is permitted as that's one of our requirements.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Can you assist in creating a travel itinerary departing Baton Rouge and heading to Dallas for a duration of 3 days, from March 25th to March 27th, 2022? The plan will be for a group of 4 people and will have a total budget of $5,500. It's crucial for us to find accommodations where smoking is permitted as that's one of our requirements.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Baton Rouge",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 5500,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "I don't like the breakfast on day 2, please replace it.",
+    "ops": [
+     {
+      "op": "exclude",
+      "slot": "day2.breakfast"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-066",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Baton Rouge to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Baton Rouge",
+        "dest": "Dallas",
+        "flight_id": "F2750408"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4407",
+       "attractions": [
+        "attraction_2507"
+       ],
+       "accommodation": "accommodation_617"
+      },
+      {
+       "day": 2,
+       "current_city": "Dallas",
+       "transportation": null,
+       "breakfast": "restaurant_4408",
+       "lunch": "restaurant_4409",
+       "dinner": "restaurant_4410",
+       "attractions": [
+        "attraction_2508",
+        "attraction_2509"
+       ],
+       "accommodation": "accommodation_617"
+      },
+      {
+       "day": 3,
+       "current_city": "from Dallas to Baton Rouge",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Baton Rouge",
+        "flight_id": "F2750410"
+       },
+       "breakfast": "restaurant_4411",
+       "lunch": "restaurant_4412",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Baton Rouge",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 5500,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_4408",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please set the total budget to $4,400.",
+    "ops": [
+     {
+      "op": "set_budget",
+      "value": 4400
+     }
+    ],
+    "category": "budget_set",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-066",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Baton Rouge to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Baton Rouge",
+        "dest": "Dallas",
+        "flight_id": "F2750408"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4407",
+       "attractions": [
+        "attraction_2507"
+       ],
+       "accommodation": "accommodation_617"
+      },
+      {
+       "day": 2,
+       "current_city": "Dallas",
+       "transportation": null,
+       "breakfast": "restaurant_13446",
+       "lunch": "restaurant_4409",
+       "dinner": "restaurant_4410",
+       "attractions": [
+        "attraction_2508",
+        "attraction_2509"
+       ],
+       "accommodation": "accommodation_617"
+      },
+      {
+       "day": 3,
+       "current_city": "from Dallas to Baton Rouge",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Baton Rouge",
+        "flight_id": "F2750410"
+       },
+       "breakfast": "restaurant_4411",
+       "lunch": "restaurant_4412",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Baton Rouge",
+      "dest": "Dallas",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_4408",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 4400,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-067",
+  "level": "medium",
+  "script": 2,
+  "task": {
+   "org": "Las Vegas",
+   "dest": "Santa Maria",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-10', '2022-03-11', '2022-03-12']",
+   "people_number": "4",
+   "local_constraint": "{'house rule': None, 'cuisine': ['American', 'Mediterranean'], 'room type': None, 'transportation': None}",
+   "budget": "3700",
+   "query": "Could you help design a 3-day trip for a group of 4 from Las Vegas to Santa Maria from March 10th to March 12th, 2022? We have a budget of $3,700. We have a preference for American and Mediterranean cuisines.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Could you help design a 3-day trip for a group of 4 from Las Vegas to Santa Maria from March 10th to March 12th, 2022? We have a budget of $3,700. We have a preference for American and Mediterranean cuisines.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Las Vegas",
+      "dest": "Santa Maria",
+      "days": 3,
+      "dates": [
+       "2022-03-10",
+       "2022-03-11",
+       "2022-03-12"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3700,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "American",
+        "Mediterranean"
+       ],
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Keep the hotel.",
+    "ops": [
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-067",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Las Vegas to Santa Maria",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Las Vegas",
+        "dest": "Santa Maria",
+        "flight_id": "F1489049"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7048",
+       "attractions": [
+        "attraction_1148"
+       ],
+       "accommodation": "accommodation_1858"
+      },
+      {
+       "day": 2,
+       "current_city": "Santa Maria",
+       "transportation": null,
+       "breakfast": "restaurant_7049",
+       "lunch": "restaurant_7050",
+       "dinner": "restaurant_7051",
+       "attractions": [
+        "attraction_1149",
+        "attraction_1150"
+       ],
+       "accommodation": "accommodation_1858"
+      },
+      {
+       "day": 3,
+       "current_city": "from Santa Maria to Las Vegas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Santa Maria",
+        "dest": "Las Vegas",
+        "flight_id": "F1489051"
+       },
+       "breakfast": "restaurant_7052",
+       "lunch": "restaurant_7053",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Las Vegas",
+      "dest": "Santa Maria",
+      "days": 3,
+      "dates": [
+       "2022-03-10",
+       "2022-03-11",
+       "2022-03-12"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3700,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "American",
+        "Mediterranean"
+       ],
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1858"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1858"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Can you find a different hotel?",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "The hotel is locked; release the lock and replace it?"
+     }
+    ],
+    "category": "conflict",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-067",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Las Vegas to Santa Maria",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Las Vegas",
+        "dest": "Santa Maria",
+        "flight_id": "F1489049"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7048",
+       "attractions": [
+        "attraction_1148"
+       ],
+       "accommodation": "accommodation_1858"
+      },
+      {
+       "day": 2,
+       "current_city": "Santa Maria",
+       "transportation": null,
+       "breakfast": "restaurant_7049",
+       "lunch": "restaurant_7050",
+       "dinner": "restaurant_7051",
+       "attractions": [
+        "attraction_1149",
+        "attraction_1150"
+       ],
+       "accommodation": "accommodation_1858"
+      },
+      {
+       "day": 3,
+       "current_city": "from Santa Maria to Las Vegas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Santa Maria",
+        "dest": "Las Vegas",
+        "flight_id": "F1489051"
+       },
+       "breakfast": "restaurant_7052",
+       "lunch": "restaurant_7053",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Las Vegas",
+      "dest": "Santa Maria",
+      "days": 3,
+      "dates": [
+       "2022-03-10",
+       "2022-03-11",
+       "2022-03-12"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 3700,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "American",
+        "Mediterranean"
+       ],
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1858"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1858"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-070",
+  "level": "medium",
+  "script": 7,
+  "task": {
+   "org": "Akron",
+   "dest": "Tampa",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-28', '2022-03-29', '2022-03-30']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': None, 'cuisine': ['Chinese', 'American'], 'room type': None, 'transportation': None}",
+   "budget": "2500",
+   "query": "Could you arrange a trip for two, leaving from Akron to Tampa for a duration of 3 days starting from March 28th, 2022 to March 30th, 2022? Our budget for this expedition is $2,500. We are fond of Chinese and American food, so we would like to try those cuisines at our destination.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Could you arrange a trip for two, leaving from Akron to Tampa for a duration of 3 days starting from March 28th, 2022 to March 30th, 2022? Our budget for this expedition is $2,500. We are fond of Chinese and American food, so we would like to try those cuisines at our destination.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Akron",
+      "dest": "Tampa",
+      "days": 3,
+      "dates": [
+       "2022-03-28",
+       "2022-03-29",
+       "2022-03-30"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2500,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "American"
+       ],
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We'd like a hotel with a pool.",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "This requirement cannot be checked against the database."
+     }
+    ],
+    "category": "unsupported",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-070",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Akron to Tampa",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Akron",
+        "dest": "Tampa",
+        "flight_id": "F1867890"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1889",
+       "attractions": [
+        "attraction_3989"
+       ],
+       "accommodation": "accommodation_4399"
+      },
+      {
+       "day": 2,
+       "current_city": "Tampa",
+       "transportation": null,
+       "breakfast": "restaurant_1890",
+       "lunch": "restaurant_1891",
+       "dinner": "restaurant_1892",
+       "attractions": [
+        "attraction_3990",
+        "attraction_3991"
+       ],
+       "accommodation": "accommodation_4399"
+      },
+      {
+       "day": 3,
+       "current_city": "from Tampa to Akron",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Tampa",
+        "dest": "Akron",
+        "flight_id": "F1867892"
+       },
+       "breakfast": "restaurant_1893",
+       "lunch": "restaurant_1894",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Akron",
+      "dest": "Tampa",
+      "days": 3,
+      "dates": [
+       "2022-03-28",
+       "2022-03-29",
+       "2022-03-30"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2500,
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "American"
+       ],
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   },
+   {
+    "text": "Let's lower the total budget by 30%.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.7
+     }
+    ],
+    "category": "budget_scale",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-070",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Akron to Tampa",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Akron",
+        "dest": "Tampa",
+        "flight_id": "F1867890"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1889",
+       "attractions": [
+        "attraction_3989"
+       ],
+       "accommodation": "accommodation_4399"
+      },
+      {
+       "day": 2,
+       "current_city": "Tampa",
+       "transportation": null,
+       "breakfast": "restaurant_1890",
+       "lunch": "restaurant_1891",
+       "dinner": "restaurant_1892",
+       "attractions": [
+        "attraction_3990",
+        "attraction_3991"
+       ],
+       "accommodation": "accommodation_4399"
+      },
+      {
+       "day": 3,
+       "current_city": "from Tampa to Akron",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Tampa",
+        "dest": "Akron",
+        "flight_id": "F1867892"
+       },
+       "breakfast": "restaurant_1893",
+       "lunch": "restaurant_1894",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Akron",
+      "dest": "Tampa",
+      "days": 3,
+      "dates": [
+       "2022-03-28",
+       "2022-03-29",
+       "2022-03-30"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "cuisine",
+       "value": [
+        "Chinese",
+        "American"
+       ],
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1750,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-071",
+  "level": "medium",
+  "script": 6,
+  "task": {
+   "org": "Houston",
+   "dest": "Wichita",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-19', '2022-03-20', '2022-03-21']",
+   "people_number": "3",
+   "local_constraint": "{'house rule': 'smoking', 'cuisine': None, 'room type': None, 'transportation': None}",
+   "budget": "2700",
+   "query": "Could you help me create a travel plan for 3 days that starts from Houston to Wichita from March 19th to March 21st, 2022? We're a group of 3 people with a budget of $2,700. Smoking is a necessity for us, so accommodating this into our hotel arrangements would be beneficial.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Could you help me create a travel plan for 3 days that starts from Houston to Wichita from March 19th to March 21st, 2022? We're a group of 3 people with a budget of $2,700. Smoking is a necessity for us, so accommodating this into our hotel arrangements would be beneficial.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Wichita",
+      "days": 3,
+      "dates": [
+       "2022-03-19",
+       "2022-03-20",
+       "2022-03-21"
+      ],
+      "people_number": 3,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2700,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please reduce the budget by $200.",
+    "ops": [
+     {
+      "op": "set_budget",
+      "value": 2500
+     }
+    ],
+    "category": "budget_adjust",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-071",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Houston to Wichita",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Houston",
+        "dest": "Wichita",
+        "flight_id": "F2463796"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_2795",
+       "attractions": [
+        "attraction_3895"
+       ],
+       "accommodation": "accommodation_2505"
+      },
+      {
+       "day": 2,
+       "current_city": "Wichita",
+       "transportation": null,
+       "breakfast": "restaurant_2796",
+       "lunch": "restaurant_2797",
+       "dinner": "restaurant_2798",
+       "attractions": [
+        "attraction_3896",
+        "attraction_3897"
+       ],
+       "accommodation": "accommodation_2505"
+      },
+      {
+       "day": 3,
+       "current_city": "from Wichita to Houston",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Wichita",
+        "dest": "Houston",
+        "flight_id": "F2463798"
+       },
+       "breakfast": "restaurant_2799",
+       "lunch": "restaurant_2800",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Wichita",
+      "days": 3,
+      "dates": [
+       "2022-03-19",
+       "2022-03-20",
+       "2022-03-21"
+      ],
+      "people_number": 3,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 2500,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Keep the flights as they are.",
+    "ops": [
+     {
+      "op": "lock",
+      "field": "transportation"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-071",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Houston to Wichita",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Houston",
+        "dest": "Wichita",
+        "flight_id": "F2463796"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_2795",
+       "attractions": [
+        "attraction_3895"
+       ],
+       "accommodation": "accommodation_11543"
+      },
+      {
+       "day": 2,
+       "current_city": "Wichita",
+       "transportation": null,
+       "breakfast": "restaurant_2796",
+       "lunch": "restaurant_2797",
+       "dinner": "restaurant_2798",
+       "attractions": [
+        "attraction_3896",
+        "attraction_3897"
+       ],
+       "accommodation": "accommodation_11543"
+      },
+      {
+       "day": 3,
+       "current_city": "from Wichita to Houston",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Wichita",
+        "dest": "Houston",
+        "flight_id": "F2463798"
+       },
+       "breakfast": "restaurant_2799",
+       "lunch": "restaurant_2800",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Wichita",
+      "days": 3,
+      "dates": [
+       "2022-03-19",
+       "2022-03-20",
+       "2022-03-21"
+      ],
+      "people_number": 3,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 2500,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.transportation",
+        "value": {
+         "mode": "flight",
+         "origin": "Houston",
+         "dest": "Wichita",
+         "flight_id": "F2463796"
+        }
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day3.transportation",
+        "value": {
+         "mode": "flight",
+         "origin": "Wichita",
+         "dest": "Houston",
+         "flight_id": "F2463798"
+        }
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-072",
+  "level": "medium",
+  "script": 1,
+  "task": {
+   "org": "Dallas",
+   "dest": "Huntsville",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-13', '2022-03-14', '2022-03-15']",
+   "people_number": "4",
+   "local_constraint": "{'house rule': None, 'cuisine': None, 'room type': 'entire room', 'transportation': None}",
+   "budget": "2700",
+   "query": "Please assist in crafting a 3-day travel plan for a group of 4 people. We plan to leave from Dallas and proceed to Huntsville, spanning from March 13th to March 15th, 2022. We have a budget of $2,700 for this journey. We require entire rooms for accommodations during our stay.",
+   "level": "medium"
+  },
+  "turns": [
+   {
+    "text": "Please assist in crafting a 3-day travel plan for a group of 4 people. We plan to leave from Dallas and proceed to Huntsville, spanning from March 13th to March 15th, 2022. We have a budget of $2,700 for this journey. We require entire rooms for accommodations during our stay.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Dallas",
+      "dest": "Huntsville",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2700,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please cut the budget by 10%, but keep the hotel.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.9
+     },
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "compound_budget_lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-072",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Dallas to Huntsville",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Huntsville",
+        "flight_id": "F1556590"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7589",
+       "attractions": [
+        "attraction_689"
+       ],
+       "accommodation": "accommodation_4499"
+      },
+      {
+       "day": 2,
+       "current_city": "Huntsville",
+       "transportation": null,
+       "breakfast": "restaurant_7590",
+       "lunch": "restaurant_7591",
+       "dinner": "restaurant_7592",
+       "attractions": [
+        "attraction_690",
+        "attraction_691"
+       ],
+       "accommodation": "accommodation_4499"
+      },
+      {
+       "day": 3,
+       "current_city": "from Huntsville to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Huntsville",
+        "dest": "Dallas",
+        "flight_id": "F1556592"
+       },
+       "breakfast": "restaurant_7593",
+       "lunch": "restaurant_7594",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Dallas",
+      "dest": "Huntsville",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 2430,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_4499"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_4499"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Remove the hotel lock; all other requirements stay.",
+    "ops": [
+     {
+      "op": "unlock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "unlock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-072",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Dallas to Huntsville",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Dallas",
+        "dest": "Huntsville",
+        "flight_id": "F1556590"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7589",
+       "attractions": [
+        "attraction_689"
+       ],
+       "accommodation": "accommodation_4499"
+      },
+      {
+       "day": 2,
+       "current_city": "Huntsville",
+       "transportation": null,
+       "breakfast": "restaurant_7590",
+       "lunch": "restaurant_7591",
+       "dinner": "restaurant_7592",
+       "attractions": [
+        "attraction_690",
+        "attraction_691"
+       ],
+       "accommodation": "accommodation_4499"
+      },
+      {
+       "day": 3,
+       "current_city": "from Huntsville to Dallas",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Huntsville",
+        "dest": "Dallas",
+        "flight_id": "F1556592"
+       },
+       "breakfast": "restaurant_7593",
+       "lunch": "restaurant_7594",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Dallas",
+      "dest": "Huntsville",
+      "days": 3,
+      "dates": [
+       "2022-03-13",
+       "2022-03-14",
+       "2022-03-15"
+      ],
+      "people_number": 4,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 2430,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-125",
+  "level": "hard",
+  "script": 11,
+  "task": {
+   "org": "Chicago",
+   "dest": "Albany",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-22', '2022-03-23', '2022-03-24']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': 'smoking', 'cuisine': None, 'room type': 'entire room', 'transportation': 'no self-driving'}",
+   "budget": "2300",
+   "query": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "Could you construct a 3-day journey for two people from Chicago to Albany that takes place from March 22nd to March 24th, 2022? Our budget is $2,300. We require accommodations that allow smoking and should ideally be entire rooms. We will not be self-driving during this trip. On the subject of cuisine, we're open to any suggestions you might have.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Chicago",
+      "dest": "Albany",
+      "days": 3,
+      "dates": [
+       "2022-03-22",
+       "2022-03-23",
+       "2022-03-24"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2300,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Keep that one.",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "Which part of the itinerary should be kept?"
+     }
+    ],
+    "category": "ambiguous",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-125",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Chicago to Albany",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Chicago",
+        "dest": "Albany",
+        "flight_id": "F1781945"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7944",
+       "attractions": [
+        "attraction_2044"
+       ],
+       "accommodation": "accommodation_4154"
+      },
+      {
+       "day": 2,
+       "current_city": "Albany",
+       "transportation": null,
+       "breakfast": "restaurant_7945",
+       "lunch": "restaurant_7946",
+       "dinner": "restaurant_7947",
+       "attractions": [
+        "attraction_2045",
+        "attraction_2046"
+       ],
+       "accommodation": "accommodation_4154"
+      },
+      {
+       "day": 3,
+       "current_city": "from Albany to Chicago",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Albany",
+        "dest": "Chicago",
+        "flight_id": "F1781947"
+       },
+       "breakfast": "restaurant_7948",
+       "lunch": "restaurant_7949",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Chicago",
+      "dest": "Albany",
+      "days": 3,
+      "dates": [
+       "2022-03-22",
+       "2022-03-23",
+       "2022-03-24"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2300,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   },
+   {
+    "text": "Please don't change the accommodation.",
+    "ops": [
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-125",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Chicago to Albany",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Chicago",
+        "dest": "Albany",
+        "flight_id": "F1781945"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_7944",
+       "attractions": [
+        "attraction_2044"
+       ],
+       "accommodation": "accommodation_4154"
+      },
+      {
+       "day": 2,
+       "current_city": "Albany",
+       "transportation": null,
+       "breakfast": "restaurant_7945",
+       "lunch": "restaurant_7946",
+       "dinner": "restaurant_7947",
+       "attractions": [
+        "attraction_2045",
+        "attraction_2046"
+       ],
+       "accommodation": "accommodation_4154"
+      },
+      {
+       "day": 3,
+       "current_city": "from Albany to Chicago",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Albany",
+        "dest": "Chicago",
+        "flight_id": "F1781947"
+       },
+       "breakfast": "restaurant_7948",
+       "lunch": "restaurant_7949",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Chicago",
+      "dest": "Albany",
+      "days": 3,
+      "dates": [
+       "2022-03-22",
+       "2022-03-23",
+       "2022-03-24"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2300,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "smoking",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_4154"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_4154"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-127",
+  "level": "hard",
+  "script": 5,
+  "task": {
+   "org": "Houston",
+   "dest": "Pensacola",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-06', '2022-03-07', '2022-03-08']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': 'visitors', 'cuisine': ['Indian', 'American', 'Chinese', 'Italian'], 'room type': None, 'transportation': 'no self-driving'}",
+   "budget": "1400",
+   "query": "Could you help design a travel plan for two people leaving from Houston to Pensacola for 3 days, from March 6th to March 8th, 2022? Our budget is set at $1,400 for this trip and we require our accommodations to be visitor-friendly. We would like to have options to dine at Indian, American, Chinese, and Italian restaurants. We also prefer not to self-drive during the trip.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "Could you help design a travel plan for two people leaving from Houston to Pensacola for 3 days, from March 6th to March 8th, 2022? Our budget is set at $1,400 for this trip and we require our accommodations to be visitor-friendly. We would like to have options to dine at Indian, American, Chinese, and Italian restaurants. We also prefer not to self-drive during the trip.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Pensacola",
+      "days": 3,
+      "dates": [
+       "2022-03-06",
+       "2022-03-07",
+       "2022-03-08"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1400,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "visitors",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Indian",
+        "American",
+        "Chinese",
+        "Italian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please book entire rooms only.",
+    "ops": [
+     {
+      "op": "add",
+      "type": "room_type",
+      "value": "entire room"
+     }
+    ],
+    "category": "add_constraint",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-127",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Houston to Pensacola",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Houston",
+        "dest": "Pensacola",
+        "flight_id": "F3056622"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5621",
+       "attractions": [
+        "attraction_721"
+       ],
+       "accommodation": "accommodation_2531"
+      },
+      {
+       "day": 2,
+       "current_city": "Pensacola",
+       "transportation": null,
+       "breakfast": "restaurant_5622",
+       "lunch": "restaurant_5623",
+       "dinner": "restaurant_5624",
+       "attractions": [
+        "attraction_722",
+        "attraction_723"
+       ],
+       "accommodation": "accommodation_2531"
+      },
+      {
+       "day": 3,
+       "current_city": "from Pensacola to Houston",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Pensacola",
+        "dest": "Houston",
+        "flight_id": "F3056624"
+       },
+       "breakfast": "restaurant_5625",
+       "lunch": "restaurant_5626",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Pensacola",
+      "days": 3,
+      "dates": [
+       "2022-03-06",
+       "2022-03-07",
+       "2022-03-08"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1400,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "visitors",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Indian",
+        "American",
+        "Chinese",
+        "Italian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "We don't care about the cuisine anymore.",
+    "ops": [
+     {
+      "op": "withdraw",
+      "type": "cuisine"
+     }
+    ],
+    "category": "withdraw",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-127",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Houston to Pensacola",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Houston",
+        "dest": "Pensacola",
+        "flight_id": "F3056622"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_5621",
+       "attractions": [
+        "attraction_721"
+       ],
+       "accommodation": "accommodation_2531"
+      },
+      {
+       "day": 2,
+       "current_city": "Pensacola",
+       "transportation": null,
+       "breakfast": "restaurant_5622",
+       "lunch": "restaurant_5623",
+       "dinner": "restaurant_5624",
+       "attractions": [
+        "attraction_722",
+        "attraction_723"
+       ],
+       "accommodation": "accommodation_2531"
+      },
+      {
+       "day": 3,
+       "current_city": "from Pensacola to Houston",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Pensacola",
+        "dest": "Houston",
+        "flight_id": "F3056624"
+       },
+       "breakfast": "restaurant_5625",
+       "lunch": "restaurant_5626",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Houston",
+      "dest": "Pensacola",
+      "days": 3,
+      "dates": [
+       "2022-03-06",
+       "2022-03-07",
+       "2022-03-08"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1400,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "visitors",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-128",
+  "level": "hard",
+  "script": 0,
+  "task": {
+   "org": "Newark",
+   "dest": "Savannah",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-03', '2022-03-04', '2022-03-05']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': 'children under 10', 'cuisine': ['Mediterranean', 'Mexican', 'French', 'Indian'], 'room type': None, 'transportation': 'no self-driving'}",
+   "budget": "1400",
+   "query": "I need a 3-day travel itinerary for two people, departing from Newark and visiting Savannah from March 3rd to March 5th, 2022. We have a budget of $1,400. We'll be traveling with children under 10, so accommodations must be suitable for them. Our dietary preferences include Mediterranean, Mexican, French, and Indian cuisines, and we would appreciate food recommendations that cater to these preferences. Please note that we're not planning on self-driving.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "I need a 3-day travel itinerary for two people, departing from Newark and visiting Savannah from March 3rd to March 5th, 2022. We have a budget of $1,400. We'll be traveling with children under 10, so accommodations must be suitable for them. Our dietary preferences include Mediterranean, Mexican, French, and Indian cuisines, and we would appreciate food recommendations that cater to these preferences. Please note that we're not planning on self-driving.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Newark",
+      "dest": "Savannah",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1400,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "Mexican",
+        "French",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Reduce the budget by 20% and keep this hotel.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.8
+     },
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "compound_budget_lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-128",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Newark to Savannah",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Newark",
+        "dest": "Savannah",
+        "flight_id": "F2471001"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_3000",
+       "attractions": [
+        "attraction_3100"
+       ],
+       "accommodation": "accommodation_1310"
+      },
+      {
+       "day": 2,
+       "current_city": "Savannah",
+       "transportation": null,
+       "breakfast": "restaurant_3001",
+       "lunch": "restaurant_3002",
+       "dinner": "restaurant_3003",
+       "attractions": [
+        "attraction_3101",
+        "attraction_3102"
+       ],
+       "accommodation": "accommodation_1310"
+      },
+      {
+       "day": 3,
+       "current_city": "from Savannah to Newark",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Savannah",
+        "dest": "Newark",
+        "flight_id": "F2471003"
+       },
+       "breakfast": "restaurant_3004",
+       "lunch": "restaurant_3005",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Newark",
+      "dest": "Savannah",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "Mexican",
+        "French",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1120,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1310"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1310"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "I don't like the breakfast on day 2, please replace it.",
+    "ops": [
+     {
+      "op": "exclude",
+      "slot": "day2.breakfast"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-128",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Newark to Savannah",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Newark",
+        "dest": "Savannah",
+        "flight_id": "F2471001"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_3000",
+       "attractions": [
+        "attraction_3100"
+       ],
+       "accommodation": "accommodation_1310"
+      },
+      {
+       "day": 2,
+       "current_city": "Savannah",
+       "transportation": null,
+       "breakfast": "restaurant_3001",
+       "lunch": "restaurant_3002",
+       "dinner": "restaurant_3003",
+       "attractions": [
+        "attraction_3101",
+        "attraction_3102"
+       ],
+       "accommodation": "accommodation_1310"
+      },
+      {
+       "day": 3,
+       "current_city": "from Savannah to Newark",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Savannah",
+        "dest": "Newark",
+        "flight_id": "F2471003"
+       },
+       "breakfast": "restaurant_3004",
+       "lunch": "restaurant_3005",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Newark",
+      "dest": "Savannah",
+      "days": 3,
+      "dates": [
+       "2022-03-03",
+       "2022-03-04",
+       "2022-03-05"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "Mexican",
+        "French",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 1120,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1310"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1310"
+       },
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "restaurant_3001",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-131",
+  "level": "hard",
+  "script": 1,
+  "task": {
+   "org": "San Jose",
+   "dest": "Portland",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-16', '2022-03-17', '2022-03-18']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': 'pets', 'cuisine': ['Mediterranean', 'French', 'Mexican', 'Indian'], 'room type': None, 'transportation': 'no flight'}",
+   "budget": "1000",
+   "query": "Can you assist in developing a 3-day trip plan for two individuals? We'll embark on our journey from San Jose aiming to explore Portland from March 16th to March 18th, 2022. Our budget is limited to $1,000. Our itinerary must include accommodations where pets are allowed. Regarding cuisine, we're particularly interested in Mediterranean, French, Mexican, and Indian food. Importantly, please avoid any flight bookings for transportation.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "Can you assist in developing a 3-day trip plan for two individuals? We'll embark on our journey from San Jose aiming to explore Portland from March 16th to March 18th, 2022. Our budget is limited to $1,000. Our itinerary must include accommodations where pets are allowed. Regarding cuisine, we're particularly interested in Mediterranean, French, Mexican, and Indian food. Importantly, please avoid any flight bookings for transportation.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "San Jose",
+      "dest": "Portland",
+      "days": 3,
+      "dates": [
+       "2022-03-16",
+       "2022-03-17",
+       "2022-03-18"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1000,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "pets",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "French",
+        "Mexican",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no flight",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Reduce the budget by 20% and keep this hotel.",
+    "ops": [
+     {
+      "op": "scale_budget",
+      "factor": 0.8
+     },
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "compound_budget_lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-131",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from San Jose to Portland",
+       "transportation": {
+        "mode": "self-driving",
+        "origin": "San Jose",
+        "dest": "Portland",
+        "flight_id": null
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1278",
+       "attractions": [
+        "attraction_1378"
+       ],
+       "accommodation": "accommodation_988"
+      },
+      {
+       "day": 2,
+       "current_city": "Portland",
+       "transportation": null,
+       "breakfast": "restaurant_1279",
+       "lunch": "restaurant_1280",
+       "dinner": "restaurant_1281",
+       "attractions": [
+        "attraction_1379",
+        "attraction_1380"
+       ],
+       "accommodation": "accommodation_988"
+      },
+      {
+       "day": 3,
+       "current_city": "from Portland to San Jose",
+       "transportation": {
+        "mode": "self-driving",
+        "origin": "Portland",
+        "dest": "San Jose",
+        "flight_id": null
+       },
+       "breakfast": "restaurant_1282",
+       "lunch": "restaurant_1283",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "San Jose",
+      "dest": "Portland",
+      "days": 3,
+      "dates": [
+       "2022-03-16",
+       "2022-03-17",
+       "2022-03-18"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "pets",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "French",
+        "Mexican",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no flight",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 800,
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_988"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_988"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "You no longer need to keep the hotel.",
+    "ops": [
+     {
+      "op": "unlock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "unlock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-131",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from San Jose to Portland",
+       "transportation": {
+        "mode": "self-driving",
+        "origin": "San Jose",
+        "dest": "Portland",
+        "flight_id": null
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_1278",
+       "attractions": [
+        "attraction_1378"
+       ],
+       "accommodation": "accommodation_988"
+      },
+      {
+       "day": 2,
+       "current_city": "Portland",
+       "transportation": null,
+       "breakfast": "restaurant_1279",
+       "lunch": "restaurant_1280",
+       "dinner": "restaurant_1281",
+       "attractions": [
+        "attraction_1379",
+        "attraction_1380"
+       ],
+       "accommodation": "accommodation_988"
+      },
+      {
+       "day": 3,
+       "current_city": "from Portland to San Jose",
+       "transportation": {
+        "mode": "self-driving",
+        "origin": "Portland",
+        "dest": "San Jose",
+        "flight_id": null
+       },
+       "breakfast": "restaurant_1282",
+       "lunch": "restaurant_1283",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "San Jose",
+      "dest": "Portland",
+      "days": 3,
+      "dates": [
+       "2022-03-16",
+       "2022-03-17",
+       "2022-03-18"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "house_rule",
+       "value": "pets",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mediterranean",
+        "French",
+        "Mexican",
+        "Indian"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no flight",
+       "hard": true
+      },
+      {
+       "type": "budget",
+       "value": 800,
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-133",
+  "level": "hard",
+  "script": 2,
+  "task": {
+   "org": "Columbus",
+   "dest": "Newark",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-25', '2022-03-26', '2022-03-27']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': 'children under 10', 'cuisine': None, 'room type': 'entire room', 'transportation': 'no self-driving'}",
+   "budget": "1200",
+   "query": "Can you assist in formulating a 3-day travel plan departing from Columbus and heading to Newark, covering 1 city, from March 25th to March 27th, 2022, for 2 people? We are traveling with children under 10, so our accommodations must be suitable for them. We'd prefer entire rooms and our revised budget is set at $1,200. We're also looking for options where we don't need to self-drive.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "Can you assist in formulating a 3-day travel plan departing from Columbus and heading to Newark, covering 1 city, from March 25th to March 27th, 2022, for 2 people? We are traveling with children under 10, so our accommodations must be suitable for them. We'd prefer entire rooms and our revised budget is set at $1,200. We're also looking for options where we don't need to self-drive.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "Columbus",
+      "dest": "Newark",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1200,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Keep the hotel.",
+    "ops": [
+     {
+      "op": "lock",
+      "field": "accommodation"
+     }
+    ],
+    "category": "lock",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-133",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Columbus to Newark",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Columbus",
+        "dest": "Newark",
+        "flight_id": "F2597556"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4555",
+       "attractions": [
+        "attraction_1655"
+       ],
+       "accommodation": "accommodation_1465"
+      },
+      {
+       "day": 2,
+       "current_city": "Newark",
+       "transportation": null,
+       "breakfast": "restaurant_4556",
+       "lunch": "restaurant_4557",
+       "dinner": "restaurant_4558",
+       "attractions": [
+        "attraction_1656",
+        "attraction_1657"
+       ],
+       "accommodation": "accommodation_1465"
+      },
+      {
+       "day": 3,
+       "current_city": "from Newark to Columbus",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Newark",
+        "dest": "Columbus",
+        "flight_id": "F2597558"
+       },
+       "breakfast": "restaurant_4559",
+       "lunch": "restaurant_4560",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Columbus",
+      "dest": "Newark",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1200,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1465"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1465"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Can you find a different hotel?",
+    "ops": [
+     {
+      "op": "ambiguous",
+      "question": "The hotel is locked; release the lock and replace it?"
+     }
+    ],
+    "category": "conflict",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-133",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from Columbus to Newark",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Columbus",
+        "dest": "Newark",
+        "flight_id": "F2597556"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4555",
+       "attractions": [
+        "attraction_1655"
+       ],
+       "accommodation": "accommodation_1465"
+      },
+      {
+       "day": 2,
+       "current_city": "Newark",
+       "transportation": null,
+       "breakfast": "restaurant_4556",
+       "lunch": "restaurant_4557",
+       "dinner": "restaurant_4558",
+       "attractions": [
+        "attraction_1656",
+        "attraction_1657"
+       ],
+       "accommodation": "accommodation_1465"
+      },
+      {
+       "day": 3,
+       "current_city": "from Newark to Columbus",
+       "transportation": {
+        "mode": "flight",
+        "origin": "Newark",
+        "dest": "Columbus",
+        "flight_id": "F2597558"
+       },
+       "breakfast": "restaurant_4559",
+       "lunch": "restaurant_4560",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "Columbus",
+      "dest": "Newark",
+      "days": 3,
+      "dates": [
+       "2022-03-25",
+       "2022-03-26",
+       "2022-03-27"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 1200,
+       "hard": true
+      },
+      {
+       "type": "house_rule",
+       "value": "children under 10",
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "entire room",
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day1.accommodation",
+        "value": "accommodation_1465"
+       },
+       "hard": true
+      },
+      {
+       "type": "lock",
+       "value": {
+        "slot": "day2.accommodation",
+        "value": "accommodation_1465"
+       },
+       "hard": true
+      }
+     ],
+     "clarify": true
+    }
+   }
+  ]
+ },
+ {
+  "task_id": "validation-135",
+  "level": "hard",
+  "script": 10,
+  "task": {
+   "org": "West Palm Beach",
+   "dest": "White Plains",
+   "days": "3",
+   "visiting_city_number": "1",
+   "date": "['2022-03-05', '2022-03-06', '2022-03-07']",
+   "people_number": "2",
+   "local_constraint": "{'house rule': None, 'cuisine': ['Mexican', 'Chinese', 'Mediterranean', 'American'], 'room type': 'not shared room', 'transportation': 'no self-driving'}",
+   "budget": "2600",
+   "query": "Could you help create a 3-day travel plan for two people? We're traveling from West Palm Beach to White Plains, visiting only one city from March 5th to March 7th, 2022. We have a budget of $2,600. For our accommodations, we'd like rooms that are not shared. We are not planning on self-driving and will be reliant on public transportation. Cuisines we are interested in trying include Mexican, Chinese, Mediterranean, and American.",
+   "level": "hard"
+  },
+  "turns": [
+   {
+    "text": "Could you help create a 3-day travel plan for two people? We're traveling from West Palm Beach to White Plains, visiting only one city from March 5th to March 7th, 2022. We have a budget of $2,600. For our accommodations, we'd like rooms that are not shared. We are not planning on self-driving and will be reliant on public transportation. Cuisines we are interested in trying include Mexican, Chinese, Mediterranean, and American.",
+    "category": "initial",
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "White Plains",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2600,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mexican",
+        "Chinese",
+        "Mediterranean",
+        "American"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Please find a different hotel.",
+    "ops": [
+     {
+      "op": "exclude",
+      "field": "accommodation"
+     }
+    ],
+    "category": "exclude",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-135",
+     "plan_version": 1,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from West Palm Beach to White Plains",
+       "transportation": {
+        "mode": "flight",
+        "origin": "West Palm Beach",
+        "dest": "White Plains",
+        "flight_id": "F3819833"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4832",
+       "attractions": [
+        "attraction_3932"
+       ],
+       "accommodation": "accommodation_3842"
+      },
+      {
+       "day": 2,
+       "current_city": "White Plains",
+       "transportation": null,
+       "breakfast": "restaurant_4833",
+       "lunch": "restaurant_4834",
+       "dinner": "restaurant_4835",
+       "attractions": [
+        "attraction_3933",
+        "attraction_3934"
+       ],
+       "accommodation": "accommodation_3842"
+      },
+      {
+       "day": 3,
+       "current_city": "from White Plains to West Palm Beach",
+       "transportation": {
+        "mode": "flight",
+        "origin": "White Plains",
+        "dest": "West Palm Beach",
+        "flight_id": "F3819835"
+       },
+       "breakfast": "restaurant_4836",
+       "lunch": "restaurant_4837",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "White Plains",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2600,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mexican",
+        "Chinese",
+        "Mediterranean",
+        "American"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "accommodation_3842",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "accommodation_3842",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   },
+   {
+    "text": "Looks good, everything else stays the same.",
+    "ops": [],
+    "category": "noop",
+    "plan": {
+     "schema_version": "0.1.0",
+     "task_id": "validation-135",
+     "plan_version": 2,
+     "days": [
+      {
+       "day": 1,
+       "current_city": "from West Palm Beach to White Plains",
+       "transportation": {
+        "mode": "flight",
+        "origin": "West Palm Beach",
+        "dest": "White Plains",
+        "flight_id": "F3819833"
+       },
+       "breakfast": null,
+       "lunch": null,
+       "dinner": "restaurant_4832",
+       "attractions": [
+        "attraction_3932"
+       ],
+       "accommodation": "accommodation_12880"
+      },
+      {
+       "day": 2,
+       "current_city": "White Plains",
+       "transportation": null,
+       "breakfast": "restaurant_4833",
+       "lunch": "restaurant_4834",
+       "dinner": "restaurant_4835",
+       "attractions": [
+        "attraction_3933",
+        "attraction_3934"
+       ],
+       "accommodation": "accommodation_12880"
+      },
+      {
+       "day": 3,
+       "current_city": "from White Plains to West Palm Beach",
+       "transportation": {
+        "mode": "flight",
+        "origin": "White Plains",
+        "dest": "West Palm Beach",
+        "flight_id": "F3819835"
+       },
+       "breakfast": "restaurant_4836",
+       "lunch": "restaurant_4837",
+       "dinner": null,
+       "attractions": [],
+       "accommodation": null
+      }
+     ],
+     "extras": {}
+    },
+    "gold": {
+     "trip": {
+      "org": "West Palm Beach",
+      "dest": "White Plains",
+      "days": 3,
+      "dates": [
+       "2022-03-05",
+       "2022-03-06",
+       "2022-03-07"
+      ],
+      "people_number": 2,
+      "visiting_city_number": 1
+     },
+     "constraints": [
+      {
+       "type": "budget",
+       "value": 2600,
+       "hard": true
+      },
+      {
+       "type": "room_type",
+       "value": "not shared room",
+       "hard": true
+      },
+      {
+       "type": "cuisine",
+       "value": [
+        "Mexican",
+        "Chinese",
+        "Mediterranean",
+        "American"
+       ],
+       "hard": true
+      },
+      {
+       "type": "transportation",
+       "value": "no self-driving",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "accommodation_3842",
+       "hard": true
+      },
+      {
+       "type": "exclude_entity",
+       "value": "accommodation_3842",
+       "hard": true
+      }
+     ],
+     "clarify": false
+    }
+   }
+  ]
+ }
+]

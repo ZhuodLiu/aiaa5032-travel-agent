@@ -1,0 +1,122 @@
+{
+  "n_dialogues": 40,
+  "n_turns": 120,
+  "field": {
+    "precision": 0.9901,
+    "recall": 0.9793,
+    "f1": 0.9847
+  },
+  "field_turn0": {
+    "precision": 1.0,
+    "recall": 0.9713,
+    "f1": 0.9854
+  },
+  "field_revisions": {
+    "precision": 0.9858,
+    "recall": 0.9827,
+    "f1": 0.9842
+  },
+  "exact_state_accuracy": 0.8833,
+  "exact_by_turn": {
+    "0": 0.975,
+    "1": 0.775,
+    "2": 0.9
+  },
+  "dialogues_all_correct": 0.65,
+  "omission_rate": 0.0198,
+  "lock_retention": 0.625,
+  "unsupported_lock_additions": 2,
+  "unsupported_lock_removals": 6,
+  "clarification": {
+    "precision": 0.5,
+    "recall": 0.0714,
+    "gold": 14,
+    "predicted": 2
+  },
+  "exact_by_category": {
+    "add_constraint": {
+      "acc": 1.0,
+      "n": 6
+    },
+    "ambiguous": {
+      "acc": 0.0,
+      "n": 7
+    },
+    "budget_adjust": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "budget_scale": {
+      "acc": 1.0,
+      "n": 7
+    },
+    "budget_set": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "compound_budget_lock": {
+      "acc": 1.0,
+      "n": 8
+    },
+    "conflict": {
+      "acc": 0.0,
+      "n": 4
+    },
+    "exclude": {
+      "acc": 1.0,
+      "n": 13
+    },
+    "initial": {
+      "acc": 0.975,
+      "n": 40
+    },
+    "lock": {
+      "acc": 1.0,
+      "n": 13
+    },
+    "noop": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "unlock": {
+      "acc": 1.0,
+      "n": 4
+    },
+    "unsupported": {
+      "acc": 0.3333,
+      "n": 3
+    },
+    "withdraw": {
+      "acc": 1.0,
+      "n": 6
+    }
+  },
+  "status_counts": {
+    "clarify": 2,
+    "noop": 6,
+    "ok": 112
+  },
+  "fallbacks": 2,
+  "cost": {
+    "llm_calls": 123,
+    "llm_calls_cached": 88,
+    "tokens": 62939,
+    "tokens_per_turn": 524.5,
+    "latency_s_per_turn": 0.3746,
+    "retried_turns": 3
+  },
+  "cm": "incremental",
+  "mode": "teacher_forced",
+  "split": "eval.json",
+  "config": "a_incremental",
+  "config_hash": "1157f182946e",
+  "params": {
+    "require_source": true,
+    "unsupported_policy": "clarify",
+    "trip_from_task": false,
+    "max_retries": 1
+  },
+  "llm_model": "qwen3-8b",
+  "prompt_version": "a-2026-11-30",
+  "run_id": "20261201-215429-incremental-eval-teacher_forced"
+}

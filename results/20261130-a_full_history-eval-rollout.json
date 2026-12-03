@@ -1,0 +1,122 @@
+{
+  "n_dialogues": 40,
+  "n_turns": 120,
+  "field": {
+    "precision": 0.9934,
+    "recall": 0.9934,
+    "f1": 0.9934
+  },
+  "field_turn0": {
+    "precision": 0.9928,
+    "recall": 0.9928,
+    "f1": 0.9928
+  },
+  "field_revisions": {
+    "precision": 0.9937,
+    "recall": 0.9937,
+    "f1": 0.9937
+  },
+  "exact_state_accuracy": 0.9333,
+  "exact_by_turn": {
+    "0": 0.9,
+    "1": 0.95,
+    "2": 0.95
+  },
+  "dialogues_all_correct": 0.9,
+  "omission_rate": 0.0072,
+  "lock_retention": 1.0,
+  "unsupported_lock_additions": 0,
+  "unsupported_lock_removals": 0,
+  "clarification": {
+    "precision": 0.875,
+    "recall": 1.0,
+    "gold": 14,
+    "predicted": 16
+  },
+  "exact_by_category": {
+    "add_constraint": {
+      "acc": 1.0,
+      "n": 6
+    },
+    "ambiguous": {
+      "acc": 1.0,
+      "n": 7
+    },
+    "budget_adjust": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "budget_scale": {
+      "acc": 1.0,
+      "n": 7
+    },
+    "budget_set": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "compound_budget_lock": {
+      "acc": 0.875,
+      "n": 8
+    },
+    "conflict": {
+      "acc": 1.0,
+      "n": 4
+    },
+    "exclude": {
+      "acc": 1.0,
+      "n": 13
+    },
+    "initial": {
+      "acc": 0.9,
+      "n": 40
+    },
+    "lock": {
+      "acc": 0.9231,
+      "n": 13
+    },
+    "noop": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "unlock": {
+      "acc": 0.75,
+      "n": 4
+    },
+    "unsupported": {
+      "acc": 1.0,
+      "n": 3
+    },
+    "withdraw": {
+      "acc": 0.8333,
+      "n": 6
+    }
+  },
+  "status_counts": {
+    "clarify": 16,
+    "noop": 3,
+    "ok": 101
+  },
+  "fallbacks": 0,
+  "cost": {
+    "llm_calls": 123,
+    "llm_calls_cached": 0,
+    "tokens": 355547,
+    "tokens_per_turn": 2962.9,
+    "latency_s_per_turn": 10.1164,
+    "retried_turns": 3
+  },
+  "cm": "full_history",
+  "mode": "rollout",
+  "split": "eval.json",
+  "config": "a_full_history",
+  "config_hash": "a4864bae838f",
+  "params": {
+    "require_source": true,
+    "unsupported_policy": "clarify",
+    "trip_from_task": false,
+    "max_retries": 1
+  },
+  "llm_model": "deepseek-flash",
+  "prompt_version": "a-2026-11-30",
+  "run_id": "20261130-181534-full_history-eval-rollout"
+}
