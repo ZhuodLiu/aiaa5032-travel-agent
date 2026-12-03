@@ -1,5 +1,5 @@
 {
-  "code_commit": "6830d3311bea874ab850c4044bb91712e6bbd7a7",
+  "code_commit": "2961c3b6cfe00ac4def07f420ecc2c2cfa3dc8ea",
   "split": "three_day_eval.json",
   "scenarios": "/Users/hanshanding/科广 第一学期/课程/基础AI/final project/aiaa5032-travel-agent/data/splits/revisions_eval_20.json",
   "full_candidate_reference": "/Users/hanshanding/科广 第一学期/课程/基础AI/final project/aiaa5032-travel-agent/runs/eval-full-candidates.json",
@@ -31,11 +31,6 @@
       "task_id": "validation-079",
       "turn": 2,
       "reason": "no validated pre-turn plan"
-    },
-    {
-      "task_id": "validation-120",
-      "turn": 2,
-      "reason": "no validated pre-turn plan"
     }
   ],
   "strategies": {
@@ -46,14 +41,14 @@
         "infeasible": 14
       },
       "released_unverified": 0,
-      "revision_turns": 35,
-      "revision_valid": 0.657,
-      "revision_changed_slots_mean": 0.478,
+      "revision_turns": 36,
+      "revision_valid": 0.667,
+      "revision_changed_slots_mean": 0.5,
       "tool_calls_mean": 2.947,
-      "elapsed_s_mean": 0.012,
+      "elapsed_s_mean": 0.021,
       "llm_tokens_total": 0,
       "policy": {
-        "decisions": 73,
+        "decisions": 74,
         "llm": 0,
         "illegal": 0,
         "vetoed": 0,
@@ -74,7 +69,7 @@
       "query_pages": 0,
       "new_records": 0,
       "expanded_turns": 0,
-      "valid_revisions": 23,
+      "valid_revisions": 24,
       "valid_initial": 26,
       "n_tasks": 40,
       "reference_feasible": 38,
@@ -85,29 +80,29 @@
         "recovery_rate": 0.0
       },
       "db_and_cache": {
-        "sqlite_selects": 357,
-        "rows_read": 5240,
+        "sqlite_selects": 362,
+        "rows_read": 5314,
         "cache_hits": 0,
-        "cache_misses": 365
+        "cache_misses": 370
       },
       "latency_ms": {
         "retrieval": {
-          "n": 75,
-          "median_ms": 0.238,
-          "p95_ms": 0.308,
-          "max_ms": 0.426
+          "n": 76,
+          "median_ms": 0.347,
+          "p95_ms": 0.487,
+          "max_ms": 0.845
         },
         "solver": {
-          "n": 75,
-          "median_ms": 7.0,
-          "p95_ms": 33.3,
-          "max_ms": 90.0
+          "n": 76,
+          "median_ms": 12.0,
+          "p95_ms": 59.75,
+          "max_ms": 125.0
         },
         "turn": {
-          "n": 75,
-          "median_ms": 11.148,
-          "p95_ms": 37.306,
-          "max_ms": 94.353
+          "n": 76,
+          "median_ms": 16.782,
+          "p95_ms": 65.27,
+          "max_ms": 131.294
         }
       },
       "failure_analysis": {
@@ -356,82 +351,78 @@
       }
     },
     "targeted": {
-      "turn0_returned": 0.95,
-      "turn0_valid": 0.95,
-      "turn0_failure_kinds": {
-        "infeasible": 2
-      },
+      "turn0_returned": 1.0,
+      "turn0_valid": 1.0,
+      "turn0_failure_kinds": {},
       "released_unverified": 0,
-      "revision_turns": 35,
-      "revision_valid": 0.857,
-      "revision_changed_slots_mean": 0.6,
-      "tool_calls_mean": 3.96,
-      "elapsed_s_mean": 0.032,
+      "revision_turns": 36,
+      "revision_valid": 0.861,
+      "revision_changed_slots_mean": 0.645,
+      "tool_calls_mean": 3.763,
+      "elapsed_s_mean": 0.061,
       "llm_tokens_total": 0,
       "policy": {
-        "decisions": 111,
+        "decisions": 105,
         "llm": 0,
         "illegal": 0,
         "vetoed": 0,
         "guarded": 0
       },
-      "official_pass_rate": 0.95,
+      "official_pass_rate": 1.0,
       "agreement": 1.0,
       "confusion": {
-        "both_pass": 38,
+        "both_pass": 40,
         "validator_pass_official_fail": 0,
         "validator_fail_official_pass": 0,
-        "both_fail": 2
+        "both_fail": 0
       },
-      "official_failed_checks": {
-        "empty plan": 2
-      },
+      "official_failed_checks": {},
       "config_hash": "689b9a5b595f",
-      "query_pages": 76,
-      "new_records": 327,
+      "query_pages": 62,
+      "new_records": 266,
       "expanded_turns": 24,
-      "valid_revisions": 30,
-      "valid_initial": 38,
+      "valid_revisions": 31,
+      "valid_initial": 40,
       "n_tasks": 40,
       "reference_feasible": 38,
-      "feasibility_preservation_rate": 0.9474,
+      "feasibility_preservation_rate": 1.0,
       "initial_recovery": {
-        "recovered": 12,
+        "recovered": 14,
         "initial_fixed_failed_feasible": 14,
-        "recovery_rate": 0.8571
+        "recovery_rate": 1.0
       },
       "db_and_cache": {
-        "sqlite_selects": 357,
-        "rows_read": 5240,
-        "cache_hits": 58,
-        "cache_misses": 365
+        "sqlite_selects": 362,
+        "rows_read": 5314,
+        "cache_hits": 51,
+        "cache_misses": 370
       },
       "latency_ms": {
         "retrieval": {
-          "n": 75,
-          "median_ms": 0.255,
-          "p95_ms": 0.408,
-          "max_ms": 0.478
+          "n": 76,
+          "median_ms": 0.369,
+          "p95_ms": 0.587,
+          "max_ms": 1.009
         },
         "solver": {
-          "n": 75,
-          "median_ms": 12.0,
-          "p95_ms": 83.3,
-          "max_ms": 159.0
+          "n": 76,
+          "median_ms": 21.5,
+          "p95_ms": 233.25,
+          "max_ms": 382.0
         },
         "turn": {
-          "n": 75,
-          "median_ms": 15.761,
-          "p95_ms": 88.741,
-          "max_ms": 168.92
+          "n": 76,
+          "median_ms": 26.223,
+          "p95_ms": 241.455,
+          "max_ms": 389.98
         }
       },
       "failure_analysis": {
-        "n_failures": 7,
+        "n_failures": 5,
         "lock_violations": 0,
         "by_category": {
           "clarification_or_unsupported": 2,
-          "infeasible": 5
+          "infeasible": 3
         },
         "cases": [
           {
@@ -478,105 +469,87 @@
             "failure_kind": null,
             "failed_checks": [],
             "message": "I need a clarification before planning."
-          },
-          {
-            "task_id": "validation-137",
-            "turn": 0,
-            "category": "infeasible",
-            "outcome": "failure",
-            "failure_kind": "infeasible",
-            "failed_checks": [],
-            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
-          },
-          {
-            "task_id": "validation-139",
-            "turn": 0,
-            "category": "infeasible",
-            "outcome": "failure",
-            "failure_kind": "infeasible",
-            "failed_checks": [],
-            "message": "no feasible plan exists in the database for this request (Z3 found no feasible plan within the supplied candidates and repair scope)"
           }
         ]
       }
     },
     "broad": {
-      "turn0_returned": 0.925,
-      "turn0_valid": 0.925,
+      "turn0_returned": 0.975,
+      "turn0_valid": 0.975,
       "turn0_failure_kinds": {
-        "infeasible": 3
+        "infeasible": 1
       },
       "released_unverified": 0,
-      "revision_turns": 35,
-      "revision_valid": 0.829,
-      "revision_changed_slots_mean": 0.552,
-      "tool_calls_mean": 4.307,
-      "elapsed_s_mean": 0.035,
+      "revision_turns": 36,
+      "revision_valid": 0.833,
+      "revision_changed_slots_mean": 0.567,
+      "tool_calls_mean": 4.211,
+      "elapsed_s_mean": 0.089,
       "llm_tokens_total": 0,
       "policy": {
-        "decisions": 124,
+        "decisions": 122,
         "llm": 0,
         "illegal": 0,
         "vetoed": 0,
         "guarded": 0
       },
-      "official_pass_rate": 0.925,
+      "official_pass_rate": 0.975,
       "agreement": 1.0,
       "confusion": {
-        "both_pass": 37,
+        "both_pass": 39,
         "validator_pass_official_fail": 0,
         "validator_fail_official_pass": 0,
-        "both_fail": 3
+        "both_fail": 1
       },
       "official_failed_checks": {
-        "empty plan": 3
+        "empty plan": 1
       },
       "config_hash": "a5f938f9f1a8",
-      "query_pages": 102,
-      "new_records": 465,
+      "query_pages": 96,
+      "new_records": 435,
       "expanded_turns": 24,
-      "valid_revisions": 29,
-      "valid_initial": 37,
+      "valid_revisions": 30,
+      "valid_initial": 39,
       "n_tasks": 40,
       "reference_feasible": 38,
-      "feasibility_preservation_rate": 0.9211,
+      "feasibility_preservation_rate": 0.9737,
       "initial_recovery": {
-        "recovered": 11,
+        "recovered": 13,
         "initial_fixed_failed_feasible": 14,
-        "recovery_rate": 0.7857
+        "recovery_rate": 0.9286
       },
       "db_and_cache": {
-        "sqlite_selects": 357,
-        "rows_read": 5240,
-        "cache_hits": 102,
-        "cache_misses": 365
+        "sqlite_selects": 362,
+        "rows_read": 5314,
+        "cache_hits": 96,
+        "cache_misses": 370
       },
       "latency_ms": {
         "retrieval": {
-          "n": 75,
-          "median_ms": 0.256,
-          "p95_ms": 0.463,
-          "max_ms": 0.537
+          "n": 76,
+          "median_ms": 0.36,
+          "p95_ms": 0.662,
+          "max_ms": 0.775
         },
         "solver": {
-          "n": 75,
-          "median_ms": 12.0,
-          "p95_ms": 111.2,
-          "max_ms": 141.0
+          "n": 76,
+          "median_ms": 21.5,
+          "p95_ms": 229.25,
+          "max_ms": 1986.0
         },
         "turn": {
-          "n": 75,
-          "median_ms": 15.677,
-          "p95_ms": 120.243,
-          "max_ms": 149.962
+          "n": 76,
+          "median_ms": 26.623,
+          "p95_ms": 240.048,
+          "max_ms": 1998.611
         }
       },
       "failure_analysis": {
-        "n_failures": 9,
+        "n_failures": 7,
         "lock_violations": 0,
         "by_category": {
           "clarification_or_unsupported": 2,
-          "infeasible": 7
+          "infeasible": 5
         },
         "cases": [
           {
@@ -641,24 +614,6 @@
             "failure_kind": "infeasible",
             "failed_checks": [],
             "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
-          },
-          {
-            "task_id": "validation-137",
-            "turn": 0,
-            "category": "infeasible",
-            "outcome": "failure",
-            "failure_kind": "infeasible",
-            "failed_checks": [],
-            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Detroit', 'attraction:Detroit']"
-          },
-          {
-            "task_id": "validation-139",
-            "turn": 0,
-            "category": "infeasible",
-            "outcome": "failure",
-            "failure_kind": "infeasible",
-            "failed_checks": [],
-            "message": "no feasible plan within the retrieved candidates and all unlocked slots (Z3 found no feasible plan within the supplied candidates and repair scope); pools not searched exhaustively: ['restaurant:Phoenix', 'attraction:Phoenix']"
           }
         ]
       }
@@ -669,45 +624,45 @@
       "all_turns": [
         {
           "max_new_records": 0,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 5,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 10,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 15,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 20,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 25,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 30,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         }
       ],
       "initial_turns": [
@@ -757,45 +712,45 @@
       "revision_turns": [
         {
           "max_new_records": 0,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 5,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 10,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 15,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 20,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 25,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 30,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         }
       ]
     },
@@ -803,45 +758,45 @@
       "all_turns": [
         {
           "max_new_records": 0,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 5,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 10,
-          "passed": 66,
-          "total": 75,
-          "pass_rate": 0.88
+          "passed": 70,
+          "total": 76,
+          "pass_rate": 0.9211
         },
         {
           "max_new_records": 15,
-          "passed": 66,
-          "total": 75,
-          "pass_rate": 0.88
+          "passed": 70,
+          "total": 76,
+          "pass_rate": 0.9211
         },
         {
           "max_new_records": 20,
-          "passed": 66,
-          "total": 75,
-          "pass_rate": 0.88
+          "passed": 71,
+          "total": 76,
+          "pass_rate": 0.9342
         },
         {
           "max_new_records": 25,
-          "passed": 66,
-          "total": 75,
-          "pass_rate": 0.88
+          "passed": 71,
+          "total": 76,
+          "pass_rate": 0.9342
         },
         {
           "max_new_records": 30,
-          "passed": 68,
-          "total": 75,
-          "pass_rate": 0.9067
+          "passed": 71,
+          "total": 76,
+          "pass_rate": 0.9342
         }
       ],
       "initial_turns": [
@@ -859,77 +814,77 @@
         },
         {
           "max_new_records": 10,
-          "passed": 37,
+          "passed": 39,
           "total": 40,
-          "pass_rate": 0.925
+          "pass_rate": 0.975
         },
         {
           "max_new_records": 15,
-          "passed": 37,
+          "passed": 39,
           "total": 40,
-          "pass_rate": 0.925
+          "pass_rate": 0.975
         },
         {
           "max_new_records": 20,
-          "passed": 37,
+          "passed": 40,
           "total": 40,
-          "pass_rate": 0.925
+          "pass_rate": 1.0
         },
         {
           "max_new_records": 25,
-          "passed": 37,
+          "passed": 40,
           "total": 40,
-          "pass_rate": 0.925
+          "pass_rate": 1.0
         },
         {
           "max_new_records": 30,
-          "passed": 38,
+          "passed": 40,
           "total": 40,
-          "pass_rate": 0.95
+          "pass_rate": 1.0
         }
       ],
       "revision_turns": [
         {
           "max_new_records": 0,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 5,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 10,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 31,
+          "total": 36,
+          "pass_rate": 0.8611
         },
         {
           "max_new_records": 15,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 31,
+          "total": 36,
+          "pass_rate": 0.8611
         },
         {
           "max_new_records": 20,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 31,
+          "total": 36,
+          "pass_rate": 0.8611
         },
         {
           "max_new_records": 25,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 31,
+          "total": 36,
+          "pass_rate": 0.8611
         },
         {
           "max_new_records": 30,
-          "passed": 30,
-          "total": 35,
-          "pass_rate": 0.8571
+          "passed": 31,
+          "total": 36,
+          "pass_rate": 0.8611
         }
       ]
     },
@@ -937,45 +892,45 @@
       "all_turns": [
         {
           "max_new_records": 0,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 5,
-          "passed": 49,
-          "total": 75,
-          "pass_rate": 0.6533
+          "passed": 50,
+          "total": 76,
+          "pass_rate": 0.6579
         },
         {
           "max_new_records": 10,
-          "passed": 57,
-          "total": 75,
-          "pass_rate": 0.76
+          "passed": 59,
+          "total": 76,
+          "pass_rate": 0.7763
         },
         {
           "max_new_records": 15,
-          "passed": 58,
-          "total": 75,
-          "pass_rate": 0.7733
+          "passed": 60,
+          "total": 76,
+          "pass_rate": 0.7895
         },
         {
           "max_new_records": 20,
-          "passed": 62,
-          "total": 75,
-          "pass_rate": 0.8267
+          "passed": 65,
+          "total": 76,
+          "pass_rate": 0.8553
         },
         {
           "max_new_records": 25,
-          "passed": 64,
-          "total": 75,
-          "pass_rate": 0.8533
+          "passed": 67,
+          "total": 76,
+          "pass_rate": 0.8816
         },
         {
           "max_new_records": 30,
-          "passed": 66,
-          "total": 75,
-          "pass_rate": 0.88
+          "passed": 69,
+          "total": 76,
+          "pass_rate": 0.9079
         }
       ],
       "initial_turns": [
@@ -993,77 +948,77 @@
         },
         {
           "max_new_records": 10,
-          "passed": 30,
-          "total": 40,
-          "pass_rate": 0.75
-        },
-        {
-          "max_new_records": 15,
           "passed": 31,
           "total": 40,
           "pass_rate": 0.775
         },
         {
-          "max_new_records": 20,
-          "passed": 34,
+          "max_new_records": 15,
+          "passed": 32,
           "total": 40,
-          "pass_rate": 0.85
+          "pass_rate": 0.8
+        },
+        {
+          "max_new_records": 20,
+          "passed": 36,
+          "total": 40,
+          "pass_rate": 0.9
         },
         {
           "max_new_records": 25,
-          "passed": 35,
-          "total": 40,
-          "pass_rate": 0.875
-        },
-        {
-          "max_new_records": 30,
           "passed": 37,
           "total": 40,
           "pass_rate": 0.925
+        },
+        {
+          "max_new_records": 30,
+          "passed": 39,
+          "total": 40,
+          "pass_rate": 0.975
         }
       ],
       "revision_turns": [
         {
           "max_new_records": 0,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 5,
-          "passed": 23,
-          "total": 35,
-          "pass_rate": 0.6571
+          "passed": 24,
+          "total": 36,
+          "pass_rate": 0.6667
         },
         {
           "max_new_records": 10,
-          "passed": 27,
-          "total": 35,
-          "pass_rate": 0.7714
+          "passed": 28,
+          "total": 36,
+          "pass_rate": 0.7778
         },
         {
           "max_new_records": 15,
-          "passed": 27,
-          "total": 35,
-          "pass_rate": 0.7714
+          "passed": 28,
+          "total": 36,
+          "pass_rate": 0.7778
         },
         {
           "max_new_records": 20,
-          "passed": 28,
-          "total": 35,
-          "pass_rate": 0.8
+          "passed": 29,
+          "total": 36,
+          "pass_rate": 0.8056
         },
         {
           "max_new_records": 25,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 30,
+          "total": 36,
+          "pass_rate": 0.8333
         },
         {
           "max_new_records": 30,
-          "passed": 29,
-          "total": 35,
-          "pass_rate": 0.8286
+          "passed": 30,
+          "total": 36,
+          "pass_rate": 0.8333
         }
       ]
     }
@@ -1071,14 +1026,14 @@
   "paired_comparisons": {
     "targeted_vs_fixed": {
       "valid_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
-        "mean_a": 0.6533,
-        "mean_b": 0.9067,
-        "diff_mean": 0.2533,
-        "ci95_low": 0.1609,
-        "ci95_high": 0.3607,
-        "n_disagreements": 19,
+        "mean_a": 0.6579,
+        "mean_b": 0.9342,
+        "diff_mean": 0.2763,
+        "ci95_low": 0.1807,
+        "ci95_high": 0.3846,
+        "n_disagreements": 21,
         "disagreements": [
           {
             "task_id": "validation-000",
@@ -1193,6 +1148,12 @@
             "turn": 0,
             "a": 0.0,
             "b": 1.0
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
           }
         ]
       },
@@ -1200,11 +1161,11 @@
         "n_pairs": 40,
         "n_tasks": 40,
         "mean_a": 0.65,
-        "mean_b": 0.95,
-        "diff_mean": 0.3,
-        "ci95_low": 0.175,
-        "ci95_high": 0.45,
-        "n_disagreements": 12,
+        "mean_b": 1.0,
+        "diff_mean": 0.35,
+        "ci95_low": 0.2,
+        "ci95_high": 0.5,
+        "n_disagreements": 14,
         "disagreements": [
           {
             "task_id": "validation-011",
@@ -1277,17 +1238,29 @@
             "turn": 0,
             "a": 0.0,
             "b": 1.0
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
           }
         ]
       },
       "valid_revisions": {
-        "n_pairs": 35,
+        "n_pairs": 36,
         "n_tasks": 20,
-        "mean_a": 0.6571,
-        "mean_b": 0.8571,
-        "diff_mean": 0.2,
+        "mean_a": 0.6667,
+        "mean_b": 0.8611,
+        "diff_mean": 0.1944,
         "ci95_low": 0.0625,
-        "ci95_high": 0.3529,
+        "ci95_high": 0.3333,
         "n_disagreements": 7,
         "disagreements": [
           {
@@ -1335,13 +1308,13 @@
         ]
       },
       "query_pages_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
         "mean_a": 0.0,
-        "mean_b": 1.0133,
-        "diff_mean": 1.0133,
-        "ci95_low": 0.6316,
-        "ci95_high": 1.4648,
+        "mean_b": 0.8158,
+        "diff_mean": 0.8158,
+        "ci95_low": 0.5205,
+        "ci95_high": 1.175,
         "n_disagreements": 24,
         "disagreements": [
           {
@@ -1444,7 +1417,7 @@
             "task_id": "validation-120",
             "turn": 1,
             "a": 0.0,
-            "b": 6.0
+            "b": 2.0
           },
           {
             "task_id": "validation-122",
@@ -1467,13 +1440,13 @@
         ]
       },
       "new_records_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
         "mean_a": 0.0,
-        "mean_b": 4.36,
-        "diff_mean": 4.36,
-        "ci95_low": 2.6854,
-        "ci95_high": 6.3816,
+        "mean_b": 3.5,
+        "diff_mean": 3.5,
+        "ci95_low": 2.2083,
+        "ci95_high": 5.1067,
         "n_disagreements": 24,
         "disagreements": [
           {
@@ -1576,7 +1549,7 @@
             "task_id": "validation-120",
             "turn": 1,
             "a": 0.0,
-            "b": 30.0
+            "b": 10.0
           },
           {
             "task_id": "validation-122",
@@ -1599,7 +1572,7 @@
         ]
       },
       "query_pages_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
         "mean_a": 0.0,
         "mean_b": 0.0,
@@ -1610,7 +1583,7 @@
         "disagreements": []
       },
       "new_records_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
         "mean_a": 0.0,
         "mean_b": 0.0,
@@ -1621,280 +1594,280 @@
         "disagreements": []
       },
       "retrieval_ms_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
-        "mean_a": 0.2444,
-        "mean_b": 0.2444,
-        "diff_mean": -0.0,
-        "ci95_low": -0.009,
-        "ci95_high": 0.0091,
-        "n_disagreements": 48,
+        "mean_a": 0.375,
+        "mean_b": 0.3713,
+        "diff_mean": -0.0038,
+        "ci95_low": -0.0347,
+        "ci95_high": 0.0338,
+        "n_disagreements": 50,
         "disagreements": [
           {
             "task_id": "validation-000",
             "turn": 0,
-            "a": 0.426,
-            "b": 0.478
+            "a": 0.845,
+            "b": 0.552
           },
           {
             "task_id": "validation-000",
             "turn": 1,
-            "a": 0.25,
-            "b": 0.241
+            "a": 0.319,
+            "b": 0.301
           },
           {
             "task_id": "validation-001",
             "turn": 0,
-            "a": 0.233,
-            "b": 0.215
+            "a": 0.475,
+            "b": 0.33
           },
           {
             "task_id": "validation-002",
             "turn": 0,
-            "a": 0.272,
-            "b": 0.251
+            "a": 0.426,
+            "b": 0.415
           },
           {
             "task_id": "validation-002",
             "turn": 1,
-            "a": 0.235,
-            "b": 0.247
+            "a": 0.312,
+            "b": 0.406
           },
           {
             "task_id": "validation-002",
             "turn": 2,
-            "a": 0.234,
-            "b": 0.225
+            "a": 0.33,
+            "b": 0.308
           },
           {
             "task_id": "validation-003",
             "turn": 0,
-            "a": 0.277,
-            "b": 0.348
+            "a": 0.386,
+            "b": 0.45
           },
           {
             "task_id": "validation-007",
             "turn": 0,
-            "a": 0.264,
-            "b": 0.279
+            "a": 0.429,
+            "b": 0.448
           },
           {
             "task_id": "validation-008",
             "turn": 0,
-            "a": 0.223,
-            "b": 0.259
+            "a": 0.332,
+            "b": 0.333
           },
           {
             "task_id": "validation-008",
             "turn": 1,
-            "a": 0.22,
-            "b": 0.214
+            "a": 0.374,
+            "b": 0.307
           },
           {
             "task_id": "validation-008",
             "turn": 2,
-            "a": 0.205,
-            "b": 0.208
+            "a": 0.478,
+            "b": 0.311
           },
           {
             "task_id": "validation-009",
             "turn": 0,
-            "a": 0.272,
-            "b": 0.282
+            "a": 0.411,
+            "b": 0.353
           },
           {
             "task_id": "validation-009",
             "turn": 2,
-            "a": 0.265,
-            "b": 0.255
+            "a": 0.358,
+            "b": 0.377
           },
           {
             "task_id": "validation-010",
             "turn": 0,
-            "a": 0.295,
-            "b": 0.24
+            "a": 0.345,
+            "b": 0.346
           },
           {
             "task_id": "validation-010",
             "turn": 2,
-            "a": 0.254,
-            "b": 0.262
+            "a": 0.376,
+            "b": 0.366
           },
           {
             "task_id": "validation-011",
             "turn": 1,
-            "a": 0.21,
-            "b": 0.205
+            "a": 0.358,
+            "b": 0.285
           },
           {
             "task_id": "validation-011",
             "turn": 2,
-            "a": 0.22,
-            "b": 0.225
+            "a": 0.326,
+            "b": 0.314
           },
           {
             "task_id": "validation-016",
             "turn": 0,
-            "a": 0.226,
-            "b": 0.218
+            "a": 0.379,
+            "b": 0.376
           },
           {
             "task_id": "validation-016",
             "turn": 1,
-            "a": 0.226,
-            "b": 0.225
+            "a": 0.365,
+            "b": 0.318
           },
           {
             "task_id": "validation-019",
             "turn": 1,
-            "a": 0.206,
-            "b": 0.205
+            "a": 0.29,
+            "b": 0.351
           }
         ]
       },
       "solver_ms_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
-        "mean_a": 13.9184,
-        "mean_b": 13.6735,
-        "diff_mean": -0.2449,
-        "ci95_low": -0.8491,
-        "ci95_high": 0.2083,
-        "n_disagreements": 21,
+        "mean_a": 24.26,
+        "mean_b": 23.92,
+        "diff_mean": -0.34,
+        "ci95_low": -0.9574,
+        "ci95_high": 0.125,
+        "n_disagreements": 26,
         "disagreements": [
           {
             "task_id": "validation-000",
+            "turn": 0,
+            "a": 17.0,
+            "b": 15.0
+          },
+          {
+            "task_id": "validation-001",
             "turn": 0,
             "a": 12.0,
             "b": 11.0
           },
           {
-            "task_id": "validation-001",
-            "turn": 0,
-            "a": 8.0,
-            "b": 7.0
-          },
-          {
             "task_id": "validation-002",
-            "turn": 0,
-            "a": 14.0,
-            "b": 13.0
-          },
-          {
-            "task_id": "validation-008",
-            "turn": 0,
-            "a": 10.0,
-            "b": 11.0
-          },
-          {
-            "task_id": "validation-009",
-            "turn": 2,
-            "a": 72.0,
-            "b": 69.0
-          },
-          {
-            "task_id": "validation-010",
-            "turn": 0,
-            "a": 11.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-010",
-            "turn": 2,
-            "a": 90.0,
-            "b": 77.0
-          },
-          {
-            "task_id": "validation-016",
             "turn": 1,
-            "a": 11.0,
-            "b": 10.0
+            "a": 19.0,
+            "b": 18.0
           },
           {
-            "task_id": "validation-063",
-            "turn": 2,
-            "a": 13.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-064",
-            "turn": 0,
-            "a": 11.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-065",
-            "turn": 0,
-            "a": 8.0,
-            "b": 9.0
-          },
-          {
-            "task_id": "validation-069",
-            "turn": 0,
-            "a": 4.0,
-            "b": 5.0
-          },
-          {
-            "task_id": "validation-073",
-            "turn": 0,
-            "a": 11.0,
-            "b": 10.0
-          },
-          {
-            "task_id": "validation-074",
-            "turn": 1,
-            "a": 43.0,
-            "b": 44.0
-          },
-          {
-            "task_id": "validation-074",
-            "turn": 2,
-            "a": 34.0,
-            "b": 37.0
-          },
-          {
-            "task_id": "validation-077",
-            "turn": 1,
-            "a": 13.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-078",
-            "turn": 0,
-            "a": 10.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-120",
+            "task_id": "validation-007",
             "turn": 0,
             "a": 9.0,
             "b": 10.0
           },
           {
-            "task_id": "validation-121",
-            "turn": 0,
-            "a": 7.0,
-            "b": 8.0
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 10.0,
+            "b": 11.0
           },
           {
-            "task_id": "validation-126",
+            "task_id": "validation-009",
             "turn": 0,
-            "a": 6.0,
-            "b": 5.0
+            "a": 14.0,
+            "b": 16.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 99.0,
+            "b": 98.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 125.0,
+            "b": 113.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 0,
+            "a": 17.0,
+            "b": 15.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 16.0,
+            "b": 15.0
+          },
+          {
+            "task_id": "validation-063",
+            "turn": 1,
+            "a": 15.0,
+            "b": 14.0
+          },
+          {
+            "task_id": "validation-064",
+            "turn": 0,
+            "a": 20.0,
+            "b": 23.0
+          },
+          {
+            "task_id": "validation-065",
+            "turn": 0,
+            "a": 11.0,
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-068",
+            "turn": 0,
+            "a": 13.0,
+            "b": 14.0
+          },
+          {
+            "task_id": "validation-074",
+            "turn": 1,
+            "a": 71.0,
+            "b": 73.0
+          },
+          {
+            "task_id": "validation-077",
+            "turn": 0,
+            "a": 18.0,
+            "b": 17.0
+          },
+          {
+            "task_id": "validation-077",
+            "turn": 1,
+            "a": 19.0,
+            "b": 20.0
+          },
+          {
+            "task_id": "validation-078",
+            "turn": 0,
+            "a": 15.0,
+            "b": 14.0
+          },
+          {
+            "task_id": "validation-078",
+            "turn": 1,
+            "a": 26.0,
+            "b": 27.0
+          },
+          {
+            "task_id": "validation-120",
+            "turn": 0,
+            "a": 22.0,
+            "b": 23.0
           }
         ]
       }
     },
     "broad_vs_fixed": {
       "valid_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
-        "mean_a": 0.6533,
-        "mean_b": 0.88,
-        "diff_mean": 0.2267,
-        "ci95_low": 0.1343,
-        "ci95_high": 0.3333,
-        "n_disagreements": 17,
+        "mean_a": 0.6579,
+        "mean_b": 0.9079,
+        "diff_mean": 0.25,
+        "ci95_low": 0.1566,
+        "ci95_high": 0.36,
+        "n_disagreements": 19,
         "disagreements": [
           {
             "task_id": "validation-000",
@@ -1994,6 +1967,18 @@
           },
           {
             "task_id": "validation-134",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-139",
             "turn": 0,
             "a": 0.0,
             "b": 1.0
@@ -2004,11 +1989,11 @@
         "n_pairs": 40,
         "n_tasks": 40,
         "mean_a": 0.65,
-        "mean_b": 0.925,
-        "diff_mean": 0.275,
-        "ci95_low": 0.15,
-        "ci95_high": 0.425,
-        "n_disagreements": 11,
+        "mean_b": 0.975,
+        "diff_mean": 0.325,
+        "ci95_low": 0.175,
+        "ci95_high": 0.475,
+        "n_disagreements": 13,
         "disagreements": [
           {
             "task_id": "validation-011",
@@ -2075,17 +2060,29 @@
             "turn": 0,
             "a": 0.0,
             "b": 1.0
+          },
+          {
+            "task_id": "validation-137",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "a": 0.0,
+            "b": 1.0
           }
         ]
       },
       "valid_revisions": {
-        "n_pairs": 35,
+        "n_pairs": 36,
         "n_tasks": 20,
-        "mean_a": 0.6571,
-        "mean_b": 0.8286,
-        "diff_mean": 0.1714,
-        "ci95_low": 0.0541,
-        "ci95_high": 0.3235,
+        "mean_a": 0.6667,
+        "mean_b": 0.8333,
+        "diff_mean": 0.1667,
+        "ci95_low": 0.0526,
+        "ci95_high": 0.3125,
         "n_disagreements": 6,
         "disagreements": [
           {
@@ -2127,13 +2124,13 @@
         ]
       },
       "query_pages_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
         "mean_a": 0.0,
-        "mean_b": 1.36,
-        "diff_mean": 1.36,
-        "ci95_low": 0.9195,
-        "ci95_high": 1.8734,
+        "mean_b": 1.2632,
+        "diff_mean": 1.2632,
+        "ci95_low": 0.8533,
+        "ci95_high": 1.7353,
         "n_disagreements": 24,
         "disagreements": [
           {
@@ -2259,13 +2256,13 @@
         ]
       },
       "new_records_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
         "mean_a": 0.0,
-        "mean_b": 6.2,
-        "diff_mean": 6.2,
-        "ci95_low": 4.1714,
-        "ci95_high": 8.6,
+        "mean_b": 5.7237,
+        "diff_mean": 5.7237,
+        "ci95_low": 3.8554,
+        "ci95_high": 7.8784,
         "n_disagreements": 24,
         "disagreements": [
           {
@@ -2391,7 +2388,7 @@
         ]
       },
       "query_pages_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
         "mean_a": 0.0,
         "mean_b": 0.0,
@@ -2402,7 +2399,7 @@
         "disagreements": []
       },
       "new_records_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
         "mean_a": 0.0,
         "mean_b": 0.0,
@@ -2413,249 +2410,279 @@
         "disagreements": []
       },
       "retrieval_ms_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
-        "mean_a": 0.2444,
-        "mean_b": 0.2414,
-        "diff_mean": -0.003,
-        "ci95_low": -0.0121,
-        "ci95_high": 0.0062,
-        "n_disagreements": 46,
+        "mean_a": 0.375,
+        "mean_b": 0.3463,
+        "diff_mean": -0.0287,
+        "ci95_low": -0.0507,
+        "ci95_high": -0.0095,
+        "n_disagreements": 50,
         "disagreements": [
           {
             "task_id": "validation-000",
             "turn": 0,
-            "a": 0.426,
-            "b": 0.353
+            "a": 0.845,
+            "b": 0.565
           },
           {
             "task_id": "validation-000",
             "turn": 1,
-            "a": 0.25,
-            "b": 0.235
+            "a": 0.319,
+            "b": 0.301
           },
           {
             "task_id": "validation-001",
             "turn": 0,
-            "a": 0.233,
-            "b": 0.22
+            "a": 0.475,
+            "b": 0.391
           },
           {
             "task_id": "validation-002",
             "turn": 0,
-            "a": 0.272,
-            "b": 0.364
+            "a": 0.426,
+            "b": 0.358
           },
           {
             "task_id": "validation-002",
             "turn": 1,
-            "a": 0.235,
-            "b": 0.231
+            "a": 0.312,
+            "b": 0.321
           },
           {
             "task_id": "validation-002",
             "turn": 2,
-            "a": 0.234,
-            "b": 0.244
+            "a": 0.33,
+            "b": 0.307
           },
           {
             "task_id": "validation-003",
             "turn": 0,
-            "a": 0.277,
-            "b": 0.282
+            "a": 0.386,
+            "b": 0.361
           },
           {
             "task_id": "validation-007",
             "turn": 0,
-            "a": 0.264,
-            "b": 0.256
+            "a": 0.429,
+            "b": 0.476
           },
           {
             "task_id": "validation-008",
             "turn": 0,
-            "a": 0.223,
-            "b": 0.272
+            "a": 0.332,
+            "b": 0.316
           },
           {
             "task_id": "validation-008",
             "turn": 1,
-            "a": 0.22,
-            "b": 0.207
+            "a": 0.374,
+            "b": 0.307
           },
           {
             "task_id": "validation-008",
             "turn": 2,
-            "a": 0.205,
-            "b": 0.206
+            "a": 0.478,
+            "b": 0.32
           },
           {
             "task_id": "validation-009",
             "turn": 0,
-            "a": 0.272,
-            "b": 0.228
+            "a": 0.411,
+            "b": 0.313
           },
           {
             "task_id": "validation-009",
             "turn": 2,
-            "a": 0.265,
-            "b": 0.26
+            "a": 0.358,
+            "b": 0.368
           },
           {
             "task_id": "validation-010",
             "turn": 0,
-            "a": 0.295,
-            "b": 0.247
+            "a": 0.345,
+            "b": 0.332
           },
           {
             "task_id": "validation-010",
             "turn": 2,
-            "a": 0.254,
-            "b": 0.261
+            "a": 0.376,
+            "b": 0.378
           },
           {
             "task_id": "validation-011",
             "turn": 1,
-            "a": 0.21,
-            "b": 0.196
+            "a": 0.358,
+            "b": 0.282
           },
           {
             "task_id": "validation-011",
             "turn": 2,
-            "a": 0.22,
-            "b": 0.227
+            "a": 0.326,
+            "b": 0.33
           },
           {
             "task_id": "validation-016",
             "turn": 0,
-            "a": 0.226,
-            "b": 0.231
+            "a": 0.379,
+            "b": 0.31
           },
           {
             "task_id": "validation-016",
             "turn": 1,
-            "a": 0.226,
-            "b": 0.217
+            "a": 0.365,
+            "b": 0.318
           },
           {
             "task_id": "validation-019",
             "turn": 1,
-            "a": 0.206,
-            "b": 0.207
+            "a": 0.29,
+            "b": 0.284
           }
         ]
       },
       "solver_ms_joint_valid": {
-        "n_pairs": 49,
+        "n_pairs": 50,
         "n_tasks": 29,
-        "mean_a": 13.9184,
-        "mean_b": 14.0612,
-        "diff_mean": 0.1429,
-        "ci95_low": -0.434,
-        "ci95_high": 1.0217,
-        "n_disagreements": 15,
+        "mean_a": 24.26,
+        "mean_b": 24.34,
+        "diff_mean": 0.08,
+        "ci95_low": -0.7778,
+        "ci95_high": 0.9348,
+        "n_disagreements": 29,
         "disagreements": [
           {
             "task_id": "validation-000",
             "turn": 0,
-            "a": 12.0,
-            "b": 11.0
+            "a": 17.0,
+            "b": 15.0
           },
           {
             "task_id": "validation-002",
             "turn": 0,
-            "a": 14.0,
-            "b": 13.0
+            "a": 18.0,
+            "b": 17.0
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 1,
+            "a": 19.0,
+            "b": 18.0
+          },
+          {
+            "task_id": "validation-007",
+            "turn": 0,
+            "a": 9.0,
+            "b": 10.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 16.0,
+            "b": 15.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 1,
+            "a": 10.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 2,
+            "a": 10.0,
+            "b": 11.0
           },
           {
             "task_id": "validation-009",
             "turn": 0,
-            "a": 11.0,
-            "b": 10.0
+            "a": 14.0,
+            "b": 16.0
           },
           {
             "task_id": "validation-009",
             "turn": 2,
-            "a": 72.0,
-            "b": 70.0
+            "a": 99.0,
+            "b": 96.0
           },
           {
             "task_id": "validation-010",
             "turn": 2,
-            "a": 90.0,
-            "b": 108.0
+            "a": 125.0,
+            "b": 114.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 20.0,
+            "b": 21.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 0,
+            "a": 17.0,
+            "b": 15.0
+          },
+          {
+            "task_id": "validation-063",
+            "turn": 0,
+            "a": 13.0,
+            "b": 14.0
+          },
+          {
+            "task_id": "validation-063",
+            "turn": 1,
+            "a": 15.0,
+            "b": 16.0
+          },
+          {
+            "task_id": "validation-064",
+            "turn": 0,
+            "a": 20.0,
+            "b": 23.0
           },
           {
             "task_id": "validation-065",
             "turn": 0,
-            "a": 8.0,
-            "b": 9.0
-          },
-          {
-            "task_id": "validation-069",
-            "turn": 0,
-            "a": 4.0,
-            "b": 5.0
-          },
-          {
-            "task_id": "validation-073",
-            "turn": 0,
             "a": 11.0,
-            "b": 10.0
+            "b": 12.0
+          },
+          {
+            "task_id": "validation-068",
+            "turn": 0,
+            "a": 13.0,
+            "b": 15.0
           },
           {
             "task_id": "validation-074",
             "turn": 1,
-            "a": 43.0,
-            "b": 38.0
+            "a": 71.0,
+            "b": 63.0
           },
           {
-            "task_id": "validation-075",
-            "turn": 0,
-            "a": 9.0,
-            "b": 8.0
+            "task_id": "validation-074",
+            "turn": 2,
+            "a": 56.0,
+            "b": 60.0
           },
           {
             "task_id": "validation-077",
-            "turn": 1,
-            "a": 13.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-121",
             "turn": 0,
-            "a": 7.0,
-            "b": 8.0
-          },
-          {
-            "task_id": "validation-122",
-            "turn": 0,
-            "a": 8.0,
-            "b": 10.0
-          },
-          {
-            "task_id": "validation-122",
-            "turn": 2,
-            "a": 33.0,
-            "b": 31.0
-          },
-          {
-            "task_id": "validation-126",
-            "turn": 0,
-            "a": 6.0,
-            "b": 5.0
+            "a": 18.0,
+            "b": 17.0
           }
         ]
       }
     },
     "targeted_vs_broad": {
       "valid_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
-        "mean_a": 0.88,
-        "mean_b": 0.9067,
-        "diff_mean": 0.0267,
+        "mean_a": 0.9079,
+        "mean_b": 0.9342,
+        "diff_mean": 0.0263,
         "ci95_low": 0.0,
-        "ci95_high": 0.0676,
+        "ci95_high": 0.0667,
         "n_disagreements": 2,
         "disagreements": [
           {
@@ -2675,8 +2702,8 @@
       "valid_initial": {
         "n_pairs": 40,
         "n_tasks": 40,
-        "mean_a": 0.925,
-        "mean_b": 0.95,
+        "mean_a": 0.975,
+        "mean_b": 1.0,
         "diff_mean": 0.025,
         "ci95_low": 0.0,
         "ci95_high": 0.075,
@@ -2691,13 +2718,13 @@
         ]
       },
       "valid_revisions": {
-        "n_pairs": 35,
+        "n_pairs": 36,
         "n_tasks": 20,
-        "mean_a": 0.8286,
-        "mean_b": 0.8571,
-        "diff_mean": 0.0286,
+        "mean_a": 0.8333,
+        "mean_b": 0.8611,
+        "diff_mean": 0.0278,
         "ci95_low": 0.0,
-        "ci95_high": 0.0882,
+        "ci95_high": 0.0857,
         "n_disagreements": 1,
         "disagreements": [
           {
@@ -2709,14 +2736,14 @@
         ]
       },
       "query_pages_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
-        "mean_a": 1.36,
-        "mean_b": 1.0133,
-        "diff_mean": -0.3467,
-        "ci95_low": -0.6176,
-        "ci95_high": -0.0976,
-        "n_disagreements": 11,
+        "mean_a": 1.2632,
+        "mean_b": 0.8158,
+        "diff_mean": -0.4474,
+        "ci95_low": -0.7027,
+        "ci95_high": -0.2319,
+        "n_disagreements": 12,
         "disagreements": [
           {
             "task_id": "validation-009",
@@ -2761,12 +2788,6 @@
             "b": 2.0
           },
           {
-            "task_id": "validation-120",
-            "turn": 1,
-            "a": 2.0,
-            "b": 6.0
-          },
-          {
             "task_id": "validation-122",
             "turn": 1,
             "a": 6.0,
@@ -2779,7 +2800,19 @@
             "b": 2.0
           },
           {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 6.0,
+            "b": 4.0
+          },
+          {
             "task_id": "validation-134",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
+          },
+          {
+            "task_id": "validation-139",
             "turn": 0,
             "a": 4.0,
             "b": 2.0
@@ -2787,14 +2820,14 @@
         ]
       },
       "new_records_all": {
-        "n_pairs": 75,
+        "n_pairs": 76,
         "n_tasks": 40,
-        "mean_a": 6.2,
-        "mean_b": 4.36,
-        "diff_mean": -1.84,
-        "ci95_low": -3.0704,
-        "ci95_high": -0.679,
-        "n_disagreements": 20,
+        "mean_a": 5.7237,
+        "mean_b": 3.5,
+        "diff_mean": -2.2237,
+        "ci95_low": -3.3478,
+        "ci95_high": -1.2537,
+        "n_disagreements": 19,
         "disagreements": [
           {
             "task_id": "validation-003",
@@ -2875,12 +2908,6 @@
             "b": 10.0
           },
           {
-            "task_id": "validation-120",
-            "turn": 1,
-            "a": 10.0,
-            "b": 30.0
-          },
-          {
             "task_id": "validation-122",
             "turn": 1,
             "a": 26.0,
@@ -2899,33 +2926,33 @@
             "b": 6.0
           },
           {
+            "task_id": "validation-130",
+            "turn": 0,
+            "a": 29.0,
+            "b": 19.0
+          },
+          {
             "task_id": "validation-134",
             "turn": 0,
             "a": 12.0,
             "b": 6.0
           },
           {
-            "task_id": "validation-137",
-            "turn": 0,
-            "a": 30.0,
-            "b": 25.0
-          },
-          {
             "task_id": "validation-139",
             "turn": 0,
-            "a": 29.0,
-            "b": 25.0
+            "a": 19.0,
+            "b": 9.0
           }
         ]
       },
       "query_pages_joint_valid": {
-        "n_pairs": 66,
-        "n_tasks": 37,
-        "mean_a": 0.9091,
-        "mean_b": 0.5758,
-        "diff_mean": -0.3333,
-        "ci95_low": -0.623,
-        "ci95_high": -0.0597,
+        "n_pairs": 69,
+        "n_tasks": 39,
+        "mean_a": 0.9565,
+        "mean_b": 0.5507,
+        "diff_mean": -0.4058,
+        "ci95_low": -0.6757,
+        "ci95_high": -0.1918,
         "n_disagreements": 10,
         "disagreements": [
           {
@@ -2971,12 +2998,6 @@
             "b": 2.0
           },
           {
-            "task_id": "validation-120",
-            "turn": 1,
-            "a": 2.0,
-            "b": 6.0
-          },
-          {
             "task_id": "validation-123",
             "turn": 0,
             "a": 6.0,
@@ -2987,17 +3008,23 @@
             "turn": 0,
             "a": 4.0,
             "b": 2.0
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "a": 4.0,
+            "b": 2.0
           }
         ]
       },
       "new_records_joint_valid": {
-        "n_pairs": 66,
-        "n_tasks": 37,
-        "mean_a": 4.1061,
-        "mean_b": 2.4394,
-        "diff_mean": -1.6667,
-        "ci95_low": -2.9859,
-        "ci95_high": -0.3867,
+        "n_pairs": 69,
+        "n_tasks": 39,
+        "mean_a": 4.3478,
+        "mean_b": 2.3188,
+        "diff_mean": -2.029,
+        "ci95_low": -3.2029,
+        "ci95_high": -1.0615,
         "n_disagreements": 15,
         "disagreements": [
           {
@@ -3067,12 +3094,6 @@
             "b": 10.0
           },
           {
-            "task_id": "validation-120",
-            "turn": 1,
-            "a": 10.0,
-            "b": 30.0
-          },
-          {
             "task_id": "validation-123",
             "turn": 0,
             "a": 25.0,
@@ -3089,275 +3110,281 @@
             "turn": 0,
             "a": 12.0,
             "b": 6.0
+          },
+          {
+            "task_id": "validation-139",
+            "turn": 0,
+            "a": 19.0,
+            "b": 9.0
           }
         ]
       },
       "retrieval_ms_joint_valid": {
-        "n_pairs": 66,
-        "n_tasks": 37,
-        "mean_a": 0.2741,
-        "mean_b": 0.2567,
-        "diff_mean": -0.0175,
-        "ci95_low": -0.0323,
-        "ci95_high": -0.0042,
-        "n_disagreements": 63,
+        "n_pairs": 69,
+        "n_tasks": 39,
+        "mean_a": 0.3958,
+        "mean_b": 0.3809,
+        "diff_mean": -0.0149,
+        "ci95_low": -0.0419,
+        "ci95_high": 0.0131,
+        "n_disagreements": 65,
         "disagreements": [
           {
             "task_id": "validation-000",
             "turn": 0,
-            "a": 0.353,
-            "b": 0.478
-          },
-          {
-            "task_id": "validation-000",
-            "turn": 1,
-            "a": 0.235,
-            "b": 0.241
+            "a": 0.565,
+            "b": 0.552
           },
           {
             "task_id": "validation-000",
             "turn": 2,
-            "a": 0.306,
-            "b": 0.302
+            "a": 0.481,
+            "b": 0.428
           },
           {
             "task_id": "validation-001",
             "turn": 0,
-            "a": 0.22,
-            "b": 0.215
+            "a": 0.391,
+            "b": 0.33
           },
           {
             "task_id": "validation-002",
             "turn": 0,
-            "a": 0.364,
-            "b": 0.251
+            "a": 0.358,
+            "b": 0.415
           },
           {
             "task_id": "validation-002",
             "turn": 1,
-            "a": 0.231,
-            "b": 0.247
+            "a": 0.321,
+            "b": 0.406
           },
           {
             "task_id": "validation-002",
             "turn": 2,
-            "a": 0.244,
-            "b": 0.225
+            "a": 0.307,
+            "b": 0.308
           },
           {
             "task_id": "validation-003",
             "turn": 0,
-            "a": 0.282,
-            "b": 0.348
+            "a": 0.361,
+            "b": 0.45
           },
           {
             "task_id": "validation-007",
             "turn": 0,
-            "a": 0.256,
-            "b": 0.279
+            "a": 0.476,
+            "b": 0.448
           },
           {
             "task_id": "validation-008",
             "turn": 0,
-            "a": 0.272,
-            "b": 0.259
-          },
-          {
-            "task_id": "validation-008",
-            "turn": 1,
-            "a": 0.207,
-            "b": 0.214
+            "a": 0.316,
+            "b": 0.333
           },
           {
             "task_id": "validation-008",
             "turn": 2,
-            "a": 0.206,
-            "b": 0.208
+            "a": 0.32,
+            "b": 0.311
           },
           {
             "task_id": "validation-009",
             "turn": 0,
-            "a": 0.228,
-            "b": 0.282
+            "a": 0.313,
+            "b": 0.353
           },
           {
             "task_id": "validation-009",
             "turn": 1,
-            "a": 0.413,
-            "b": 0.277
+            "a": 0.616,
+            "b": 0.404
           },
           {
             "task_id": "validation-009",
             "turn": 2,
-            "a": 0.26,
-            "b": 0.255
+            "a": 0.368,
+            "b": 0.377
           },
           {
             "task_id": "validation-010",
             "turn": 0,
-            "a": 0.247,
-            "b": 0.24
+            "a": 0.332,
+            "b": 0.346
           },
           {
             "task_id": "validation-010",
             "turn": 1,
-            "a": 0.37,
-            "b": 0.284
+            "a": 0.501,
+            "b": 0.442
           },
           {
             "task_id": "validation-010",
             "turn": 2,
-            "a": 0.261,
-            "b": 0.262
+            "a": 0.378,
+            "b": 0.366
           },
           {
             "task_id": "validation-011",
             "turn": 0,
-            "a": 0.31,
-            "b": 0.278
+            "a": 0.515,
+            "b": 0.379
           },
           {
             "task_id": "validation-011",
             "turn": 1,
-            "a": 0.196,
-            "b": 0.205
-          }
-        ]
-      },
-      "solver_ms_joint_valid": {
-        "n_pairs": 66,
-        "n_tasks": 37,
-        "mean_a": 32.4697,
-        "mean_b": 26.3485,
-        "diff_mean": -6.1212,
-        "ci95_low": -10.8462,
-        "ci95_high": -1.9231,
-        "n_disagreements": 34,
-        "disagreements": [
-          {
-            "task_id": "validation-000",
-            "turn": 2,
-            "a": 52.0,
-            "b": 26.0
-          },
-          {
-            "task_id": "validation-001",
-            "turn": 0,
-            "a": 8.0,
-            "b": 7.0
-          },
-          {
-            "task_id": "validation-008",
-            "turn": 0,
-            "a": 10.0,
-            "b": 11.0
-          },
-          {
-            "task_id": "validation-009",
-            "turn": 0,
-            "a": 10.0,
-            "b": 11.0
-          },
-          {
-            "task_id": "validation-009",
-            "turn": 1,
-            "a": 90.0,
-            "b": 78.0
-          },
-          {
-            "task_id": "validation-009",
-            "turn": 2,
-            "a": 70.0,
-            "b": 69.0
-          },
-          {
-            "task_id": "validation-010",
-            "turn": 0,
-            "a": 11.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-010",
-            "turn": 1,
-            "a": 110.0,
-            "b": 50.0
-          },
-          {
-            "task_id": "validation-010",
-            "turn": 2,
-            "a": 108.0,
-            "b": 77.0
+            "a": 0.282,
+            "b": 0.285
           },
           {
             "task_id": "validation-011",
-            "turn": 0,
-            "a": 53.0,
-            "b": 58.0
+            "turn": 2,
+            "a": 0.33,
+            "b": 0.314
           },
           {
             "task_id": "validation-012",
             "turn": 0,
-            "a": 137.0,
-            "b": 86.0
+            "a": 0.536,
+            "b": 0.471
+          }
+        ]
+      },
+      "solver_ms_joint_valid": {
+        "n_pairs": 69,
+        "n_tasks": 39,
+        "mean_a": 89.5652,
+        "mean_b": 53.8986,
+        "diff_mean": -35.6667,
+        "ci95_low": -91.1719,
+        "ci95_high": -7.5857,
+        "n_disagreements": 42,
+        "disagreements": [
+          {
+            "task_id": "validation-000",
+            "turn": 2,
+            "a": 69.0,
+            "b": 37.0
           },
           {
-            "task_id": "validation-016",
+            "task_id": "validation-001",
+            "turn": 0,
+            "a": 12.0,
+            "b": 11.0
+          },
+          {
+            "task_id": "validation-002",
+            "turn": 0,
+            "a": 17.0,
+            "b": 18.0
+          },
+          {
+            "task_id": "validation-008",
+            "turn": 0,
+            "a": 15.0,
+            "b": 16.0
+          },
+          {
+            "task_id": "validation-008",
             "turn": 1,
             "a": 11.0,
             "b": 10.0
           },
           {
+            "task_id": "validation-009",
+            "turn": 1,
+            "a": 173.0,
+            "b": 108.0
+          },
+          {
+            "task_id": "validation-009",
+            "turn": 2,
+            "a": 96.0,
+            "b": 98.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 1,
+            "a": 156.0,
+            "b": 83.0
+          },
+          {
+            "task_id": "validation-010",
+            "turn": 2,
+            "a": 114.0,
+            "b": 113.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 0,
+            "a": 87.0,
+            "b": 71.0
+          },
+          {
+            "task_id": "validation-011",
+            "turn": 1,
+            "a": 21.0,
+            "b": 20.0
+          },
+          {
+            "task_id": "validation-012",
+            "turn": 0,
+            "a": 183.0,
+            "b": 104.0
+          },
+          {
+            "task_id": "validation-016",
+            "turn": 1,
+            "a": 16.0,
+            "b": 15.0
+          },
+          {
             "task_id": "validation-018",
             "turn": 0,
-            "a": 114.0,
-            "b": 84.0
+            "a": 228.0,
+            "b": 108.0
           },
           {
             "task_id": "validation-019",
             "turn": 0,
-            "a": 91.0,
-            "b": 68.0
+            "a": 135.0,
+            "b": 90.0
           },
           {
             "task_id": "validation-060",
             "turn": 0,
-            "a": 57.0,
-            "b": 55.0
+            "a": 83.0,
+            "b": 89.0
           },
           {
             "task_id": "validation-060",
             "turn": 1,
-            "a": 66.0,
-            "b": 56.0
+            "a": 71.0,
+            "b": 61.0
           },
           {
             "task_id": "validation-060",
             "turn": 2,
-            "a": 63.0,
-            "b": 55.0
+            "a": 74.0,
+            "b": 64.0
           },
           {
             "task_id": "validation-063",
-            "turn": 2,
-            "a": 13.0,
-            "b": 12.0
+            "turn": 0,
+            "a": 14.0,
+            "b": 13.0
           },
           {
-            "task_id": "validation-064",
-            "turn": 0,
-            "a": 11.0,
-            "b": 12.0
-          },
-          {
-            "task_id": "validation-074",
-            "turn": 0,
-            "a": 141.0,
-            "b": 83.0
+            "task_id": "validation-063",
+            "turn": 1,
+            "a": 16.0,
+            "b": 14.0
           }
         ]
       }
     }
   },
   "planner": "z3",
-  "c_planner_commit": "37d4a1c2c5586d269c2f19677bdc2839dc48a50a"
+  "z3_planner_note": "main post-fix (optional travel-day meals for multi-cuisine + level-0 fresh solve)"
 }

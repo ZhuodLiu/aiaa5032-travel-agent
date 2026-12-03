@@ -644,7 +644,7 @@ class _Formulation:
                 self.impossible.append((slot, key, f"locked value for {slot} is invalid"))
             else:
                 self.optimize.add(variable == index)
-        elif self.prev is not None and slot not in (self.editable or set()):
+        elif self.prev is not None and self.editable is not None and slot not in self.editable:
             if old_index is None:
                 self.impossible.append((slot, key, f"frozen value for {slot} is invalid"))
             else:
@@ -675,11 +675,9 @@ class _Formulation:
 
     @property
     def _readonly_slots(self) -> set[str]:
-        return {
-            slot
-            for slot in self.all_slots
-            if self.prev is not None and slot not in (self.editable or set())
-        }
+        if self.prev is None or self.editable is None:
+            return set()
+        return {slot for slot in self.all_slots if slot not in self.editable}
 
     @staticmethod
     def _option_index(options: list[Any], value: Any) -> int | None:

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="420" viewBox="0 0 980 420" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="980" height="420" fill="#ffffff"/>
+<text x="490.0" y="32.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Integrated B + C + D Controlled System Evaluation on Held-Out Eval (40 Tasks + 40 Revisions)</text>
+<text x="490.0" y="52.0" font-size="11" font-weight="400" fill="#475569" text-anchor="middle">Full matches Global-Stable (100% initial, 77.5% revision) with -75.5% fewer changes than B2 and 26% lower latency</text>
+<text x="212.5" y="92.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">A. Initial vs. Revision Pass (%)</text>
+<line x1="65" y1="340.0" x2="360" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="59.0" y="344.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0%</text>
+<line x1="65" y1="282.5" x2="360" y2="282.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="59.0" y="286.5" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">25%</text>
+<line x1="65" y1="225.0" x2="360" y2="225.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="59.0" y="229.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">50%</text>
+<line x1="65" y1="167.5" x2="360" y2="167.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="59.0" y="171.5" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">75%</text>
+<line x1="65" y1="110.0" x2="360" y2="110.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="59.0" y="114.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">100%</text>
+<line x1="65" y1="340" x2="360" y2="340" stroke="#334155" stroke-width="1.4"/>
+<line x1="65" y1="110" x2="65" y2="340" stroke="#334155" stroke-width="1.4"/>
+<text x="104.0" y="356.0" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Fixed</text>
+<text x="104.0" y="369.0" font-size="8.5" font-weight="400" fill="#475569" text-anchor="middle">Workflow</text>
+<rect x="80.5" y="115.8" width="22" height="224.2" rx="2.5" fill="#64748b" fill-opacity="0.45"/>
+<text x="91.5" y="111.8" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">97.5</text>
+<rect x="105.5" y="184.8" width="22" height="155.2" rx="2.5" fill="#64748b" fill-opacity="1.0"/>
+<text x="116.5" y="180.8" font-size="8.5" font-weight="700" fill="#64748b" text-anchor="middle">67.5</text>
+<text x="176.0" y="356.0" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">B2</text>
+<text x="176.0" y="369.0" font-size="8.5" font-weight="400" fill="#475569" text-anchor="middle">(No Min-Chg)</text>
+<rect x="152.5" y="115.8" width="22" height="224.2" rx="2.5" fill="#d97706" fill-opacity="0.45"/>
+<text x="163.5" y="111.8" font-size="8.5" font-weight="700" fill="#d97706" text-anchor="middle">97.5</text>
+<rect x="177.5" y="161.8" width="22" height="178.2" rx="2.5" fill="#d97706" fill-opacity="1.0"/>
+<text x="188.5" y="157.8" font-size="8.5" font-weight="700" fill="#d97706" text-anchor="middle">77.5</text>
+<text x="248.0" y="356.0" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Global-</text>
+<text x="248.0" y="369.0" font-size="8.5" font-weight="400" fill="#475569" text-anchor="middle">Stable</text>
+<rect x="224.5" y="110.0" width="22" height="230.0" rx="2.5" fill="#0d9488" fill-opacity="0.45"/>
+<text x="235.5" y="106.0" font-size="8.5" font-weight="700" fill="#0d9488" text-anchor="middle">100</text>
+<rect x="249.5" y="161.8" width="22" height="178.2" rx="2.5" fill="#0d9488" fill-opacity="1.0"/>
+<text x="260.5" y="157.8" font-size="8.5" font-weight="700" fill="#0d9488" text-anchor="middle">77.5</text>
+<text x="320.0" y="356.0" font-size="9.5" font-weight="700" fill="#0f172a" text-anchor="middle">Full</text>
+<text x="320.0" y="369.0" font-size="8.5" font-weight="400" fill="#475569" text-anchor="middle">(Local-First)</text>
+<rect x="296.5" y="110.0" width="22" height="230.0" rx="2.5" fill="#1d4ed8" fill-opacity="0.45"/>
+<text x="307.5" y="106.0" font-size="8.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">100</text>
+<rect x="321.5" y="161.8" width="22" height="178.2" rx="2.5" fill="#1d4ed8" fill-opacity="1.0"/>
+<text x="332.5" y="157.8" font-size="8.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">77.5</text>
+<text x="212.5" y="394.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="middle">Light bar = Turn-0 Initial | Solid bar = Revision</text>
+<text x="537.5" y="92.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">B. Changed Slots / Rev (↓)</text>
+<line x1="425" y1="340.0" x2="650" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="419.0" y="344.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0.0</text>
+<line x1="425" y1="276.1" x2="650" y2="276.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="419.0" y="280.1" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">1.0</text>
+<line x1="425" y1="212.2" x2="650" y2="212.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="419.0" y="216.2" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">2.0</text>
+<line x1="425" y1="148.3" x2="650" y2="148.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="419.0" y="152.3" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">3.0</text>
+<line x1="425" y1="340" x2="650" y2="340" stroke="#334155" stroke-width="1.4"/>
+<line x1="425" y1="110" x2="425" y2="340" stroke="#334155" stroke-width="1.4"/>
+<text x="456.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Fixed</text>
+<text x="456.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">Workflow</text>
+<rect x="440.0" y="295.0" width="32" height="45.0" rx="3" fill="#64748b"/>
+<text x="456.0" y="290.0" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">0.70</text>
+<text x="510.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">B2</text>
+<text x="510.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">(No Min-Chg)</text>
+<rect x="494.0" y="138.0" width="32" height="202.0" rx="3" fill="#d97706"/>
+<text x="510.0" y="133.0" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">3.16</text>
+<text x="564.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Global-</text>
+<text x="564.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">Stable</text>
+<rect x="548.0" y="292.6" width="32" height="47.4" rx="3" fill="#0d9488"/>
+<text x="564.0" y="287.6" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">0.74</text>
+<text x="618.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Full</text>
+<text x="618.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">(Local-First)</text>
+<rect x="602.0" y="290.6" width="32" height="49.4" rx="3" fill="#1d4ed8"/>
+<text x="618.0" y="285.6" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">0.77</text>
+<text x="537.5" y="394.0" font-size="9.5" font-weight="600" fill="#059669" text-anchor="middle">-75.5% disruption vs. B2</text>
+<text x="827.5" y="92.0" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">C. Mean Turn Latency (s, ↓)</text>
+<line x1="715" y1="340.0" x2="940" y2="340.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="709.0" y="344.0" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0.0s</text>
+<line x1="715" y1="269.2" x2="940" y2="269.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="709.0" y="273.2" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0.2s</text>
+<line x1="715" y1="198.5" x2="940" y2="198.5" stroke="#e2e8f0" stroke-width="1"/>
+<text x="709.0" y="202.5" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0.4s</text>
+<line x1="715" y1="127.7" x2="940" y2="127.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="709.0" y="131.7" font-size="9.5" font-weight="400" fill="#475569" text-anchor="end">0.6s</text>
+<line x1="715" y1="340" x2="940" y2="340" stroke="#334155" stroke-width="1.4"/>
+<line x1="715" y1="110" x2="715" y2="340" stroke="#334155" stroke-width="1.4"/>
+<text x="746.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Fixed</text>
+<text x="746.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">Workflow</text>
+<rect x="730.0" y="199.5" width="32" height="140.5" rx="3" fill="#64748b"/>
+<text x="746.0" y="194.5" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">0.397s</text>
+<text x="800.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">B2</text>
+<text x="800.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">(No Min-Chg)</text>
+<rect x="784.0" y="152.1" width="32" height="187.9" rx="3" fill="#d97706"/>
+<text x="800.0" y="147.1" font-size="9" font-weight="700" fill="#d97706" text-anchor="middle">0.531s</text>
+<text x="854.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Global-</text>
+<text x="854.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">Stable</text>
+<rect x="838.0" y="145.7" width="32" height="194.3" rx="3" fill="#0d9488"/>
+<text x="854.0" y="140.7" font-size="9" font-weight="700" fill="#0d9488" text-anchor="middle">0.549s</text>
+<text x="908.0" y="356.0" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Full</text>
+<text x="908.0" y="369.0" font-size="8" font-weight="400" fill="#475569" text-anchor="middle">(Local-First)</text>
+<rect x="892.0" y="196.3" width="32" height="143.7" rx="3" fill="#1d4ed8"/>
+<text x="908.0" y="191.3" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">0.406s</text>
+<text x="827.5" y="394.0" font-size="9.5" font-weight="600" fill="#059669" text-anchor="middle">Full is 26.0% faster than Global-Stable</text>
+</svg>

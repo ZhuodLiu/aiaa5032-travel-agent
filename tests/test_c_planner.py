@@ -102,3 +102,14 @@ def test_four_cuisines_use_optional_travel_day_meal(mini_db, spec):
     assert result.status == "feasible"
     report = ReferenceValidator(mini_db).validate(spec, result.plan)
     assert report.verdict == "pass", [c for c in report.checks if c.status != "pass"]
+
+
+def test_level0_fresh_solve_with_prev_plan_allows_rebuilding(mini_db, spec, plan):
+    spec.trip.dates = ["2022-03-01", "2022-03-02", "2022-03-03"]
+    spec.constraints.append(Constraint(id="c2", type="exclude_entity", value=plan.day(2).lunch))
+    candidates = build("retriever", "retrieval_mvp", db=mini_db).retrieve(spec, 6)
+
+    result = solve(mini_db, spec, candidates, prev=plan, scope=RepairScope(level=0))
+    assert result.status == "feasible"
+    assert result.plan.day(2).lunch != plan.day(2).lunch
+    assert ReferenceValidator(mini_db).validate(spec, result.plan).verdict == "pass"

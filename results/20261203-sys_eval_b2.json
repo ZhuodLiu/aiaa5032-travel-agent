@@ -1,0 +1,36 @@
+{
+  "turn0_returned": 0.975,
+  "turn0_valid": 0.975,
+  "turn0_failure_kinds": {
+    "infeasible": 1
+  },
+  "released_unverified": 0,
+  "revision_turns": 40,
+  "revision_valid": 0.775,
+  "revision_changed_slots_mean": 3.161,
+  "tool_calls_mean": 2.562,
+  "elapsed_s_mean": 0.531,
+  "llm_tokens_total": 0,
+  "policy": {
+    "decisions": 77,
+    "llm": 0,
+    "illegal": 0,
+    "vetoed": 0,
+    "guarded": 0
+  },
+  "official_pass_rate": 0.975,
+  "agreement": 1.0,
+  "confusion": {
+    "both_pass": 39,
+    "validator_pass_official_fail": 0,
+    "validator_fail_official_pass": 0,
+    "both_fail": 1
+  },
+  "official_failed_checks": {
+    "empty plan": 1
+  },
+  "config": "b2",
+  "config_hash": "a72c6a96a1b5",
+  "split": "three_day_eval.json",
+  "n_tasks": 40
+}
