@@ -32,6 +32,8 @@ bash scripts/setup_third_party.sh
 .venv/bin/streamlit run ui/app.py                  # 浏览器里点 Start 看演示
 ```
 
+要从一句自然语言开始，运行 `.venv/bin/python ui/model_demo/serve.py`，打开本机 8765 端口的[旅行规划工作台](http://127.0.0.1:8765/)。页面可继续修改同一行程、查看实时 A–D 流程和回看逐步记录。运行模式见[工作台说明](ui/model_demo/README.md)。
+
 **Windows：** 用 Git Bash 执行上面的命令，并把路径里的 `.venv/bin/` 换成 `.venv/Scripts/`。
 
 **国内网络：** 见第 8 节常见问题。
