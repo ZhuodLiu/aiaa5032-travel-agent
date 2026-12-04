@@ -85,6 +85,8 @@ PYTHONPATH=. python scripts/summarize_d_suite.py --suite runs/d-fewer-questions 
 
 ### 原九组对照与离线自进化
 
+[九组对照的完整报告及逐轮评分](results/d-evaluation/README.md)涵盖初次系统实验、验证器维护后复测和后续两轮澄清对照。
+
 安装项目和 `eval` 依赖，照仓库 README 准备 TravelPlanner 官方源码、数据库、validation.jsonl。正式实验的上游版本为 `e52c87f4ac348a3410c46dc3553c519db5ec5e23`。在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL=qwen3-8b`，服务应提供兼容 OpenAI 的 Qwen3-8B 接口并支持关闭思考。实测数据、软件、模型文件的指纹另见结果包的 environment 目录。
 
 以下命令从仓库根目录运行。两条策略比较共用同一验证器、菜单、预算和模型。开发使用 5 个行程生成候选、另 5 个行程做选择，正式主矩阵固定使用 `k=10`。可另设 `--k 3` 和独立输出目录完成开发压力对照。

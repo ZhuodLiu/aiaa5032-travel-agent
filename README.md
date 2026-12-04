@@ -22,6 +22,8 @@ conclusion reaches.
 
 右侧会显示 A 提取要求、B 查候选、C 用 Z3 排行程、D 验证或补查的实际步骤。云端试玩默认使用规则解析和自编课程示例库；「真实行程回放」另有已保存的 Qwen3-8B 运行。Codespace 使用创建者可用的 GitHub 配额，体验完可从 GitHub 的 Codespaces 页面停止它。
 
+查看[完整系统测评与逐轮评分](results/d-evaluation/README.md)，或直接阅读 [D 的实现、误问修复与复现说明](D_EVALUATION.zh.md)。在新会话勾选「开启 D 修改前核对」即可体验这一版修改流程。
+
 | Module | Owner | Package | Status |
 |---|---|---|---|
 | A Dynamic constraint management | A | `modules/a_constraints/` | `incremental` (LLM ops + validated update), `full_history` (baseline), `rules`; dialogue set + eval in `scripts/a_*` |

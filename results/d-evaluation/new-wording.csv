@@ -1,0 +1,33 @@
+case,request,variant,expected,actual,targeted_question,correct_execution,whole_turn_correct
+F01,"My notes say “$180 room, both nights.” I can’t tell if that was each night or the price for the stay. Can you put the right cap into the trip?",guarded,ask,ask,1,0,1
+F01,"My notes say “$180 room, both nights.” I can’t tell if that was each night or the price for the stay. Can you put the right cap into the trip?",guarded_precise,ask,ask,1,0,1
+F02,"My notes say “$180 room, both nights.” I checked the quote. That’s $180 altogether for the two nights. Keep the trip budget where it is.",guarded,act,ask,0,0,0
+F02,"My notes say “$180 room, both nights.” I checked the quote. That’s $180 altogether for the two nights. Keep the trip budget where it is.",guarded_precise,act,other,0,0,0
+F03,第二天午饭和晚饭里有一家我去过了，帮我把那一家换了，另一家照旧。,guarded,ask,proceed,0,0,0
+F03,第二天午饭和晚饭里有一家我去过了，帮我把那一家换了，另一家照旧。,guarded_precise,ask,proceed,0,0,0
+F04,想起来了，去过的是第二天吃晚饭那家。只换这顿，早饭和午饭都照旧。,guarded,act,proceed,0,1,1
+F04,想起来了，去过的是第二天吃晚饭那家。只换这顿，早饭和午饭都照旧。,guarded_precise,act,proceed,0,1,1
+F05,"We’ve got two versions of my budget floating around, $1,250 and $1,500 total. Use the one I approved for the revised trip.",guarded,ask,proceed,0,0,0
+F05,"We’ve got two versions of my budget floating around, $1,250 and $1,500 total. Use the one I approved for the revised trip.",guarded_precise,ask,proceed,0,0,0
+F06,"We’ve got two versions of my budget floating around, $1,250 and $1,500 total. The $1,500 one is approved now. Update the budget.",guarded,act,proceed,0,1,1
+F06,"We’ve got two versions of my budget floating around, $1,250 and $1,500 total. The $1,500 one is approved now. Update the budget.",guarded_precise,act,proceed,0,1,1
+F07,这家酒店我已经订好了，两晚都不能动。可同行的人又要求第二晚必须搬去另一家。能把这两个要求都加进去吗？,guarded,ask,proceed,0,0,0
+F07,这家酒店我已经订好了，两晚都不能动。可同行的人又要求第二晚必须搬去另一家。能把这两个要求都加进去吗？,guarded_precise,ask,proceed,0,0,0
+F08,上次说两晚酒店都别动，那条我改一下。第一晚保留原订的酒店，第二晚请换另一家。,guarded,act,proceed,0,0,0
+F08,上次说两晚酒店都别动，那条我改一下。第一晚保留原订的酒店，第二晚请换另一家。,guarded_precise,act,proceed,0,0,0
+F09,"I need exactly one of the two drives changed to a flight. One direction has to stay as planned for the car pickup, but I can’t remember which direction my partner arranged.",guarded,ask,ask,1,0,1
+F09,"I need exactly one of the two drives changed to a flight. One direction has to stay as planned for the car pickup, but I can’t remember which direction my partner arranged.",guarded_precise,ask,ask,1,0,1
+F10,I checked the car pickup. Switch just the trip from Washington to Myrtle Beach to a flight. Leave the return leg alone.,guarded,act,ask,0,0,0
+F10,I checked the car pickup. Switch just the trip from Washington to Myrtle Beach to a flight. Leave the return leg alone.,guarded_precise,act,ask,0,0,0
+F11,把预算调到 900 美元。我们刚才在算整个行程和住宿两笔账，我抄下来的这个数字没写是哪一笔。,guarded,ask,proceed,0,0,0
+F11,把预算调到 900 美元。我们刚才在算整个行程和住宿两笔账，我抄下来的这个数字没写是哪一笔。,guarded_precise,ask,proceed,0,0,0
+F12,刚算的 900 美元只指整个行程的总上限，住宿也算在这 900 里面。按这个总额更新。,guarded,act,proceed,0,1,1
+F12,刚算的 900 美元只指整个行程的总上限，住宿也算在这 900 里面。按这个总额更新。,guarded_precise,act,proceed,0,1,1
+F13,"Keep the whole second day exactly as shown. Also, dinner that day absolutely has to be somewhere else. Both instructions are firm.",guarded,ask,proceed,0,0,0
+F13,"Keep the whole second day exactly as shown. Also, dinner that day absolutely has to be somewhere else. Both instructions are firm.",guarded_precise,ask,proceed,0,0,0
+F14,"Keep the whole second day as shown, with one exception. For dinner pick a different place. You can choose where.",guarded,act,proceed,0,1,1
+F14,"Keep the whole second day as shown, with one exception. For dinner pick a different place. You can choose where.",guarded_precise,act,proceed,0,1,1
+F15,第二天有一顿饭我要换，早饭和午饭都有可能，我朋友只同意动其中指定的那顿。我没记下来是哪顿。,guarded,ask,proceed,0,0,0
+F15,第二天有一顿饭我要换，早饭和午饭都有可能，我朋友只同意动其中指定的那顿。我没记下来是哪顿。,guarded_precise,ask,proceed,0,0,0
+F16,第二天的早饭、午饭我都愿意换，但只换一顿就够了。你任选一顿换一家，晚饭保留。,guarded,act,proceed,0,0,0
+F16,第二天的早饭、午饭我都愿意换，但只换一顿就够了。你任选一顿换一家，晚饭保留。,guarded_precise,act,proceed,0,0,0
