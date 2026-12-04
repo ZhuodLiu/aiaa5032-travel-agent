@@ -1,0 +1,241 @@
+"""D's pre-retrieval review of a revision against the last user-visible state.
+
+The checks can only veto a proposed change and ask a question. They never
+produce constraints, alter A's output, or consult annotations or a database.
+"""
+
+from __future__ import annotations
+
+import re
+
+from contracts.schemas import Constraint, ConstraintUpdate, Plan, RequestSpec
+
+# Only whole requests/clauses that ask for a cheaper trip without specifying
+# a target. "Find a cheaper hotel" has an identifiable item and is left to A.
+_VAGUE_COST = re.compile(
+    r"(?:(?:can|could|would) (?:you|we) |please |let's )*"
+    r"(?:make (?:it|this|the (?:trip|plan|itinerary)) (?:a (?:bit|little) |slightly )?(?:cheaper|less expensive)"
+    r"|(?:reduce|lower|cut|raise|increase) (?:the |our |my )?(?:total )?budget(?: a (?:bit|little))?"
+    r"|(?:a (?:bit|little) )?cheaper|spend (?:a (?:bit|little) )?less)"
+    r"|(?:请|麻烦|能不能|可以|希望|再|把)*(?:(?:把)?(?:总?预算)(?:减|降|提|增)(?:少|低|高|加)?(?:一些|一点|点)?"
+    r"|(?:行程|旅行)?(?:再)?便宜(?:一些|一点|点)|省(?:一点|点)钱)(?:吗)?"
+)
+_DEICTIC = re.compile(
+    r"(?:(?:can|could|would) you |please )*(?:keep|replace|swap|change|remove) "
+    r"(?:it|(?:this|that)(?: one)?|them|those|these)(?: please)?"
+    r"|(?:请|麻烦)?(?:保留|留下|换掉|更换|替换|删除)(?:它|它们|这个|那个|这一项|那一项)"
+)
+_ITEM = re.compile(r"\b(?:hotel|accommodation|breakfast|lunch|dinner|flight|attraction)s?\b|酒店|住宿|早餐|午餐|晚餐|航班|景点")
+_AMENITY = re.compile(
+    r"(?:\b(?:hotel|room|accommodation|lodging)\s+(?:with|has|offers|includes|must (?:have|offer))"
+    r"|\b(?:must have|must include|we need|i need|we require))\s+(?:a |an )?"
+    r"(?P<en>(?:free )?parking|(?:swimming )?pool|wi-?fi|gym|balcony)\b"
+    r"|(?:酒店|住宿|房间)(?:必须|需要|要|得)?(?:提供|带有|有|带)(?P<zh>免费停车(?:位|场)?|游泳池|泳池|健身房|阳台)"
+)
+_RELEASE = re.compile(
+    r"\b(?:unlock|release|lift|remove|drop)\b.{0,25}\b(?:lock|hold)\b|\bunlock\b"
+    r"|\b(?:no longer (?:need to )?keep|(?:can|may) (?:now )?(?:be )?change[d]?|free to change)\b"
+    r"|(?:解锁|解除(?:这个|这项|原有的)?锁定|解除住宿锁定|取消锁定|不用保留|不再保留|允许更换|可以更换)"
+)
+_HOTEL = re.compile(r"\b(?:hotels?|accommodations?|lodging)\b|酒店|住宿")
+_REPLACE_HOTEL = re.compile(
+    r"(?:\b(?:replace|swap|change) (?:my |our |this |the |that )?(?:hotel|accommodation)"
+    r"|\b(?:a |some )?(?:different|new|another) (?:hotel|accommodation)"
+    r"|(?:换掉|换家|换一家|更换|替换)(?:(?:原来|之前)的|这家|那家|现在的)?(?:酒店|住宿))"
+)
+_KEEP_HOTEL = re.compile(r"(?:don't|do not|never) (?:replace|change|swap)|(?:不想|不要|不用|不需要)(?:更?换|替换)")
+_VALUE_WORDS = {
+    "pets": r"pets?|dogs?|cats?|宠物|狗|猫", "smoking": r"smok\w*|吸烟",
+    "visitors": r"visitors?|访客", "parties": r"part(?:y|ies)|派对",
+    "children under 10": r"child(?:ren)?|kids?|儿童|小孩",
+    "no flight": r"flights?|fly(?:ing)?|航班|飞机|乘机",
+    "no self-driving": r"driv\w*|rental car|自驾|租车",
+}
+_REMOVE = re.compile(
+    r"\b(?:remove|drop|withdraw|cancel|waive|forget|skip|ignore|relax|allow|no longer|don't care|do not care|"
+    r"(?:don't|do not) (?:need|require)|instead|only|again|fine|allowed|anymore)\b"
+    r"|取消|撤销|忽略|不再|不需要|无所谓|改成|改为|换成|允许|只要|不限|去掉"
+)
+_GROUP = {"cuisine": r"cuisines?|food|菜系|口味", "house_rule": r"house rules?|住宿规定",
+          "transportation": r"transport(?:ation)? (?:rules?|restrictions?)|交通限制",
+          "room_type": r"room types?|房型", "exclude_entity": r"exclusions?|排除项"}
+_CLEAR_ALL = re.compile(
+    r"\b(?:drop|remove|withdraw|clear|forget) all (?:my |our |prior |previous )?(?:constraints|requirements|restrictions)\b"
+    r"|(?:撤销|取消|清除)(?:之前的|原有的)?(?:全部|所有)(?:约束|限制|要求)"
+)
+_YES = re.compile(r"(?:yes|sure|ok(?:ay)?|go ahead|是|是的|好|好的|可以|确认|同意)")
+
+
+def _clauses(text: str) -> list[str]:
+    return [
+        c.strip(" .!?，。！？") for c in
+        re.split(r"[,;，；。!?！？]|\b(?:and|but)\b|并且|同时|但是", text.casefold().replace("’", "'"))
+        if c.strip(" .!?，。！？")
+    ]
+
+
+def _retained(old: Constraint, current: RequestSpec) -> bool:
+    active = current.active(old.type, hard=True)
+    if old.type == "cuisine":
+        carried = {name for c in active for name in c.value}
+        return set(old.value) <= carried
+    return any(c.value == old.value for c in active)
+
+
+_SLOT_WORDS = {
+    "accommodation": _HOTEL.pattern, "breakfast": r"breakfast|早餐", "lunch": r"lunch|午餐",
+    "dinner": r"dinner|晚餐", "attractions": r"attraction|景点", "transportation": r"transport|flight|交通|航班",
+}
+_DENY_RELEASE = re.compile(
+    r"(?:don't|do not|never|cannot|can't|must not|should not)\s+(?:\w+\s+){0,2}"
+    r"(?:unlock|release|withdraw|lift|remove|clear|drop|change|forget)"
+    r"|(?:不能|不要|别|禁止|不允许|不可)(?:再)?(?:解锁|解除|取消|清除|更换|撤销)"
+)
+_DAYS = re.compile(r"\b(?:day|night)\s*(\d+)\b|\b(first|second|third|fourth|fifth|[1-9](?:st|nd|rd|th))"
+                   r"\s+(?:day|night)|第\s*([一二三四五六七八九十\d]+)\s*(?:天|晚|夜)|\bday(\d+)\.")
+_ORDINAL = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5,
+            **{c: n for n, c in enumerate("零一二三四五六七八九十")}}
+
+
+def _matches_day(clause: str, slot: str) -> bool:
+    target = int(slot.split(".")[0][3:])
+    references = [next(x for x in match if x) for match in _DAYS.findall(clause)]
+    return not references or any(_ORDINAL.get(ref, re.sub(r"(st|nd|rd|th)$", "", ref)) in (target, str(target))
+                                 for ref in references)
+
+
+def _permits_unlock(clauses: list[str], slot: str) -> bool:
+    field = slot.split(".")[1]
+    return any(_RELEASE.search(c) and not _DENY_RELEASE.search(c) and _matches_day(c, slot)
+               and (re.search(_SLOT_WORDS.get(field, re.escape(field)), c)
+                    or re.search(r"all (?:the )?locks|全部锁定|所有锁定", c))
+               for c in clauses)
+
+
+def _clear_all(clauses: list[str]) -> bool:
+    return any(_CLEAR_ALL.search(c) and not _DENY_RELEASE.search(c) for c in clauses)
+
+
+def _allows_loss(old: Constraint, current: RequestSpec, clauses: list[str]) -> bool:
+    """Look for evidence about the particular hard value that would disappear."""
+    if old.type == "budget":
+        if current.budget() is None:
+            return any(re.search(r"budget|cap|预算|上限", c) and _REMOVE.search(c)
+                       and not _DENY_RELEASE.search(c) for c in clauses)
+        for clause in clauses:
+            if re.search(r"keep (?:the |my |our )?budget|预算(?:保持)?不变", clause):
+                continue
+            explicit_cap = re.search(r"\b(?:budget|spending cap|total cost)\b|预算|总价", clause)
+            if _ITEM.search(clause) and not explicit_cap:
+                continue  # A price attached to a hotel or meal doesn't change the trip budget.
+            if re.search(r"[$%]|dollars?|percent|half|double|美元|百分之|一半|四分之|折|\d", clause) and (
+                explicit_cap or re.search(r"cut|reduce|increase|raise|lower|add|[$%]|dollars?|percent|美元|百分之|一半|折", clause)
+                or re.fullmatch(r"[\d ,.]+", clause)
+            ):
+                return True
+        return False
+    if old.type == "room_type":
+        # Replacing a single-valued room type also removes the previous type.
+        for room in current.active("room_type", hard=True):
+            if any(str(room.value).casefold() in c or re.search(r"改(?:为|成)(?:独立|整套|合住)", c) for c in clauses):
+                return True
+    release_clauses = [c for c in clauses if _REMOVE.search(c) and not _DENY_RELEASE.search(c)]
+    if any(re.search(r"(?:all|any|所有|全部)", c) and re.search(_GROUP[old.type], c) for c in release_clauses):
+        return True
+    if old.type == "cuisine":
+        carried = {v for entry in current.active("cuisine", hard=True) for v in entry.value}
+        lost = set(old.value) - carried
+        if any(re.search(r"(?:don't care|do not care|no longer care|无所谓|不在意)", c)
+               and re.search(_GROUP["cuisine"], c) for c in release_clauses):
+            return True
+        return all(any(str(v).casefold() in c for c in release_clauses) for v in lost)
+    names = _VALUE_WORDS.get(str(old.value), re.escape(str(old.value).casefold()))
+    return any(re.search(names, c) for c in release_clauses)
+
+
+def revision_guard(
+    user_message: str,
+    previous: RequestSpec | None,
+    update: ConstraintUpdate,
+    plan: Plan | None,
+    history: list[dict[str, str]] | None = None,
+) -> tuple[str, str] | None:
+    """Return a stable reason and a question if D cannot safely proceed."""
+    if previous is None or not previous.trip.dest or update.spec.ambiguities:
+        return None
+    clauses = _clauses(user_message)
+    chinese = bool(re.search(r"[\u3400-\u9fff]", user_message))
+    latest = next((m["text"] for m in reversed(history or []) if m["role"] == "user"), "")
+    last_question = " ".join(previous.ambiguities).casefold()
+    # A bare yes answers only a concrete yes/no question. A question asking
+    # for an amount, a particular item or a replacement value is still open.
+    yes = len(clauses) == 1 and bool(_YES.fullmatch(clauses[0]))
+    if yes and any(last_question.startswith(prefix) for prefix in (
+        "what total budget", "which itinerary item", "your confirmed requirement",
+        "希望把总预算", "你指的是哪一天", "之前确认的要求是",
+    )):
+        return "missing_clarification_detail", previous.ambiguities[0]
+    confirming_unlock = (yes and len(previous.ambiguities) == 1
+                         and bool(re.search(r"should i release (?:that|the|this|the accommodation) lock|要解除.*锁定", last_question)))
+    for clause in clauses:
+        if _VAGUE_COST.fullmatch(clause) and not any(
+            re.fullmatch(r"(?:say |maybe |by |to |例如|比如|降到|减去|减少|改为|降至)*"
+                         r"(?:[$￥]\s*)?[\d,.]+\s*(?:dollars?|percent|%|美元|美金)?", part)
+            for part in clauses
+        ):
+            q = "希望把总预算改为多少美元，或调整多少金额或百分比？" if chinese else (
+                "What total budget should I use, or by what amount or percentage should I change it?"
+            )
+            return "unspecified_budget", q
+        if _DEICTIC.fullmatch(clause):
+            # An initial itinerary request can name many requirements but never
+            # refers to a previously shown item. Later revisions may establish one.
+            focus = last_question or (latest.casefold() if previous.turn > 0 else "")
+            if plan is None or len(set(_ITEM.findall(focus))) != 1:
+                q = "你指的是哪一天的哪一项，例如第二天的早餐或酒店？" if chinese else (
+                    "Which itinerary item do you mean? Please name the item and its day, such as day two's breakfast."
+                )
+                return "unresolved_item", q
+        amenity = _AMENITY.search(clause)
+        if amenity and not re.search(
+            r"\b(?:no longer|don't (?:want|need|require|care)|do not (?:want|need|require|care)|"
+            r"doesn't (?:need|have) to|without|optional|ideally|if possible)\b|不需要|不用|不要求|最好|如果可以", clause
+        ):
+            feature = amenity["en"] or amenity["zh"]
+            q = (f"住宿数据无法核实“{feature}”。可以按其余已确认的条件继续吗？" if chinese else
+                 f"The accommodation data cannot verify {feature}. May I proceed with the other requirements?")
+            return "unverifiable_amenity", q
+
+    # A lock is released only for the addressed item. In particular, asking
+    # for a different hotel in a later turn does not silently revoke its lock.
+    old_locks = previous.locks()
+    new_locks = update.spec.locks()
+    text_clauses = [last_question] if confirming_unlock else clauses
+
+    for slot, old_value in old_locks.items():
+        if new_locks.get(slot) == old_value or _permits_unlock(text_clauses, slot) or _clear_all(text_clauses):
+            continue
+        q = (f"之前锁定了 {slot}。这次要解除这个锁定吗？如果还有其他改动，请一并重新说明。" if chinese else
+             f"You previously locked {slot}. Should I release that lock? Please restate any other changes you want to make with it.")
+        return "unconfirmed_unlock", q
+
+    if plan:
+        hotel_slots = {s for s, value in plan.slots().items() if s.endswith(".accommodation") and value}
+        if hotel_slots and hotel_slots <= old_locks.keys() and not any(
+            _permits_unlock(text_clauses, slot) for slot in hotel_slots
+        ) and any(
+            _REPLACE_HOTEL.search(c) and not _KEEP_HOTEL.search(c) for c in clauses
+        ):
+            q = ("之前确认要保留酒店。这次要解除住宿锁定并更换酒店吗？" if chinese else
+                 "You previously asked to keep the hotel. Should I release the accommodation lock and replace it?")
+            return "locked_replacement", q
+
+    for old in previous.active(hard=True):
+        if old.type not in {"budget", *_GROUP} or _retained(old, update.spec) or _clear_all(clauses):
+            continue
+        if _allows_loss(old, update.spec, clauses):
+            continue
+        q = (f"之前确认的要求是 {old.type} = {old.value}。请重新说明这次要做的修改，以及这项要求应保留、替换为什么值或撤销。" if chinese else
+             f"Your confirmed requirement was {old.type} = {old.value}. Please restate your requested changes and say whether to keep, replace or remove this requirement.")
+        return "unconfirmed_constraint_change", q
+    return None

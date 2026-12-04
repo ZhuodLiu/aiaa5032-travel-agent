@@ -34,6 +34,7 @@ LABELS = {
 }
 TITLES = {
     "parse": ("A", "解析旅行约束"),
+    "revision_guard": ("D", "核对本轮修改"),
     "retrieve": ("B", "检索候选"),
     "solve": ("C", "求解行程"),
     "validate": ("D", "核验行程"),
@@ -215,6 +216,13 @@ def event_summary(event, db=None, progress=None):
         if progress is not None:
             progress["added_candidates"] = 0
         detail = parse_detail(d, db)
+    elif kind == "revision_guard":
+        if d["reason"] == "a_requested_clarification":
+            detail = "A 已提出澄清问题，D 暂停执行。" + " ".join(d["questions"])
+        elif d["action"] == "clarify":
+            detail = "D 保留原条件与已展示的行程，等待确认。" + " ".join(d["questions"])
+        else:
+            detail = "本轮修改通过 D 的检查，继续检索和求解。"
     elif kind == "retrieve":
         pools = (d.get("candidates") or {}).get("pools", {})
         if pools:

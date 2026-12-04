@@ -35,6 +35,7 @@
   ];
   const titles = {
     parse: "更新旅行约束",
+    revision_guard: "核对本轮修改",
     retrieve: "检索候选",
     expand: "扩充候选",
     solve: "求解行程",
