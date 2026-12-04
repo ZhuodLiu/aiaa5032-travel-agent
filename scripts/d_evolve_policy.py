@@ -29,7 +29,7 @@ from common.db import TravelDB
 from common.llm import LLMClient
 from contracts.schemas import NextAction, TurnResult
 from modules.d_harness import Harness
-from modules.d_harness.dynamic_scoring import SCORER_VERSION, DialogueScorer
+from modules.d_harness.dynamic_scoring import SCORER_VERSION, DialogueScorer, task_meta
 from modules.d_harness.policy import (
     POLICY_SYSTEM,
     expand_action,
@@ -167,7 +167,7 @@ def run_dialogue(h: Harness, task_id: str, row: dict, revisions: list[dict], dir
     dest = directory / (task_id + ".json")
     if dest.exists():
         return read(dest)
-    session = h.session(task_id, {"task": row})
+    session = h.session(task_id, task_meta(h.cfg, row))
     scorer = DialogueScorer(task_id, row, h.db, official.official_check)
     records, pairs = [], []
     for turn, item in enumerate([{"text": row["query"], "ops": None}, *revisions]):

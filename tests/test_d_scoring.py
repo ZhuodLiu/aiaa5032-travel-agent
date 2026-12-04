@@ -165,3 +165,44 @@ def test_revision_referencing_a_missing_day_in_shown_plan(task, plan, mini_db):
                          "replace day two lunch", [{"op": "exclude", "slot": "day2.lunch"}])
     assert score["status"] == "unverifiable" and not score["correct"]
     assert score["previous_shown_turn"] == 0
+
+
+def test_ext_trip_and_entity_checks_even_when_official_passes(task, flight_plan, mini_db, monkeypatch):
+    import pytest
+
+    from common.db import GroundLeg
+
+    def check(changes, expected):
+        data = flight_plan.model_dump(mode="json")
+        changes(data)
+        bad = type(flight_plan).model_validate(data)
+        scorer = DialogueScorer("t", task, mini_db, passed)
+        scorer.score(result(0, flight_plan), "start", None)
+        row = scorer.score(result(1, bad), "same requirements", [])
+        assert row["official_pass"] and expected in row["failed_checks"] and row["status"] == "invalid_plan"
+
+    check(lambda p: p["days"][1].update(current_city="Gamma"), "gold_destination")
+    check(lambda p: p["days"][2]["transportation"].update(flight_id="F0000004"), "flight_date:day3")
+    check(lambda p: p["days"][0]["transportation"].update(flight_id="F0000003"), "flight_endpoints:day1")
+    check(lambda p: p["days"][0]["transportation"].update(dest="Gamma"), "transport_endpoints:day1")
+    check(lambda p: p["days"][1].update(lunch="restaurant_6"), "entity_city:day2.lunch")
+    monkeypatch.setattr(mini_db, "ground", lambda a, b: GroundLeg(a, b, 500, "1 day 3 hours"))
+    check(lambda p: p["days"][0]["transportation"].update(mode="taxi", flight_id=None), "ground_route:day1")
+    # The official first-turn definition remains exactly as given, even for an official false positive.
+    assert DialogueScorer("t", task, mini_db, passed).score(result(0, flight_plan), "initial", None)["correct"]
+    with pytest.raises(ValueError, match="incomplete"):
+        summarize_gold([{"task_id": "t", "repeat": 0, "turn": 0, "gold": {"correct": True}}], repeats=2)
+
+
+def test_gold_all_k_counts_correct_clarification_and_requires_all_repeats(task, plan, mini_db):
+    records = []
+    for k in range(3):
+        s = DialogueScorer("t", task, mini_db, passed)
+        first = s.score(result(0, plan), "hello", None)
+        records.append({"task_id": "t", "turn": 0, "repeat": k, "gold": first})
+        second = s.score(result(1, outcome="clarify", questions=["how much?"]), "cheaper", [{"op": "ambiguous"}])
+        records.append({"task_id": "t", "turn": 1, "repeat": k, "gold": second})
+        third = s.score(result(2, plan if k < 2 else None), "no change", [])
+        records.append({"task_id": "t", "turn": 2, "repeat": k, "gold": third})
+    g = summarize_gold(records, 3)
+    assert g["pass^k_turn0"] == 1.0 and g["pass^k_revisions"] == 0.5 and g["pass^k_dialogues"] == 0

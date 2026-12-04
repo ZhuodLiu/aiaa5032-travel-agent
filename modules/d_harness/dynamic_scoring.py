@@ -5,16 +5,28 @@ from __future__ import annotations
 import json
 from collections import Counter, defaultdict
 from collections.abc import Callable
+from itertools import groupby
 from typing import Any
 
-from common.db import TravelDB
+from common import rules
+from common.db import TravelDB, kind_of
 from contracts.interfaces import TaskContext
 from contracts.schemas import Plan, RequestSpec, TurnResult
 from mocks.oracle_constraints import OracleConstraintManager
 from modules.d_harness.official_format import spec_to_query, to_official
 
-SCORER_VERSION = "gold-oracle-official-v1"
+SCORER_VERSION = "gold-oracle-official-v2"
 OfficialCheck = Callable[[dict, list[dict]], dict]
+
+
+def task_meta(cfg: dict, row: dict) -> dict:
+    """Only oracle A sees task labels. A config explicitly requesting a gold frame gets only that frame."""
+    if cfg["modules"]["constraint_manager"] == "oracle":
+        return {"task": row}
+    if cfg.get("params", {}).get("constraint_manager", {}).get("trip_from_task"):
+        keys = ("org", "dest", "days", "date", "people_number", "visiting_city_number")
+        return {"task": {key: row[key] for key in keys if key in row}}
+    return {}
 
 
 def official_record(off: dict[str, Any]) -> dict[str, Any]:
@@ -26,42 +38,133 @@ def official_record(off: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _cost(plan: Plan, people: int, db: TravelDB) -> tuple[int | None, list[str]]:
-    """Use exact entity IDs; the official name-based scorer can give unknown transport a zero cost."""
+def _audit_plan(plan: Plan, spec: RequestSpec, db: TravelDB, failed: list[str], unknown: list[str]) -> int | None:
+    """Read typed IDs and the original trip frame; upstream checks can resolve names to other rows."""
+    trip = spec.trip
+    people = trip.people_number
     total = 0
-    missing = [key for key in dict.fromkeys(plan.entity_ids()) if not db.exists(key)]
-    if missing:
-        return None, missing
+    missing_cost = False
+    required_cuisines = {v for c in spec.active("cuisine", hard=True) for v in c.value}
+    covered = set()
+    places = set()
+    end_city = trip.org
+    hotels = []
+    modes = set()
+    seen_visits = set()
+    if [day.day for day in plan.days] != list(range(1, trip.days + 1)):
+        failed.append("gold_days")
+
+    def resolve(key, kind, slot):
+        if not key or not db.exists(key):
+            unknown.append(f"unresolved:{key or slot}")
+            return None
+        if kind_of(key) != kind:
+            failed.append(f"entity_kind:{slot}")
+            return None
+        return db.get(key)
+
     for day in plan.days:
+        prefix = f"day{day.day}"
+        cities = day.cities()
+        if cities[0] != end_city:
+            failed.append(f"route_discontinuity:{prefix}")
+        end_city = cities[-1]
+        places.update(cities)
         leg = day.transportation
+        if day.is_travel_day() != bool(leg):
+            failed.append(f"transport_presence:{prefix}")
         if leg:
-            price = None
-            if leg.mode == "flight" and leg.flight_id:
-                row = db.get(leg.flight_id)
-                if row and "price" in row:
-                    price = db.flight_cost(row, people)
+            modes.add(leg.mode)
+            if [leg.origin, leg.dest] != cities:
+                failed.append(f"transport_endpoints:{prefix}")
+            if leg.mode == "flight":
+                row = resolve(leg.flight_id, "flight", f"{prefix}.transportation")
+                if row:
+                    if (row["origin"], row["dest"]) != (leg.origin, leg.dest):
+                        failed.append(f"flight_endpoints:{prefix}")
+                    if not 1 <= day.day <= len(trip.dates) or row["date"] != trip.dates[day.day - 1]:
+                        failed.append(f"flight_date:{prefix}")
+                    total += db.flight_cost(row, people)
+                else:
+                    missing_cost = True
             elif leg.mode in ("taxi", "self-driving"):
                 ground = db.ground(leg.origin, leg.dest)
-                if ground:
-                    price = db.ground_cost(ground, leg.mode, people)
-            if price is None:
-                missing.append(f"day{day.day}.transportation")
-            else:
-                total += price
-        for key in (day.breakfast, day.lunch, day.dinner):
-            if key:
-                row = db.get(key)
-                if row and "avg_cost" in row:
-                    total += db.meal_cost(row, people)
+                if ground is None or not ground.feasible:
+                    failed.append(f"ground_route:{prefix}")
+                    missing_cost = True
                 else:
-                    missing.append(key)
-        if day.accommodation:
-            row = db.get(day.accommodation)
-            if row and row.get("max_occupancy", 0) > 0:
-                total += db.stay_cost(row, people)
+                    total += db.ground_cost(ground, leg.mode, people)
             else:
-                missing.append(day.accommodation)
-    return (None if missing else total), missing
+                unknown.append(f"unknown_transport:{prefix}")
+                missing_cost = True
+
+        if not day.is_travel_day() and not day.attractions:
+            failed.append(f"missing_attraction:{prefix}")
+        for field, kind, keys in (
+            ("breakfast", "restaurant", [day.breakfast]), ("lunch", "restaurant", [day.lunch]),
+            ("dinner", "restaurant", [day.dinner]), ("attractions", "attraction", day.attractions),
+        ):
+            for key in keys:
+                if not key:
+                    if not day.is_travel_day():
+                        failed.append(f"missing:{prefix}.{field}")
+                    continue
+                if key in seen_visits:
+                    failed.append(f"repeat:{prefix}.{field}")
+                seen_visits.add(key)
+                row = resolve(key, kind, f"{prefix}.{field}")
+                if row is None:
+                    missing_cost |= kind == "restaurant"
+                    continue
+                if row["city"] not in cities:
+                    failed.append(f"entity_city:{prefix}.{field}")
+                if kind == "restaurant":
+                    total += db.meal_cost(row, people)
+                    if row["city"] != trip.org:
+                        covered.update(rules.cuisines_matched(list(required_cuisines), row["cuisines"]))
+
+        hotels.append(day.accommodation)
+        if day.accommodation:
+            row = resolve(day.accommodation, "accommodation", f"{prefix}.accommodation")
+            if row:
+                if row["city"] != end_city:
+                    failed.append(f"entity_city:{prefix}.accommodation")
+                for constraint in spec.active("room_type", hard=True):
+                    if not rules.room_type_ok(constraint.value, row["room_type"]):
+                        failed.append(f"room_type:{prefix}")
+                for constraint in spec.active("house_rule", hard=True):
+                    if not rules.house_rule_ok(constraint.value, row["house_rules"]):
+                        failed.append(f"house_rule:{prefix}")
+                if row.get("max_occupancy", 0) > 0:
+                    total += db.stay_cost(row, people)
+                else:
+                    unknown.append(f"unknown_capacity:{day.accommodation}")
+                    missing_cost = True
+            else:
+                missing_cost = True
+        elif day.day < trip.days:
+            failed.append(f"missing_hotel:{prefix}")
+
+    visited = places - {trip.org}
+    if end_city != trip.org or len(visited) != trip.visiting_city_number:
+        failed.append("gold_route")
+    if trip.visiting_city_number == 1:
+        if visited != {trip.dest}:
+            failed.append("gold_destination")
+    elif not visited or any(db.cities().get(city) != trip.dest for city in visited):
+        failed.append("gold_destination")
+    if rules.modes_conflict(modes):
+        failed.append("mixed_transport_modes")
+    for constraint in spec.active("transportation", hard=True):
+        if any(not rules.transport_allowed(constraint.value, mode) for mode in modes):
+            failed.append("forbidden_transport")
+    for cuisine in sorted(required_cuisines - covered):
+        failed.append(f"missing_cuisine:{cuisine}")
+    for hotel, consecutive in groupby(hotels):
+        nights = sum(1 for _ in consecutive)
+        if hotel and db.exists(hotel) and kind_of(hotel) == "accommodation" and nights < db.get(hotel)["min_nights"]:
+            failed.append(f"minimum_nights:{hotel}")
+    return None if missing_cost else total
 
 
 def _predicates(spec: RequestSpec | None) -> set[tuple[str, str]]:
@@ -111,7 +214,7 @@ class DialogueScorer:
             "unverifiable": [],
         }
         if explicit_question:
-            status = "correct_clarification" if result.outcome == "clarify" and result.questions else "missed_clarification"
+            status = "correct_clarification" if result.outcome == "clarify" and any(q.strip() for q in result.questions) else "missed_clarification"
         elif needs_plan and previous is None:
             status = "no_previous_plan"
         elif self.spec.ambiguities:
@@ -152,9 +255,8 @@ class DialogueScorer:
         slots = plan.slots()
         failed.extend(f"lock:{slot}" for slot, value in spec.locks().items() if slots.get(slot) != value)
         failed.extend(f"excluded:{key}" for key in sorted(spec.excluded().intersection(plan.entity_ids())))
-        cost, missing = _cost(plan, spec.trip.people_number, self.db)
+        cost = _audit_plan(plan, spec, self.db, failed, unknown)
         score["cost"] = cost
-        unknown.extend(f"unresolved:{key}" for key in missing)
         if cost is not None and spec.budget() is not None and cost > spec.budget():
             failed.append("gold_budget")
         # Official rules cover the gold room, transport, house-rule and cuisine fields. Reject unsupported
@@ -166,7 +268,7 @@ class DialogueScorer:
         return "valid_plan" if off["pass"] and not unknown else "unverifiable"
 
 
-def summarize_gold(records: list[dict]) -> dict:
+def summarize_gold(records: list[dict], repeats: int | None = None) -> dict:
     dialogues: dict[tuple[str, int], list[dict]] = defaultdict(list)
     revisions = []
     for row in records:
@@ -188,8 +290,27 @@ def summarize_gold(records: list[dict]) -> dict:
     def ratio(n, d):
         return n / d if d else None
 
+    k = repeats or (1 + max((r["repeat"] for r in records), default=0))
+    groups = defaultdict(dict)
+    for record in records:
+        key = (record["task_id"], record["turn"])
+        if record["repeat"] in groups[key]:
+            raise ValueError(f"duplicate replicate for {key}")
+        groups[key][record["repeat"]] = record["gold"]["correct"]
+    expected = set(range(k))
+    if any(set(outcomes) != expected for outcomes in groups.values()):
+        raise ValueError("incomplete gold pass^k groups")
+    consistent = {key: all(outcomes.values()) for key, outcomes in groups.items()}
+    turn0 = [ok for (_, t), ok in consistent.items() if t == 0]
+    later = [ok for (_, t), ok in consistent.items() if t > 0]
+    dynamic_ids = {task for task, t in consistent if t > 0}
+    complete_all_k = sum(all(ok for (tid, _), ok in consistent.items() if tid == task) for task in dynamic_ids)
     return {
         "scorer_version": SCORER_VERSION,
+        "clarification_criterion": "clarify action with a nonempty question; semantic relevance is not graded",
+        "repeats": k, "pass^k_turn0": ratio(sum(turn0), len(turn0)),
+        "pass^k_revisions": ratio(sum(later), len(later)),
+        "pass^k_dialogues": ratio(complete_all_k, len(dynamic_ids)),
         "per_turn": {turn: {"correct": sum(outcomes), "attempted": len(outcomes)}
                      for turn, outcomes in sorted(per_turn.items())},
         "valid_revisions_with_previous_plan": len(changes),

@@ -24,6 +24,7 @@ import os
 import statistics
 import subprocess
 from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
@@ -32,7 +33,13 @@ from typing import Any
 from common.config import load_config
 from common.db import TravelDB
 from modules.d_harness import Harness
-from modules.d_harness.dynamic_scoring import SCORER_VERSION, DialogueScorer, official_record, summarize_gold
+from modules.d_harness.dynamic_scoring import (
+    SCORER_VERSION,
+    DialogueScorer,
+    official_record,
+    summarize_gold,
+    task_meta,
+)
 from modules.d_harness.official_format import to_official
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -59,16 +66,6 @@ def turn_record(res: Any, turn_text: str, repeat: int) -> dict[str, Any]:
         "expansions": res.budget.expansions, "elapsed_s": res.budget.elapsed_s,
         "llm_tokens": res.budget.llm_tokens, "trace": res.trace_path,
     }
-
-
-def task_meta(cfg: dict, row: dict) -> dict:
-    """Only oracle A sees task labels. A config explicitly requesting a gold frame gets only that frame."""
-    if cfg["modules"]["constraint_manager"] == "oracle":
-        return {"task": row}
-    if cfg.get("params", {}).get("constraint_manager", {}).get("trip_from_task"):
-        keys = ("org", "dest", "days", "date", "people_number", "visiting_city_number")
-        return {"task": {key: row[key] for key in keys if key in row}}
-    return {}
 
 
 def run_dialogue(harness, task_id, row, revisions, repeat, db, official_check=None, gold_score=False):
@@ -133,6 +130,7 @@ def main() -> None:
     ap.add_argument("--scenarios", type=Path, default=None, help="revision turns per task_id")
     ap.add_argument("--official", action="store_true", help="also score turn-0 plans with the official evaluator")
     ap.add_argument("--repeats", type=int, default=1, help="independent repeats per task (pass^k)")
+    ap.add_argument("--repeat-workers", type=int, default=1, help="parallel repeat processes, each with its own solver and trace directory")
     ap.add_argument("--gold-score", action="store_true",
                     help="independent scoring with the official evaluator, gold revision ops and actual shown plans")
     ap.add_argument("--out-dir", type=Path, help="output directory for this run, including per-dialogue checkpoints")
@@ -140,7 +138,7 @@ def main() -> None:
     args = ap.parse_args()
     if args.resume and not args.out_dir:
         ap.error("--resume requires --out-dir")
-    if args.repeats < 1 or (args.limit is not None and args.limit < 1):
+    if min(args.repeats, args.repeat_workers) < 1 or (args.limit is not None and args.limit < 1):
         ap.error("--repeats and --limit must be positive")
     cfg = load_config(args.config)
     split_path = Path(args.split) if args.split not in SPLITS else ROOT / "data" / "splits" / SPLITS[args.split]
@@ -191,33 +189,55 @@ def _run(args, cfg, tasks, scenarios, rows, db, path, split_path):
     checkpoints = path / "checkpoints"
     checkpoints.mkdir(exist_ok=True)
     records = []
-    for r in range(args.repeats):
-        harness.llm.cache_salt = f"repeat-{r}" if r else ""
-        for i, t in enumerate(tasks, 1):
-            task_id = t["task_id"]
-            turns = scenarios.get(task_id, [])
-            checkpoint = checkpoints / f"r{r}-task{i:04d}.json"
-            if args.resume and checkpoint.is_file():
-                block = json.loads(checkpoint.read_text())
-                if [(x["task_id"], x["repeat"], x["turn"]) for x in block] != [
-                    (task_id, r, turn) for turn in range(len(turns) + 1)
-                ]:
-                    raise ValueError(f"incomplete or mismatched dialogue checkpoint {checkpoint}")
-            else:
-                block = run_dialogue(harness, task_id, rows[t["index"]], turns, r, db, official_check, args.gold_score)
-                _atomic(checkpoint, json.dumps(block, ensure_ascii=False))
-                print(f"[r{r} {i}/{len(tasks)}] {task_id} {block[0]['outcome']}", flush=True)
-            records.extend(block)
+    if args.repeat_workers == 1 or args.repeats == 1:
+        for r in range(args.repeats):
+            records.extend(_run_repeat(harness, tasks, scenarios, rows, r, checkpoints, args, official_check))
+    else:
+        with ProcessPoolExecutor(max_workers=min(args.repeat_workers, args.repeats)) as pool:
+            futures = [pool.submit(_repeat_process, cfg, tasks, scenarios, rows, r, checkpoints, args, run_id)
+                       for r in range(args.repeats)]
+            for future in futures:
+                records.extend(future.result())
 
     out_dir = path
     _atomic(out_dir / "results.jsonl", "".join(json.dumps(rec, ensure_ascii=False) + "\n" for rec in records))
     summary = summarize(records)
     if args.gold_score:
-        summary["gold"] = summarize_gold(records)
+        summary["gold"] = summarize_gold(records, args.repeats)
     summary.update({**manifest, "n_tasks": len(tasks), "run_id": run_id})
     _atomic(out_dir / "summary.json", json.dumps(summary, indent=2, ensure_ascii=False))
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     print(f"results: {out_dir}")
+
+
+def _repeat_process(cfg, tasks, scenarios, rows, repeat, checkpoints, args, run_id):
+    from common.official import official_check
+
+    harness = Harness(cfg, trace_dir=ROOT / "runs" / "traces" / run_id, run_id=f"repeat-{repeat}")
+    return _run_repeat(harness, tasks, scenarios, rows, repeat, checkpoints, args,
+                       official_check if args.official or args.gold_score else None)
+
+
+def _run_repeat(harness, tasks, scenarios, rows, repeat, checkpoints, args, official_check):
+    harness.llm.cache_salt = f"repeat-{repeat}" if repeat else ""
+    records = []
+    for i, task in enumerate(tasks, 1):
+        task_id = task["task_id"]
+        turns = scenarios.get(task_id, [])
+        checkpoint = checkpoints / f"r{repeat}-task{i:04d}.json"
+        if args.resume and checkpoint.is_file():
+            block = json.loads(checkpoint.read_text())
+            if [(x["task_id"], x["repeat"], x["turn"]) for x in block] != [
+                (task_id, repeat, turn) for turn in range(len(turns) + 1)
+            ]:
+                raise ValueError(f"incomplete or mismatched dialogue checkpoint {checkpoint}")
+        else:
+            block = run_dialogue(harness, task_id, rows[task["index"]], turns, repeat,
+                                 harness.db, official_check, args.gold_score)
+            _atomic(checkpoint, json.dumps(block, ensure_ascii=False))
+            print(f"[r{repeat} {i}/{len(tasks)}] {task_id} {block[0]['outcome']}", flush=True)
+        records.extend(block)
+    return records
 
 
 def summarize(records: list[dict[str, Any]]) -> dict[str, Any]:

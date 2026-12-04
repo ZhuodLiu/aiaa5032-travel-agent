@@ -50,12 +50,13 @@ def main() -> None:
     ap.add_argument("--variants", nargs="+", choices=VARIANTS, required=True)
     ap.add_argument("--suffix-file", type=Path, help="Development-frozen candidate, plain UTF-8 text")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--repeat-workers", type=int, default=1)
     ap.add_argument("--repeats", type=int, default=1)
     ap.add_argument("--split", choices=["dev", "eval"], default="eval")
     ap.add_argument("--limit", type=int)
     ap.add_argument("--resume", action="store_true")
     args = ap.parse_args()
-    if args.workers < 1 or args.repeats < 1 or len(set(args.variants)) != len(args.variants):
+    if min(args.workers, args.repeat_workers, args.repeats) < 1 or len(set(args.variants)) != len(args.variants):
         ap.error("Workers and repeats must be positive and variants must be unique.")
     out = args.out.resolve()
     configs = out / "configs"
@@ -72,7 +73,8 @@ def main() -> None:
         cmd = [sys.executable, str(ROOT / "scripts/run_experiment.py"),
                "--config", str(configs / f"{variant}.yaml"), "--split", args.split,
                "--scenarios", str(ROOT / "data/a_dialogues" / f"{args.split}_scenarios.json"),
-               "--repeats", str(args.repeats), "--official", "--gold-score", "--out-dir", str(out / variant)]
+               "--repeats", str(args.repeats), "--repeat-workers", str(args.repeat_workers),
+               "--official", "--gold-score", "--out-dir", str(out / variant)]
         if args.limit is not None:
             cmd.extend(["--limit", str(args.limit)])
         if args.resume and (out / variant / "manifest.json").is_file():
