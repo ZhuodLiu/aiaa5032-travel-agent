@@ -40,6 +40,8 @@ python scripts/d_external_eval.py --out runs/d-blind --workers 6
 python scripts/d_unsat_controls.py --oracle-control --out runs/d-infeasible-pairs.json
 ```
 
+正式九组对照的提交为 `f88b9b0`，独立挑战集的提交为 `19c1497`。开发样例揭示旧验证器在实体种类错填时会发生执行异常。修复后的 `ff99d5b` 单独重跑 `rules`、`hybrid` 两组完整端到端评测。比较修复对**同一批原始行程**的影响时，使用 `scripts/d_revalidate_outputs.py --matrix runs/d-matrix --external runs/d-blind --out runs/recheck.json`。此命令只对已经交给用户的行程重新验证，保留原来的评分与会话轨迹。它同时重验冻结的故障例，单列“执行异常变为准确报错”的数量。
+
 ## 如何读结果
 
 - 每种系统配置每次重复含 40 个三日行程的首轮与 80 次修改。原方案的 20 个动态行程是同一测试集的子集，单独列分，不把它们再加进总数。

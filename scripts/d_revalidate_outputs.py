@@ -94,7 +94,7 @@ def natural_results(path, validator):
     manifest = path.parent / "manifest.json"
     if manifest.is_file():
         data = json.loads(manifest.read_text())
-        metadata = {k: data.get(k) for k in ("code_commit", "config", "config_hash", "source_hash", "modules")}
+        metadata = {k: data.get(k) for k in ("code_commit", "config", "config_hash", "source_hash", "modules", "db_bytes", "db_mtime_ns")}
     return released, {"input_turns": sum(all_outcomes.values()), "outcomes": dict(all_outcomes),
                       "source_sha256": sha256(path), "source_manifest": metadata, **transitions(released)}
 
@@ -171,8 +171,9 @@ def main():
     inputs = sorted(args.matrix.glob("*/results.jsonl"))
     if not inputs:
         raise ValueError("matrix has no variant results.jsonl files")
-    if out.resolve() in {p.resolve() for p in [*inputs, args.external / "frozen_cases.json",
-                                                args.external / "records.jsonl", args.external / "manifest.json"]}:
+    sources = [p.parent / name for p in inputs for name in ("results.jsonl", "manifest.json", "summary.json")]
+    sources.extend(args.external / name for name in ("frozen_cases.json", "records.jsonl", "manifest.json", "summary.json"))
+    if out.resolve() in {p.resolve() for p in sources}:
         raise ValueError("report destination collides with a source artifact")
     db = TravelDB()
     validator = ReferenceValidator(db)
@@ -181,9 +182,13 @@ def main():
         records, groups[path.parent.name] = natural_results(path, validator)
         released.extend(records)
     blind, blind_summary = blind_results(args.external, validator)
+    db_hash = sha256(db.path)
+    frozen_db = blind_summary["source_manifest"].get("settings", {}).get("db_sha256")
+    if frozen_db and db_hash != frozen_db:
+        raise ValueError("reference database differs from original blind-run manifest")
     git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, text=True, capture_output=True)
     report = {"protocol": "fixed-output-reference-revalidation-v1", "replay_code_commit": git.stdout.strip(),
-              "validator_sha256": sha256(ROOT / "modules/d_harness/validator.py"), "database_sha256": sha256(db.path),
+              "validator_sha256": sha256(ROOT / "modules/d_harness/validator.py"), "database_sha256": db_hash,
               "scope": "Paired offline validator decisions on the same archived releases and frozen cases. "
                        "Archived independent outcome scores remain the original observations. No replanning, "
                        "release-policy intervention, or modification of source labels occurs.",
