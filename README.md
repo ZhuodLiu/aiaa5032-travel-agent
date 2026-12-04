@@ -6,6 +6,22 @@ the plan when the user revises their requirements, keeping as much of the accept
 itinerary as possible. When it cannot finish, it says why and how far that
 conclusion reaches.
 
+## 在线试玩 · TripTrace
+
+[**启动或恢复我的旅行规划工作台**](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1)
+
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1)
+
+用有本仓库访问权限的 GitHub 账号打开上方入口，确认创建或恢复自己的私有 Codespace。首次启动会安装依赖并准备三条示例路线。工作台会自动打开；如未弹出，在 **Ports** 面板打开 **8765 · TripTrace travel planner**。
+
+试着逐句输入：
+
+1. 我想从华盛顿去默特尔比奇，2022年3月13日到3月15日，1人，预算1400美元。
+2. 预算减少25%，保留酒店。
+3. 换掉第2天的早餐。
+
+右侧会显示 A 提取要求、B 查候选、C 用 Z3 排行程、D 验证或补查的实际步骤。云端试玩默认使用规则解析和自编课程示例库；「真实行程回放」另有已保存的 Qwen3-8B 运行。Codespace 使用创建者可用的 GitHub 配额，体验完可从 GitHub 的 Codespaces 页面停止它。
+
 | Module | Owner | Package | Status |
 |---|---|---|---|
 | A Dynamic constraint management | A | `modules/a_constraints/` | `incremental` (LLM ops + validated update), `full_history` (baseline), `rules`; dialogue set + eval in `scripts/a_*` |
