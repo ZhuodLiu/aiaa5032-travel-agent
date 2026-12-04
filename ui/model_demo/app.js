@@ -49,8 +49,8 @@
     "validation-120": "补查候选后替换晚餐",
   };
   const starters = [
-    ["默特尔比奇三日行", "我想从华盛顿去默特尔比奇，2022年3月13日到3月15日，1人，预算1400美元。"],
-    ["休斯敦双人游", "我想从圣安娜去休斯敦，2022年3月21日到3月23日，2人，预算3000美元。"],
+    ["默特尔比奇三日行", "我想从 Washington 去 Myrtle Beach，1人，2022年3月13日至3月15日，共3天，预算1400美元。"],
+    ["休斯敦双人游", "我想从 Santa Ana 去 Houston，2人，2022年3月21日至3月23日，共3天，预算3000美元。"],
   ];
   const edits = [
     ["降预算，保留酒店", "预算减少25%，保留酒店。"],
@@ -195,7 +195,9 @@
     }
     if (model && available.available) {
       n.dataset.state = "ready";
-      n.textContent = (available.model || "Qwen3") + " 已连接 · " + (sample ? "使用课程示例库" : "当前输入将调用模型");
+      n.textContent =
+        (available.model || "Qwen3") + " 已连接 · " +
+        (sample ? "使用课程示例库。" : "") + "输入路线时用英文城市名，并写明日期和天数。";
       return;
     }
     if (!model && available.localAvailable) {

@@ -378,9 +378,9 @@
         rows = [...data.benchmark].sort((a, b) => b[key] - a[key]);
       const full = rows.filter((r) => r.complete),
         partial = rows.filter((r) => !r.complete);
-      // Only this archival snapshot predates mixed CPU/GPU recovery. Final evidence can include both.
-      const gpuSnapshot = data.provenance.benchmarkSource === "early-stats/summaries.csv";
-      const complete = panel(gpuSnapshot ? "完整 GPU 条件" : "完整条件");
+      const { benchmarkHardware, benchmarkSource, auxiliaryCpuDialogues, auxiliaryCpuTurns } = data.provenance;
+      const gpu = benchmarkHardware === "GPU" || benchmarkSource === "early-stats/summaries.csv";
+      const complete = panel(gpu ? "GPU 评测结果" : "评测结果");
       complete.append(
         el("p", "ti-note", `${full.length} 组按正确率从高到低排列。 ${metrics[key].note}`),
       );
@@ -393,6 +393,8 @@
           ),
         );
       complete.append(bars(full, key));
+      if (auxiliaryCpuDialogues)
+        complete.append(el("p", "ti-note", `另有 ${fmt(auxiliaryCpuDialogues)} 段 CPU 补充实验，共 ${fmt(auxiliaryCpuTurns)} 轮，单独统计。图中只展示 GPU 结果。`));
       const cards = [complete];
       if (partial.length) {
         const incomplete = panel("部分覆盖的条件", "ti-partial");

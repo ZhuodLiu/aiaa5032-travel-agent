@@ -518,18 +518,24 @@ def main():
 
     p = argparse.ArgumentParser(description=__doc__)
     loc = p.add_mutually_exclusive_group()
-    loc.add_argument("--checkpoint", type=Path, default=REPO.parent / "d-server-dec04/checkpoint-backup")
+    loc.add_argument("--checkpoint", type=Path)
     loc.add_argument("--evidence", type=Path)
     p.add_argument("--stats", type=Path)
     p.add_argument("--db", type=Path, default=REPO / "data/travelplanner.sqlite")
     p.add_argument("--out", type=Path, default=HERE / "demo-data.js")
     args = p.parse_args()
+    archive = REPO.parent / "d-server-dec04"
+    if args.evidence is None and args.checkpoint is None:
+        if (archive / "evidence/paired/summaries.csv").is_file():
+            args.evidence = archive / "evidence"
+        else:
+            args.checkpoint = archive / "checkpoint-backup"
     if args.evidence:
         results, traces = args.evidence, args.evidence / "traces"
     else:
         results, traces = args.checkpoint / "formal/results", args.checkpoint / "formal/src/runs/traces"
     stats = args.stats or (
-        results / "paired" if args.evidence else REPO.parent / "d-server-dec04/early-stats"
+        results / "paired" if args.evidence else archive / "early-stats"
     )
     db = TravelDB(args.db)
     recorded_db = next(
@@ -541,6 +547,16 @@ def main():
         raise ValueError("Database fingerprint differs from recorded run")
     m = read(results / "matrix/rules/manifest.json")
     benchmark = benchmark_view(stats / "summaries.csv")
+    hardware = {}
+    verified = results / "trace-verification.json"
+    if verified.is_file() and stats.resolve() == (results / "paired").resolve():
+        audit = read(verified)
+        if audit["main_matrix_protocol"] in {"original", "original-gpu-resume"}:
+            hardware = {
+                "benchmarkHardware": "GPU",
+                "auxiliaryCpuDialogues": audit.get("auxiliary_cpu_dialogues_verified", 0),
+                "auxiliaryCpuTurns": audit.get("auxiliary_cpu_turns_verified", 0),
+            }
     data = {
         "cases": [case_view(db, results, traces, task, m) for task in CASES],
         "evolution": {**evolution_view(results / "evolution"), "stress": evolution_view(results / "stress")},
@@ -558,6 +574,7 @@ def main():
             ),
             "benchmarkSha256": sha(stats / "summaries.csv"),
             "benchmarkComplete": all(row["complete"] for row in benchmark),
+            **hardware,
             "benchmarkCohort": "full_40 / pooled; denominators count observed dialogues and revisions.",
             "fieldNote": "Requests, responses, questions, candidate wording and fork contexts are original text. Event titles and details summarize archived trace fields. Changed slots are online changes. Empty days means no plan was published on this turn.",
         },
