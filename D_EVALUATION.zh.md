@@ -1,0 +1,50 @@
+# D 的工作方式与评测复现
+
+D 接收 A 更新后的用户要求，让 B 根据要求找候选，交给 C 排行程。C 给出方案时，D 重新读取数据库核对；C 报冲突时，D 根据可编辑的行程位置、候选覆盖和剩余预算选择下一步。每次选择都留有可回放的记录。
+
+例如用户说“预算减少四分之一，酒店保留”。如果当前候选排不出解，D 可以要求 B 补查冲突对应的候选池，也可以让 C 扩大本次可调整的范围。后者仍然必须保留用户锁定的酒店。系统可以从同一决策点分别试这两条路径，比较独立得分、改动和费用。
+
+## 实现
+
+| 用途 | 代码入口 | 可以观察的内容 |
+|---|---|---|
+| 执行一轮 | `modules/d_harness/harness.py` 中的 `Session.handle_turn` | A/B/C 的实际调用、验证、追问、返回以及当前分支的调用开销 |
+| 选择动作 | `modules/d_harness/policy.py` | 规则、模型提议、带守卫的混合策略，共用动作与预算 |
+| 离线自改进 | `scripts/d_evolve_policy.py` | 保存决策状态、两条分叉、模型提出的提示改动、是否采用及理由 |
+| 独立评分 | `modules/d_harness/dynamic_scoring.py` | 正常业务输入与评分标注隔离。锁定和排除绑定到用户实际看到的上一份行程 |
+| 完整对照 | `scripts/run_d_suite.py`、`scripts/summarize_d_suite.py` | 每段完整对话保存一次，比较同一行程和同一重复，按行程抽样计算区间 |
+| 失败检查 | `scripts/d_error_audit.py` | 固定抽样的真实行程、对应库记录及运行轨迹。证据标签可以重叠 |
+| 验证器挑战 | `scripts/fault_injection.py`、`scripts/d_external_eval.py` | 原有 13 类变换及单独设计的有证据故障与正例，对比三种评判器 |
+| 无解诊断 | `scripts/run_unsat_diagnosis.py`、`scripts/d_unsat_controls.py` | 全候选参照、可行行程证人、费用下界、范围内失败与全局无解证明 |
+
+轨迹设计参考 SWE-agent 对逐步决策的记录，实际分叉用 LangGraph 的检查点接口。独立评分借鉴 Inspect 的 solver/scorer 分工；模型读开发轨迹、提出一个提示候选，再由另一组任务选择，借鉴 DSPy GEPA 的反思机制。本实现每个条件只提出一个候选，模型权重始终冻结。[SWE-agent trajectories](https://swe-agent.com/latest/usage/trajectories/) · [LangGraph time travel](https://docs.langchain.com/oss/python/langgraph/use-time-travel) · [Inspect scorers](https://inspect.aisi.org.uk/scorers.html) · [DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/gepa/gepa.py)
+
+## 运行
+
+安装项目和 `eval` 依赖，照仓库 README 准备 TravelPlanner 官方源码、数据库、validation.jsonl。正式实验的上游版本为 `e52c87f4ac348a3410c46dc3553c519db5ec5e23`。在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL=qwen3-8b`，服务应提供兼容 OpenAI 的 Qwen3-8B 接口并支持关闭思考。实测数据、软件、模型文件的指纹另见结果包的 environment 目录。
+
+以下命令从仓库根目录运行。两条策略比较共用同一验证器、菜单、预算和模型。开发使用 5 个行程生成候选、另 5 个行程做选择，正式主矩阵固定使用 `k=10`。可另设 `--k 3` 和独立输出目录完成开发压力对照。
+
+```bash
+export PYTHONPATH=.
+export LLM_EXTRA_BODY='{"chat_template_kwargs":{"enable_thinking":false}}'
+python scripts/d_evolve_policy.py --out runs/d-evolution --config full_e2e \
+  --dev-count 5 --selection-count 5 --seed 42 --k 10 --cache-dir .cache/d-evolution
+python -c 'import json; print(json.load(open("runs/d-evolution/candidate.json"))["suffix"])' > runs/d-evolution/frozen-suffix.txt
+python scripts/run_d_suite.py --out runs/d-matrix --repeats 3 \
+  --variants direct feedback b2 fixed global rules llm hybrid candidate \
+  --suffix-file runs/d-evolution/frozen-suffix.txt --workers 3 --repeat-workers 3 --resume
+python scripts/summarize_d_suite.py --suite runs/d-matrix --out runs/d-paired --samples 5000 --seed 42
+python scripts/d_error_audit.py --matrix runs/d-matrix --out runs/d-paired/natural-audit.json
+python scripts/d_external_eval.py --out runs/d-blind --workers 6
+python scripts/d_unsat_controls.py --oracle-control --out runs/d-infeasible-pairs.json
+```
+
+## 如何读结果
+
+- 每种系统配置每次重复含 40 个三日行程的首轮与 80 次修改。原方案的 20 个动态行程是同一测试集的子集，单独列分，不把它们再加进总数。
+- 首轮使用原始问题上的 TravelPlanner 官方规则。修改轮由独立评分器重放标注，核对新旧要求、库实体与路线、航班日期、费用、锁定及排除。应当追问的请求以发出追问动作且有非空问题计分。此项没有为问题的针对性打分。
+- 整段成功要求三轮全部正确。跨三次重复的一致成功要求同一行程或修改轮三次都通过。置信区间按基础行程整组抽样，保留同一行程内的重复与修改轮。
+- 发布时通过 D 的本地验证仍可能不满足用户本意，例如 A 漏掉了条件。独立评分专门衡量这个差距。无行程、应该澄清却发布、因上一份行程缺失无法绑定、证据不足，在原始结果里各有标签。
+- 记录真实模型调用、token、工具次数、修复与扩展次数、共享服务负载下的墙钟时间。自托管模型没有设置按 token 单价；美元字段不表示电费或 GPU 账单。
+- 各比较使用项目既有三日划分。早期团队工作接触过其中部分材料，不据此推断在全新目的地或五日、七日任务上的泛化效果。

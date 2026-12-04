@@ -34,13 +34,17 @@ class _Ctx:
         self._rows: dict[str, dict | None] = {}
         self.missing: list[str] = []
 
-    def row(self, entity_id: str) -> dict | None:
+    def row(self, entity_id: str, expected_kind: str | None = None) -> dict | None:
+        """Cache the raw lookup by ID; its eligibility depends on the referencing slot."""
         if entity_id not in self._rows:
             try:
                 self._rows[entity_id] = self.db.get(entity_id)
             except ValueError:  # malformed id
                 self._rows[entity_id] = None
-        return self._rows[entity_id]
+        record = self._rows[entity_id]
+        if record is not None and expected_kind is not None and kind_of(entity_id) != expected_kind:
+            return None
+        return record
 
     def entities(self) -> list[tuple[str, str, str]]:
         """(slot, expected kind, id) for every entity reference in the plan."""
@@ -85,7 +89,7 @@ class ReferenceValidator:
         unknown = [c for c in checks if c.status == "unknown"]
         verdict = "violation" if fails else "insufficient_info" if unknown else "pass"
         extras: dict[str, Any] = {
-            "ambiguous_official_names": [i for _, k, i in ctx.entities() if k != "flight" and ctx.row(i)
+            "ambiguous_official_names": [i for _, k, i in ctx.entities() if k != "flight" and ctx.row(i, k)
                                          and self.db.name_is_ambiguous(i)],
             "soft_constraints_ignored": [c.id for c in spec.active(hard=False)],
         }
@@ -189,12 +193,18 @@ class ReferenceValidator:
                                      message="transport mode not in the sandbox (no flight number, "
                                              "self-driving or taxi)"))
             elif t.mode == "flight":
-                r = c.row(t.flight_id or "")
-                if r is not None and (r["origin"], r["dest"]) != (t.origin, t.dest):
+                r = c.row(t.flight_id or "", "flight")
+                if r is None:
+                    p.append(CheckResult(check="transport_route", status="unknown", slot=slot,
+                                         actual=t.flight_id, message="flight record unavailable"))
+                elif (r["origin"], r["dest"]) != (t.origin, t.dest):
                     p.append(CheckResult(check="transport_route", status="fail", slot=slot,
                                          actual=[r["origin"], r["dest"]], expected=[t.origin, t.dest],
                                          message="flight flies a different route"))
             else:
+                if t.flight_id is not None:
+                    p.append(CheckResult(check="transport_route", status="fail", slot=slot, actual=t.flight_id,
+                                         message="ground transportation references a flight ticket"))
                 leg = c.db.ground(t.origin, t.dest)
                 if leg is None or not leg.feasible:
                     c.missing.append(f"ground:{t.origin}->{t.dest}")
@@ -210,8 +220,10 @@ class ReferenceValidator:
             t = d.transportation
             if t is None or t.mode != "flight":
                 continue
-            r = c.row(t.flight_id or "")
-            if r is None or d.day > len(c.trip.dates):
+            r = c.row(t.flight_id or "", "flight")
+            if r is None or not 1 <= d.day <= len(c.trip.dates):
+                p.append(CheckResult(check="ext_flight_date", status="unknown", slot=f"day{d.day}.transportation",
+                                     actual=t.flight_id, message="flight record or travel date unavailable"))
                 continue
             n += 1
             if r["date"] != c.trip.dates[d.day - 1]:
@@ -232,22 +244,24 @@ class ReferenceValidator:
         p, n = [], 0
         for d in c.plan.days:
             cities = d.cities()
-            refs = [(f"day{d.day}.{m}", getattr(d, m)) for m in MEALS if getattr(d, m)]
-            refs += [(f"day{d.day}.attractions", a) for a in d.attractions]
-            for slot, i in refs:
-                r = c.row(i)
+            refs = [(f"day{d.day}.{m}", "restaurant", getattr(d, m)) for m in MEALS if getattr(d, m)]
+            refs += [(f"day{d.day}.attractions", "attraction", a) for a in d.attractions]
+            if d.accommodation:
+                refs.append((f"day{d.day}.accommodation", "accommodation", d.accommodation))
+            for slot, kind, i in refs:
+                r = c.row(i, kind)
                 if r is None:
+                    p.append(CheckResult(check="entity_city", status="unknown", slot=slot, actual=i,
+                                         message=f"{kind} record unavailable"))
                     continue
                 n += 1
-                if r["city"] not in cities:
+                if kind == "accommodation" and r["city"] != cities[-1]:
+                    p.append(CheckResult(check="entity_city", status="fail", slot=slot, actual=r["city"],
+                                         expected=cities[-1],
+                                         message="accommodation must be in the city where the day ends"))
+                elif r["city"] not in cities:
                     p.append(CheckResult(check="entity_city", status="fail", slot=slot, actual=r["city"],
                                          expected=cities))
-            if d.accommodation and (r := c.row(d.accommodation)) is not None:
-                n += 1
-                if r["city"] != cities[-1]:
-                    p.append(CheckResult(check="entity_city", status="fail", slot=f"day{d.day}.accommodation",
-                                         actual=r["city"], expected=cities[-1],
-                                         message="accommodation must be in the city where the day ends"))
         return _family("entity_city", p, n, "located entities")
 
     def _unique(self, c: _Ctx) -> list[CheckResult]:
@@ -257,13 +271,21 @@ class ReferenceValidator:
         for d in c.plan.days:
             for m in MEALS:
                 v = getattr(d, m)
-                if v and v in seen_r:
+                if not v:
+                    continue
+                if c.row(v, "restaurant") is None:
+                    p.append(CheckResult(check="unique_restaurants", status="unknown", slot=f"day{d.day}.{m}",
+                                         actual=v, message="restaurant record unavailable"))
+                elif v in seen_r:
                     p.append(CheckResult(check="unique_restaurants", status="fail", slot=f"day{d.day}.{m}", actual=v,
                                          message=f"already used at {seen_r[v]}"))
-                elif v:
+                else:
                     seen_r[v] = f"day{d.day}.{m}"
             for a in d.attractions:
-                if a in seen_a:
+                if c.row(a, "attraction") is None:
+                    p.append(CheckResult(check="unique_attractions", status="unknown", slot=f"day{d.day}.attractions",
+                                         actual=a, message="attraction record unavailable"))
+                elif a in seen_a:
                     p.append(CheckResult(check="unique_attractions", status="fail", slot=f"day{d.day}.attractions",
                                          actual=a, message=f"already visited at {seen_a[a]}"))
                 else:
@@ -281,8 +303,11 @@ class ReferenceValidator:
             elif d.accommodation:
                 runs.append([d.accommodation, f"day{d.day}.accommodation", 1])
         for aid, slot, nights in runs:
-            r = c.row(aid)
-            if r is not None and nights < r["min_nights"]:
+            r = c.row(aid, "accommodation")
+            if r is None:
+                p.append(CheckResult(check="min_nights", status="unknown", slot=slot, actual=aid,
+                                     message="accommodation record unavailable"))
+            elif nights < r["min_nights"]:
                 p.append(CheckResult(check="min_nights", status="fail", slot=slot, actual=nights,
                                      expected=r["min_nights"]))
         return _family("min_nights", p, len(runs), "stays")
@@ -294,10 +319,10 @@ class ReferenceValidator:
         for d in c.plan.days:
             t = d.transportation
             if t is not None:
-                if t.mode == "unknown":
+                if t.mode == "unknown" or (t.mode != "flight" and t.flight_id is not None):
                     missing.append(f"day{d.day}.transportation")  # cannot be priced
                 elif t.mode == "flight":
-                    r = c.row(t.flight_id or "")
+                    r = c.row(t.flight_id or "", "flight")
                     if r is None:
                         missing.append(f"day{d.day}.transportation")
                     else:
@@ -312,13 +337,13 @@ class ReferenceValidator:
             for m in MEALS:
                 v = getattr(d, m)
                 if v:
-                    r = c.row(v)
+                    r = c.row(v, "restaurant")
                     if r is None:
                         missing.append(f"day{d.day}.{m}")
                     else:
                         total += TravelDB.meal_cost(r, people)
             if d.accommodation:
-                r = c.row(d.accommodation)
+                r = c.row(d.accommodation, "accommodation")
                 if r is None:
                     missing.append(f"day{d.day}.accommodation")
                 else:
@@ -343,7 +368,13 @@ class ReferenceValidator:
         for con in c.spec.active(type_, hard=True):
             p, n = [], 0
             for d in c.plan.days:
-                if not d.accommodation or (r := c.row(d.accommodation)) is None:
+                if not d.accommodation:
+                    continue
+                r = c.row(d.accommodation, "accommodation")
+                if r is None:
+                    p.append(CheckResult(check=name, status="unknown", constraint_id=con.id,
+                                         slot=f"day{d.day}.accommodation", actual=d.accommodation,
+                                         message="accommodation record unavailable"))
                     continue
                 n += 1
                 if not ok(con.value, r):
@@ -364,13 +395,23 @@ class ReferenceValidator:
         out = []
         for con in c.spec.active("cuisine", hard=True):
             covered: set[str] = set()
+            unresolved = []
             for d in c.plan.days:
                 for m in MEALS:
                     v = getattr(d, m)
-                    r = c.row(v) if v else None
-                    if r is not None and r["city"] != c.trip.org:  # official: meals at the origin don't count
+                    if not v:
+                        continue
+                    r = c.row(v, "restaurant")
+                    if r is None:
+                        unresolved.append(f"day{d.day}.{m}")
+                    elif r["city"] != c.trip.org:  # official: meals at the origin don't count
                         covered |= rules.cuisines_matched(con.value, r["cuisines"])
             missing = [x for x in con.value if x not in covered]
+            if missing and unresolved:
+                out.append(CheckResult(check="cuisine", status="unknown", constraint_id=con.id,
+                                       actual=sorted(covered), expected=con.value,
+                                       message=f"unresolved restaurant records at {unresolved}"))
+                continue
             out.append(CheckResult(check="cuisine", status="fail" if missing else "pass", constraint_id=con.id,
                                    actual=sorted(covered), expected=con.value,
                                    message=f"missing: {missing}" if missing else ""))

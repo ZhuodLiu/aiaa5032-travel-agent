@@ -41,3 +41,26 @@ def test_classification_retains_scopes_and_false_proofs():
     assert tally["infeasible_detected_scoped_only"] == tally["false_global_claims_on_feasible"] == 1
     assert tally["infeasible_erroneous_releases"] == tally["feasible_valid_releases"] == 1
     assert classify("infeasible", false_proof, no_plan, False)["response_class"] == "proof_claim_wrong_request"
+
+
+def test_proof_checks_database_ids_even_if_pool_labels_claim_exhaustion(mini_db, spec):
+    from scripts.d_unsat_controls import proof_evidence
+
+    db = mini_db
+    t = spec.trip
+    expected = {
+        "flight:out": db.flights(t.org, t.dest, t.dates[0]),
+        "flight:back": db.flights(t.dest, t.org, t.dates[-1]),
+        f"restaurant:{t.dest}": db.restaurants(t.dest),
+        f"attraction:{t.dest}": db.attractions(t.dest),
+        f"accommodation:{t.dest}": [r for r in db.accommodations(t.dest) if r["min_nights"] <= 2],
+    }
+    pools = {k: SimpleNamespace(ids=[row["id"] for row in rows], exhausted=True) for k, rows in expected.items()}
+    candidates = SimpleNamespace(task_id=spec.task_id, constraint_version=spec.constraint_version, pools=pools)
+    state = {"candidates": candidates,
+             "solve": SimpleNamespace(status="infeasible", scope=SimpleNamespace(level=0, frozen_slots=[]))}
+    h = SimpleNamespace(db=db, c=SimpleNamespace(capabilities=SimpleNamespace(exact=True)))
+    session = SimpleNamespace(state=lambda: state)
+    assert proof_evidence(h, session, spec)["proof_supported"]
+    pools["flight:out"].ids.pop()
+    assert not proof_evidence(h, session, spec)["proof_supported"]
