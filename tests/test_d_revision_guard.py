@@ -114,6 +114,7 @@ def shown_itinerary():
     ("我不喜欢第二日早餐，请换掉它。", None),
     ("我很喜欢这家酒店，请保留它。", None),
     ("I loved our hotel. Please keep it.", None),
+    ("I enjoyed this hotel, please keep it.", None),
     ("My lunch on day 1 and the dinner on day 2, please change it.", "unresolved_item"),
     ("I dislike day 1 and day 2 breakfast, please replace it.", "unresolved_item"),
     ("I dislike breakfasts in hotels, please replace it.", "unresolved_item"),

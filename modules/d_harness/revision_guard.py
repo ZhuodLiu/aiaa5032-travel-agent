@@ -29,11 +29,10 @@ _ITEM = re.compile(r"\b(?:hotel|accommodation|breakfast|lunch|dinner|flight|attr
 # Recognize a specific item from the displayed itinerary, such as "the lunch on day 2".
 # Full-clause matching keeps a generic preference, hypothetical or negated reference out.
 _REFERENCE_PHRASE = re.compile(
-    r"(?:(?:i|we) (?:really )?(?:liked?|loved?|disliked?|hated?|enjoyed?|"
+    r"(?:(?:i|we) (?:really )?(?:liked?|loved?|disliked?|hated?|enjoy(?:ed)?|"
     r"(?:don't|didn't|do not|did not) (?:like|enjoy)) )?"
-    r"(?:the |this |that |my |our )?(?:item (?:on |of )?(?:the )?day|day(?:'s)? item)"
-    r"|(?:(?:i|we) (?:really )?(?:liked?|loved?|disliked?|hated?|(?:don't|didn't) like) )?"
-    r"(?:the |this |that |my |our )item"
+    r"(?:(?:the |this |that |my |our )?(?:item (?:on |of )?(?:the )?day|day(?:'s)? item)"
+    r"|(?:the |this |that |my |our )item)"
     r"|(?:我(?:们)?(?:很|不太|不)?(?:喜欢|满意)|我(?:们)?讨厌)?(?:day的?item|这家item|那家item|原来(?:的)?item)"
 )
 _REF_DAY = re.compile(
