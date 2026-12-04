@@ -26,6 +26,25 @@ _DEICTIC = re.compile(
     r"|(?:请|麻烦)?(?:保留|留下|换掉|更换|替换|删除)(?:它|它们|这个|那个|这一项|那一项)"
 )
 _ITEM = re.compile(r"\b(?:hotel|accommodation|breakfast|lunch|dinner|flight|attraction)s?\b|酒店|住宿|早餐|午餐|晚餐|航班|景点")
+# Recognize a specific item from the displayed itinerary, such as "the lunch on day 2".
+# Full-clause matching keeps a generic preference, hypothetical or negated reference out.
+_REFERENCE_PHRASE = re.compile(
+    r"(?:(?:i|we) (?:really )?(?:liked?|loved?|disliked?|hated?|enjoyed?|"
+    r"(?:don't|didn't|do not|did not) (?:like|enjoy)) )?"
+    r"(?:the |this |that |my |our )?(?:item (?:on |of )?(?:the )?day|day(?:'s)? item)"
+    r"|(?:(?:i|we) (?:really )?(?:liked?|loved?|disliked?|hated?|(?:don't|didn't) like) )?"
+    r"(?:the |this |that |my |our )item"
+    r"|(?:我(?:们)?(?:很|不太|不)?(?:喜欢|满意)|我(?:们)?讨厌)?(?:day的?item|这家item|那家item|原来(?:的)?item)"
+)
+_REF_DAY = re.compile(
+    r"\bday\s*(\d+)\b|\b(first|second|third|fourth|fifth|\d+(?:st|nd|rd|th))[- ]day\b"
+    r"|第\s*([一二三四五六七八九十\d]+)\s*[天日]"
+)
+_REF_FIELD = {
+    "hotel": "accommodation", "酒店": "accommodation", "住宿": "accommodation",
+    "早餐": "breakfast", "午餐": "lunch", "晚餐": "dinner",
+    "flight": "transportation", "航班": "transportation", "attraction": "attractions", "景点": "attractions",
+}
 _AMENITY = re.compile(
     r"(?:\b(?:hotel|room|accommodation|lodging)\s+(?:with|has|offers|includes|must (?:have|offer))"
     r"|\b(?:must have|must include|we need|i need|we require))\s+(?:a |an )?"
@@ -104,6 +123,29 @@ def _matches_day(clause: str, slot: str) -> bool:
                                  for ref in references)
 
 
+def _same_turn_reference(prefix: list[str], plan: Plan) -> bool | None:
+    """None means no item was mentioned here, so the previous-turn check still applies."""
+    context = " ".join(prefix)
+    mentions = _ITEM.findall(context)
+    if not mentions:
+        return None
+    days = _REF_DAY.findall(context)
+    if len(mentions) != 1 or len(days) > 1:
+        return False
+    phrase = _REF_DAY.sub("day", _ITEM.sub("item", prefix[-1]))
+    if not _REFERENCE_PHRASE.fullmatch(phrase):
+        return False
+    field = _REF_FIELD.get(mentions[0], mentions[0])
+    if not days:
+        return field == "accommodation" and len({d.accommodation for d in plan.days if d.accommodation}) == 1
+    raw = next(part for part in days[0] if part)
+    day = _ORDINAL.get(raw, re.sub(r"(st|nd|rd|th)$", "", raw))
+    value = plan.slots().get(f"day{day}.{field}")
+    if field == "transportation":
+        return bool(value and value.get("flight_id"))
+    return len(value) == 1 if isinstance(value, list) else bool(value)
+
+
 def _permits_unlock(clauses: list[str], slot: str) -> bool:
     field = slot.split(".")[1]
     return any(_RELEASE.search(c) and not _DENY_RELEASE.search(c) and _matches_day(c, slot)
@@ -177,7 +219,8 @@ def revision_guard(
         return "missing_clarification_detail", previous.ambiguities[0]
     confirming_unlock = (yes and len(previous.ambiguities) == 1
                          and bool(re.search(r"should i release (?:that|the|this|the accommodation) lock|要解除.*锁定", last_question)))
-    for clause in clauses:
+    replace_referenced_hotel = False
+    for i, clause in enumerate(clauses):
         if _VAGUE_COST.fullmatch(clause) and not any(
             re.fullmatch(r"(?:say |maybe |by |to |例如|比如|降到|减去|减少|改为|降至)*"
                          r"(?:[$￥]\s*)?[\d,.]+\s*(?:dollars?|percent|%|美元|美金)?", part)
@@ -187,15 +230,21 @@ def revision_guard(
                 "What total budget should I use, or by what amount or percentage should I change it?"
             )
             return "unspecified_budget", q
-        if _DEICTIC.fullmatch(clause):
+        sentences = re.split(r"\.\s+", clause)
+        if _DEICTIC.fullmatch(sentences[-1]):
             # An initial itinerary request can name many requirements but never
             # refers to a previously shown item. Later revisions may establish one.
             focus = last_question or (latest.casefold() if previous.turn > 0 else "")
-            if plan is None or len(set(_ITEM.findall(focus))) != 1:
+            prefix = [*clauses[:i], *sentences[:-1]]
+            local = _same_turn_reference(prefix, plan) if plan else None
+            resolved = local if local is not None else len(set(_ITEM.findall(focus))) == 1
+            if plan is None or not resolved:
                 q = "你指的是哪一天的哪一项，例如第二天的早餐或酒店？" if chinese else (
                     "Which itinerary item do you mean? Please name the item and its day, such as day two's breakfast."
                 )
                 return "unresolved_item", q
+            if local and _HOTEL.search(prefix[-1]) and not re.search(r"\bkeep\b|保留|留下", sentences[-1]):
+                replace_referenced_hotel = True
         amenity = _AMENITY.search(clause)
         if amenity and not re.search(
             r"\b(?:no longer|don't (?:want|need|require|care)|do not (?:want|need|require|care)|"
@@ -223,9 +272,9 @@ def revision_guard(
         hotel_slots = {s for s, value in plan.slots().items() if s.endswith(".accommodation") and value}
         if hotel_slots and hotel_slots <= old_locks.keys() and not any(
             _permits_unlock(text_clauses, slot) for slot in hotel_slots
-        ) and any(
+        ) and (replace_referenced_hotel or any(
             _REPLACE_HOTEL.search(c) and not _KEEP_HOTEL.search(c) for c in clauses
-        ):
+        )):
             q = ("之前确认要保留酒店。这次要解除住宿锁定并更换酒店吗？" if chinese else
                  "You previously asked to keep the hotel. Should I release the accommodation lock and replace it?")
             return "locked_replacement", q

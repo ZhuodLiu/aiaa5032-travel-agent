@@ -97,3 +97,42 @@ def test_modifying_a_cap_does_not_authorize_dropping_it():
     assert check("Set the budget to $150.", prev, state(requirement("budget", 150))) is None
     assert check("Remove the budget cap.", prev, state()) is None
     assert check("The hotel is $150.", prev, state(requirement("budget", 150))) == "unconfirmed_constraint_change"
+
+
+@pytest.fixture
+def shown_itinerary():
+    return Plan(task_id="example", plan_version=1, days=[
+        DayPlan(day=1, current_city="B", accommodation="h", lunch="restaurant_0"),
+        DayPlan(day=2, current_city="B", accommodation="h", breakfast="restaurant_1", dinner="restaurant_2",
+                attractions=["attraction_1", "attraction_2"]),
+    ])
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("I didn't enjoy the lunch on day 1, please swap it.", None),
+    ("We loved the dinner on day 2, please keep it.", None),
+    ("我不喜欢第二日早餐，请换掉它。", None),
+    ("我很喜欢这家酒店，请保留它。", None),
+    ("I loved our hotel. Please keep it.", None),
+    ("My lunch on day 1 and the dinner on day 2, please change it.", "unresolved_item"),
+    ("I dislike day 1 and day 2 breakfast, please replace it.", "unresolved_item"),
+    ("I dislike breakfasts in hotels, please replace it.", "unresolved_item"),
+    ("I'm not referring to the lunch on day 1, please swap it.", "unresolved_item"),
+    ("The lunch on day 1 is optional. Please replace it.", "unresolved_item"),
+    ("The breakfast on day 1, please replace it.", "unresolved_item"),
+    ("The attraction on day 2, please replace it.", "unresolved_item"),
+    ("第二天的早餐和晚餐，请换掉它。", "unresolved_item"),
+])
+def test_current_message_must_identify_one_shown_item(text, expected, shown_itinerary):
+    # An older, unambiguous discussion cannot rescue a contradictory current reference.
+    older = [{"role": "user", "text": "Please replace the hotel."}]
+    assert check(text, state(), state(), shown_itinerary, older) == expected
+
+
+def test_hotel_reference_respects_multiple_stays_and_user_locks(shown_itinerary):
+    text = "I disliked this hotel, please replace it."
+    locks = [requirement("lock", {"slot": f"day{i}.accommodation", "value": "h"}) for i in (1, 2)]
+    prev = state(*locks)
+    assert check(text, prev, prev, shown_itinerary) == "locked_replacement"
+    shown_itinerary.days[1].accommodation = "another-hotel"
+    assert check(text, state(), state(), shown_itinerary) == "unresolved_item"
