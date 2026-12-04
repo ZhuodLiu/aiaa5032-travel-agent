@@ -35,6 +35,20 @@ PYTHONPATH=. python scripts/run_d_suite.py --out runs/d-revision-check --variant
 PYTHONPATH=. python scripts/summarize_d_suite.py --suite runs/d-revision-check --out runs/d-revision-paired --variants rules guarded --samples 5000 --seed 42
 ```
 
+### 12 月 5 日的 D 开关实验
+
+40 个三日行程，每个重复 3 次。三组各有 120 段对话。关闭组与初版同批运行，最终版稍后在同一 GPU 上运行，并与同一个关闭组配对。A、B、C、验证器和标注评分都保持一致。三组合计 1,080 轮，逐轮本地重算全部一致。[结构化实验结果](results/20261205-d_revision_guard.json)
+
+| 指标 | 关闭检查 | 初版 | 最终版 |
+|---|---:|---:|---:|
+| 修改正确（240 次） | 156 | 166 | 186 |
+| 整段三轮全对（120 段） | 57 | 72 | 84 |
+| 该追问时追问（42 次） | 6 | 39 | 42 |
+| 该给行程时给出合格方案（198 次） | 150 | 127 | 144 |
+| 该给行程时误问（198 次） | 15 | 38 | 21 |
+
+最终版的修改正确率从 65.0% 升到 77.5%，差值为 +12.5 个百分点，按基础行程重采样的 95% 配对区间为 +3.75 至 +21.25。另取 16 条独立编写并封存的新措辞，让两种策略看同一份真实 A 提案，只比较追问或执行。8 条应追问的请求中，两组均只识别 1 条。8 条应执行的请求中，关闭组放行 7 条，最终版放行 6 条。这项检查在课程任务上的收益尚未推广到这批新措辞。私有工作台中的「开启 D 修改前核对」默认关闭，适合在两个新会话中分别试验。
+
 ### 原九组对照与离线自进化
 
 安装项目和 `eval` 依赖，照仓库 README 准备 TravelPlanner 官方源码、数据库、validation.jsonl。正式实验的上游版本为 `e52c87f4ac348a3410c46dc3553c519db5ec5e23`。在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL=qwen3-8b`，服务应提供兼容 OpenAI 的 Qwen3-8B 接口并支持关闭思考。实测数据、软件、模型文件的指纹另见结果包的 environment 目录。
