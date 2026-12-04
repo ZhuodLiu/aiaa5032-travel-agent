@@ -236,9 +236,9 @@ def _op_budget(w: _Work, op: dict[str, Any]) -> None:
 def _op_add(w: _Work, op: dict[str, Any]) -> None:
     type_, value, hard = op["type"], op["value"], op.get("hard", True)
     old = w.spec.active(type_)
-    if type_ == "room_type":
+    if type_ in {"room_type", "lodging_budget", "same_accommodation"}:
         if any(c.value == value and c.hard == hard for c in old):
-            w.notes.append(f"room_type already {value!r}")
+            w.notes.append(f"{type_} already {value!r}")
             return
         w.new(type_, value, op, hard=hard, replaces=old)
     elif type_ in vocab.MULTI_VALUED:

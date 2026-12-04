@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 
 from contracts.schemas import Constraint, ConstraintUpdate, Plan, RequestSpec
+from modules.a_constraints.rule_parser import detect_room_type
 
 # Only whole requests/clauses that ask for a cheaper trip without specifying
 # a target. "Find a cheaper hotel" has an identifiable item and is left to A.
@@ -157,6 +158,86 @@ def _clear_all(clauses: list[str]) -> bool:
     return any(_CLEAR_ALL.search(c) and not _DENY_RELEASE.search(c) for c in clauses)
 
 
+_ROOM_WORDS_ZH = re.compile(r"非合住房(?:间)?|不合住房(?:间)?|独立房(?:间)?|整套(?:公寓|住房|房源)|合住房(?:间)?|合住")
+_ROOM_VALUES_ZH = {"非": "not shared room", "不": "not shared room", "独": "private room",
+                   "整": "entire room", "合": "shared room"}
+_ANY_ROOM = re.compile(
+    r"(?:(?:i(?: am|'m)|we(?: are|'re)) (?:fine|ok(?:ay)?) with )?"
+    r"(?:any (?:room type|(?:type|kind) of room)|all room types)(?: (?:is|are|will be) (?:fine|ok(?:ay)?|acceptable))?(?: now)?"
+    r"|(?:the )?room type (?:no longer matters|does(?: not|n't) matter(?: (?:to (?:me|us)|anymore|any longer))*)"
+    r"|(?:(?:i|we) (?:do not|don't|no longer) (?:care about|mind) (?:the )?room type)(?: anymore)?"
+    r"|(?:(?:i|we) have )?no (?:room[- ]type preference|preference (?:on|about|for) (?:the )?room type)"
+    r"|(?:取消|撤销)(?:之前的|原有的)?房型(?:要求|限制)|房型(?:不限|不再限制|无所谓)|(?:任何|什么)房型都(?:可以|行)"
+)
+_SET_ROOM = re.compile(
+    r"(?:(?:please |now |let's )*(?:(?:book|choose|reserve|select|(?:switch|change)(?: (?:the|my|our) room type)? to|require|use)"
+    r"|(?:i|we) (?:now )?(?:want|need|require|would like)(?: to (?:book|stay in))?) (?:only )?(?:(?:a|an|the) )?ROOM"
+    r"|ROOM (?:only|is required|is mandatory)|only ROOM)"
+    r"(?: only)?(?: (?:now|instead|please))?"
+    r"|(?:请|现在|我们|我)*(?:改为|改成|换成|要|只要|只住|预订|安排)(?:一间|一套)?ROOM(?:即可)?"
+)
+_DROP_ROOM = re.compile(
+    r"(?:(?:i|we) (?:no longer|don't|do not) (?:require|need) (?:a |an |the )?ROOM(?: anymore)?"
+    r"|(?:remove|drop|withdraw|cancel) (?:the |our |my )?ROOM (?:requirement|restriction))"
+    r"|(?:不再要求|不再需要|取消|撤销)ROOM(?:的?(?:要求|限制))?"
+)
+_ACCEPT_ROOM = re.compile(
+    r"(?:a |an )?ROOM (?:is|are|would be) (?:also )?(?:fine|ok(?:ay)?|acceptable|allowed)(?: (?:now|too|again))?"
+    r"|(?:(?:i|we) (?:can accept|(?:do not|don't|no longer) mind)|(?:i(?: am|'m)|we(?: are|'re)) (?:fine|ok(?:ay)?) with)"
+    r" (?:a |an )?ROOM(?: (?:now|too|anymore))?"
+    r"|ROOM(?:现在)?(?:也)?(?:可以|行|能接受)(?:了)?|(?:现在)?(?:也)?(?:可以|能接受)ROOM(?:了)?"
+)
+
+
+def explicit_room_change(clause: str, previous_value: str) -> tuple[str, str | None] | None:
+    """Recognize a complete assertion about the single-valued hard room-type filter."""
+    clause = clause.strip(" .!?。！？").casefold().replace("’", "'")
+    if _ANY_ROOM.fullmatch(clause):
+        return "withdraw", None
+    room = detect_room_type(clause)
+    if room:
+        value, span = room
+    elif sharing := re.search(r"\bsharing (?:a )?rooms?\b", clause):
+        value, span = "shared room", sharing.group()
+    elif found := _ROOM_WORDS_ZH.search(clause):
+        span = found.group()
+        value = _ROOM_VALUES_ZH[span[0]]
+    else:
+        return None
+    # Match the surrounding instruction, not just the room noun; a conditional,
+    # negated or unrelated mention does not authorize deleting the old condition.
+    frame = clause.replace(span, "ROOM", 1)
+    if _SET_ROOM.fullmatch(frame):
+        return "set", value
+    if previous_value == value and _DROP_ROOM.fullmatch(frame):
+        return "withdraw", None
+    if previous_value == "not shared room" and value == "shared room" and _ACCEPT_ROOM.fullmatch(frame):
+        # The old filter excludes exactly this one database category. Admitting
+        # it as an option removes the filter; it does not make sharing mandatory.
+        return "withdraw", None
+    return None
+
+
+def _room_change_matches(old: Constraint, current: RequestSpec, clauses: list[str]) -> bool:
+    """Check both intent and scope before dropping a trip-wide hard room filter."""
+    qualifier = r"(?:only )?(?:on |for )?(?:the )?(?:first|second|third|last|one|single|[\d]+(?:st|nd|rd|th)?) (?:night|day)s?"
+    if any(re.search(r"\b(?:if|unless)\b|如果|除非", c) or
+           re.fullmatch(qualifier + r"(?: only)?|(?:仅|只限|仅限)?第[一二三\d]+[天晚夜]", c) for c in clauses):
+        return False
+    requested = []
+    for clause in clauses:
+        intent = explicit_room_change(clause, old.value)
+        if intent is not None:
+            requested.append(intent)
+        elif detect_room_type(clause) or _ROOM_WORDS_ZH.search(clause) or re.search(r"room[- ]types?|房型", clause):
+            # An unresolved qualification or competing room instruction invalidates
+            # a seemingly clear withdrawal elsewhere in the same message.
+            return False
+    rooms = current.active("room_type", hard=True)
+    proposed = ("set", rooms[-1].value) if rooms else ("withdraw", None)
+    return set(requested) == {proposed} or (bool(rooms) and requested == [("withdraw", None), proposed])
+
+
 def _allows_loss(old: Constraint, current: RequestSpec, clauses: list[str]) -> bool:
     """Look for evidence about the particular hard value that would disappear."""
     if old.type == "budget":
@@ -200,6 +281,8 @@ def revision_guard(
     update: ConstraintUpdate,
     plan: Plan | None,
     history: list[dict[str, str]] | None = None,
+    *,
+    precise: bool = False,
 ) -> tuple[str, str] | None:
     """Return a stable reason and a question if D cannot safely proceed."""
     if previous is None or not previous.trip.dest or update.spec.ambiguities:
@@ -281,7 +364,13 @@ def revision_guard(
     for old in previous.active(hard=True):
         if old.type not in {"budget", *_GROUP} or _retained(old, update.spec) or _clear_all(clauses):
             continue
-        if _allows_loss(old, update.spec, clauses):
+        if precise and old.type == "room_type":
+            # The canonical type in a proposal can differ from the user's words.
+            # A proposed withdrawal must match an explicit relaxation, and a
+            # replacement must match the requested replacement value.
+            if _room_change_matches(old, update.spec, clauses):
+                continue
+        elif _allows_loss(old, update.spec, clauses):
             continue
         q = (f"之前确认的要求是 {old.type} = {old.value}。请重新说明这次要做的修改，以及这项要求应保留、替换为什么值或撤销。" if chinese else
              f"Your confirmed requirement was {old.type} = {old.value}. Please restate your requested changes and say whether to keep, replace or remove this requirement.")

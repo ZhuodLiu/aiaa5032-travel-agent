@@ -19,7 +19,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SCHEMA_VERSION = "0.1.0"
 
@@ -54,6 +54,8 @@ class Capabilities(Base):
 # --------------------------------------------------------------------------- A
 ConstraintType = Literal[
     "budget",  # value: int dollars (total trip budget, <=)
+    "lodging_budget",  # total accommodation cost for all people and nights, in USD
+    "same_accommodation",  # all nights must use the same lodging entity
     "transportation",  # value: "no flight" | "no self-driving"
     "house_rule",  # value: "smoking" | "parties" | "children under 10" | "visitors" | "pets"
     "room_type",  # value: "shared room" | "not shared room" | "private room" | "entire room"
@@ -75,6 +77,15 @@ class Constraint(Base):
     turn: int = 0  # turn in which it was introduced
     status: ConstraintStatus = "active"
     extras: dict[str, Any] = Field(default_factory=dict)
+
+
+    @model_validator(mode="after")
+    def validate_lodging_value(self):
+        if self.type == "lodging_budget" and (type(self.value) is not int or self.value < 0):
+            raise ValueError("lodging_budget must be a nonnegative integer in USD")
+        if self.type == "same_accommodation" and self.value is not True:
+            raise ValueError("same_accommodation requires true")
+        return self
 
 
 class TripFrame(Base):
@@ -110,6 +121,9 @@ class RequestSpec(Base):
     def budget(self) -> int | None:
         b = self.active("budget", hard=True)
         return int(b[-1].value) if b else None
+
+    def lodging_budget(self) -> int | None:
+        return min((c.value for c in self.active("lodging_budget", hard=True)), default=None)
 
     def locks(self) -> dict[str, Any]:
         """slot -> locked slot value (same shape as Plan.slot_value)."""

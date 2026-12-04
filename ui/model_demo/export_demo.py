@@ -155,6 +155,10 @@ def constraint_detail(c, db, updated):
     if kind == "budget":
         old = extras.get("previous") if updated else None
         return f"预算从 {usd(old)} 改为 {usd(value)}" if old is not None else f"预算上限 {usd(value)}"
+    if kind == "lodging_budget":
+        return f"全程住宿费用上限 {usd(value)}"
+    if kind == "same_accommodation":
+        return "全程住在同一家住宿"
     if kind == "lock" and isinstance(value, dict):
         slot = slot_label(value["slot"])
         target = value.get("value")
@@ -219,6 +223,8 @@ def event_summary(event, db=None, progress=None):
     elif kind == "revision_guard":
         if d["reason"] == "a_requested_clarification":
             detail = "A 已提出澄清问题，D 暂停执行。" + " ".join(d["questions"])
+        elif d["reason"] == "explicit_revision_recovered":
+            detail = "D 从本轮原话核实了修改内容，保留其余已确认的要求，继续求解。"
         elif d["action"] == "clarify":
             detail = "D 保留原条件与已展示的行程，等待确认。" + " ".join(d["questions"])
         else:

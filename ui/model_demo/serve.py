@@ -238,7 +238,7 @@ class Demo:
 
         config = load_config("full_e2e")
         if entry.revision_guard:
-            config.setdefault("features", {})["revision_guard"] = True
+            config.setdefault("features", {}).update(revision_guard=True, precise_revisions=True)
         llm = None
         if entry.engine == "model":
             try:

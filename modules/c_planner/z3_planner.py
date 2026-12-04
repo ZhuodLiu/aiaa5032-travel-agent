@@ -31,6 +31,8 @@ from contracts.schemas import (
 MEALS = ("breakfast", "lunch", "dinner")
 SUPPORTED = {
     "budget",
+    "lodging_budget",
+    "same_accommodation",
     "transportation",
     "house_rule",
     "room_type",
@@ -253,6 +255,19 @@ class Z3Planner:
             row = self._row(accommodation_id)
             if row is not None and len(slots) < row["min_nights"]:
                 dirty |= set(slots)
+
+        lodging_cap = spec.lodging_budget()
+        if lodging_cap is not None or spec.active("same_accommodation", hard=True):
+            slots = {f"day{day}.accommodation" for day in range(1, n)}
+            ids = [plan.slot_value(slot) for slot in sorted(slots)]
+            rows = [self._row(entity_id) for entity_id in ids]
+            if (spec.active("same_accommodation", hard=True) and len(set(ids)) != 1) or (
+                lodging_cap is not None and (
+                    any(row is None for row in rows)
+                    or sum(TravelDB.stay_cost(row, trip.people_number) for row in rows if row) > lodging_cap
+                )
+            ):
+                dirty |= slots
 
         required_cuisines = {
             cuisine for constraint in spec.active("cuisine") for cuisine in constraint.value
@@ -555,6 +570,7 @@ class _Formulation:
             if slot.endswith(".accommodation") and isinstance(value, str) and self._accommodation_ok(value):
                 options.append(value)
         self._acc_options = list(dict.fromkeys(options))
+        first_lodging_term = len(self.cost_terms)
 
         for day in range(1, self.n):
             slot = f"day{day}.accommodation"
@@ -573,6 +589,10 @@ class _Formulation:
                 self.preference_terms.append(If(variable == i, rating, 0))
 
         nights = [self._acc_vars[f"day{day}.accommodation"] for day in range(1, self.n)]
+        if (lodging_cap := self.spec.lodging_budget()) is not None:
+            self.optimize.add(Sum(self.cost_terms[first_lodging_term:]) <= lodging_cap)
+        if self.spec.active("same_accommodation", hard=True):
+            self.optimize.add([night == nights[0] for night in nights[1:]])
         for start in range(len(nights)):
             for i, entity_id in enumerate(self._acc_options):
                 row = self._row(entity_id)

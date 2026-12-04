@@ -49,6 +49,8 @@ from contracts.schemas import (
     TurnResult,
     ValidationReport,
 )
+from modules.d_harness.explicit_revision import recover_explicit_revision
+from modules.d_harness.lodging_revision import recover_lodging_revision
 from modules.d_harness.policy import DEFAULT_FEATURES, initial_scope_level
 from modules.d_harness.revision_guard import revision_guard
 
@@ -252,10 +254,44 @@ class Session:
         previous, proposal = s["spec"], s["pending_update"]
         assert previous is not None and proposal is not None
         request = self._request_for_a(s)
-        issue = revision_guard(request, previous, proposal, s.get("accepted_plan"), s["history"][:-1])
-        change = {"pending_update": None, "pending_hotel_request": None, "spec": proposal.spec, "delta": proposal.delta}
+        plan, history = s.get("accepted_plan"), s["history"][:-1]
+        precise = self.h.features.get("precise_revisions", False)
+        issue = revision_guard(request, previous, proposal, plan, history, precise=precise)
+        original_version = proposal.spec.constraint_version
         action = s.get("action")
         reason = "a_requested_clarification" if action else "accepted"
+        trace_detail = {}
+        if precise:
+            # Lodging revisions can be silently mis-scoped by A even when A is
+            # ready to proceed. Other replays address an existing question.
+            replay = recover_lodging_revision(request, previous, proposal, plan)
+            if replay is None and (issue or action):
+                replay = recover_explicit_revision(request, previous, proposal, plan)
+            if replay is not None and not replay.spec.ambiguities and not revision_guard(
+                request, previous, replay, plan, history, precise=True
+            ):
+                trace_detail = {"original_reason": issue[0] if issue else reason,
+                                "replayed_ops": replay.extras.get("ops", []),
+                                "recovery": replay.extras.get("recovery")}
+                proposal, action, issue = replay, None, None
+                reason = "explicit_revision_recovered"
+            elif not issue and not action:
+                # Only the scoped interpreter above can alter a confirmed
+                # lodging obligation independently of the total trip budget.
+                for rule in previous.active(hard=True):
+                    if rule.type in {"lodging_budget", "same_accommodation"} and not any(
+                        current.value == rule.value for current in proposal.spec.active(rule.type, hard=True)
+                    ):
+                        question = ("请确认是否要修改之前的住宿要求。" if re.search(r"[\u3400-\u9fff]", request)
+                                    else "Should I change the previously confirmed lodging requirement?")
+                        issue = ("unconfirmed_lodging_change", question)
+                        break
+        change = {"pending_update": None, "pending_hotel_request": None,
+                  "spec": proposal.spec, "delta": proposal.delta, "action": action}
+        if precise and action and not issue and previous.trip.dest:
+            # Clarification is a question, not a partial commit.
+            change.update(spec=previous.model_copy(update={"turn": s["turn"], "ambiguities": action.params["questions"]}),
+                          delta=ConstraintDelta())
         if issue:
             reason, question = issue
             questions = [question]
@@ -273,8 +309,8 @@ class Session:
         self.tracer.event("revision_guard", turn=s["turn"], reason=reason,
                           action="clarify" if action else "proceed",
                           questions=action.params["questions"] if action else [],
-                          proposed_version=proposal.spec.constraint_version,
-                          committed_version=change["spec"].constraint_version)
+                          proposed_version=original_version, committed_version=change["spec"].constraint_version,
+                          **trace_detail)
         return change
 
     def _retrieve(self, s: HarnessState) -> dict[str, Any]:

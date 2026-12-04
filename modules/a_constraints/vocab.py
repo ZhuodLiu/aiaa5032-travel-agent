@@ -137,6 +137,10 @@ def normalize_value(type_: str, value: Any) -> Any:
         return cuisines(value)
     if type_ == "preference":
         return value if isinstance(value, dict) and value else None
+    if type_ == "lodging_budget":
+        return value if type(value) is int and value >= 0 else None
+    if type_ == "same_accommodation":
+        return True if value is True else None
     if type_ == "budget":
         try:
             n = int(round(float(str(value).replace(",", "").replace("$", ""))))

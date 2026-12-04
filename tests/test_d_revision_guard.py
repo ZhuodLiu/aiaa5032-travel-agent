@@ -23,9 +23,10 @@ def state(*constraints):
                        turn=1, constraint_version=2, constraints=list(constraints))
 
 
-def check(text, previous, current, plan=None, history=None):
+def check(text, previous, current, plan=None, history=None, *, precise=False):
     before, after = previous.model_dump(), current.model_dump()
-    result = revision_guard(text, previous, ConstraintUpdate(spec=current, delta=ConstraintDelta()), plan, history)
+    result = revision_guard(text, previous, ConstraintUpdate(spec=current, delta=ConstraintDelta()), plan, history,
+                            precise=precise)
     assert previous.model_dump() == before and current.model_dump() == after
     return result[0] if result else None
 
@@ -97,6 +98,50 @@ def test_modifying_a_cap_does_not_authorize_dropping_it():
     assert check("Set the budget to $150.", prev, state(requirement("budget", 150))) is None
     assert check("Remove the budget cap.", prev, state()) is None
     assert check("The hotel is $150.", prev, state(requirement("budget", 150))) == "unconfirmed_constraint_change"
+
+
+@pytest.mark.parametrize("message,before,after,allowed", [
+    ("Shared rooms are fine now, and you can change the hotel.", "not shared room", None, True),
+    ("Shared rooms are fine now.", "not shared room", "shared room", False),
+    ("Shared rooms are fine now.", "entire room", None, False),
+    ("I no longer need a private room.", "private room", None, True),
+    ("I no longer need a private room.", "private room", "shared room", False),
+    ("The room type no longer matters.", "entire room", None, True),
+    ("Any type of room is fine.", "private room", None, True),
+    ("Book a whole apartment instead.", "private room", "entire room", True),
+    ("Book a whole apartment instead.", "private room", None, False),
+    ("Do not book a whole apartment.", "private room", "entire room", False),
+    ("Switch to a private room.", "shared room", "private room", True),
+    ("Switch to a private room.", "shared room", "not shared room", False),
+    ("Only on the first night, a private room would be fine.", "entire room", "private room", False),
+    ("Shared rooms would be fine if the hotel is downtown.", "not shared room", None, False),
+    ("Private rooms only, please.", "not shared room", "private room", True),
+    ("房型不限。", "private room", None, True),
+    ("合住房间也可以了。", "not shared room", None, True),
+    ("请换成整套公寓。", "private room", "entire room", True),
+    ("If it is near the station, book a whole apartment.", "private room", "entire room", False),
+    ("Only on the first night, switch to a whole home.", "private room", "entire room", False),
+    ("I don't mind sharing a room now.", "not shared room", None, True),
+    ("I don't mind sharing a room now.", "not shared room", "shared room", False),
+    ("I no longer need a private room; book a whole apartment.", "private room", "entire room", True),
+    ("Any room type is fine, except I still need a private room.", "entire room", None, False),
+    ("不要换成整套公寓。", "private room", "entire room", False),
+])
+def test_room_release_matches_requested_new_state(message, before, after, allowed):
+    old = state(requirement("room_type", before))
+    new = state(requirement("room_type", after)) if after else state()
+    assert check(message, old, new, precise=True) == (None if allowed else "unconfirmed_constraint_change")
+
+
+def test_explicit_room_release_does_not_authorize_other_hard_constraint_loss():
+    old = state(requirement("room_type", "not shared room"), requirement("house_rule", "pets"))
+    assert check("Shared rooms are fine now.", old, state(), precise=True) == "unconfirmed_constraint_change"
+
+
+def test_frozen_rule_remains_available_as_a_comparison():
+    old = state(requirement("room_type", "not shared room"))
+    assert check("Shared rooms are fine now.", old, state()) == "unconfirmed_constraint_change"
+    assert check("Shared rooms are fine now.", old, state(), precise=True) is None
 
 
 @pytest.fixture

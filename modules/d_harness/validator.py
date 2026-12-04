@@ -23,7 +23,7 @@ from contracts.registry import register
 from contracts.schemas import CheckResult, Plan, RequestSpec, ValidationReport
 
 MEALS = ("breakfast", "lunch", "dinner")
-SUPPORTED = {"budget", "transportation", "house_rule", "room_type", "cuisine", "lock", "exclude_entity"}
+SUPPORTED = {"lodging_budget", "same_accommodation", "budget", "transportation", "house_rule", "room_type", "cuisine", "lock", "exclude_entity"}
 SLOT_KIND = {"breakfast": "restaurant", "lunch": "restaurant", "dinner": "restaurant",
              "attractions": "attraction", "accommodation": "accommodation"}
 
@@ -80,7 +80,7 @@ class ReferenceValidator:
             self._days, self._route, self._destination, self._complete, self._entity_exists,
             self._transport_route, self._flight_date, self._transport_conflict, self._entity_city,
             self._unique, self._min_nights, self._budget, self._room_type, self._house_rule, self._cuisine,
-            self._transportation, self._locks, self._excluded, self._unsupported,
+            self._transportation, self._locks, self._excluded, self._lodging_requirements, self._unsupported,
         ]
         for step in steps:
             checks += step(ctx)
@@ -102,6 +102,30 @@ class ReferenceValidator:
         )
 
     # ---------------------------------------------------- structural checks
+    def _lodging_requirements(self, c: _Ctx) -> list[CheckResult]:
+        constraints = [rule for rule in c.spec.active(hard=True)
+                       if rule.type in {"lodging_budget", "same_accommodation"}]
+        if not constraints:
+            return []
+        by_day = {day.day: day.accommodation for day in c.plan.days}
+        ids = [by_day.get(n) for n in range(1, c.trip.days)]
+        rows = [c.row(entity_id, "accommodation") if entity_id else None for entity_id in ids]
+        checks = []
+        for rule in constraints:
+            if not rows or any(row is None for row in rows):
+                checks.append(CheckResult(check=rule.type, constraint_id=rule.id, status="unknown",
+                                          expected=rule.value, message="a required night lacks a verified lodging record"))
+                continue
+            if rule.type == "lodging_budget":
+                actual = sum(c.db.stay_cost(row, c.trip.people_number) for row in rows if row is not None)
+                ok = actual <= rule.value
+            else:
+                actual = ids
+                ok = len(set(ids)) == 1
+            checks.append(CheckResult(check=rule.type, constraint_id=rule.id, actual=actual,
+                                      expected=rule.value, status="pass" if ok else "fail"))
+        return checks
+
     def _days(self, c: _Ctx) -> list[CheckResult]:
         nums = [d.day for d in c.plan.days]
         ok = nums == list(range(1, c.trip.days + 1))

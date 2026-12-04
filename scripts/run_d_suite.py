@@ -13,7 +13,7 @@ import yaml
 from common.config import load_config
 
 ROOT = Path(__file__).resolve().parents[1]
-VARIANTS = ("rules", "guarded", "fixed", "global", "b2", "llm", "hybrid", "candidate", "direct", "feedback")
+VARIANTS = ("rules", "guarded", "guarded_precise", "fixed", "global", "b2", "llm", "hybrid", "candidate", "direct", "feedback")
 
 
 def suite_config(variant: str, suffix: str | None = None) -> dict:
@@ -39,8 +39,10 @@ def suite_config(variant: str, suffix: str | None = None) -> dict:
             if suffix is None or not suffix.strip():
                 raise ValueError("The candidate requires a frozen nonempty prompt suffix.")
             cfg["params"]["policy"]["prompt_suffix"] = suffix.strip()
-    elif variant == "guarded":
+    elif variant in {"guarded", "guarded_precise"}:
         cfg["features"]["revision_guard"] = True
+        if variant == "guarded_precise":
+            cfg["features"]["precise_revisions"] = True
     elif variant != "rules":
         raise ValueError(f"Unknown comparison {variant!r}")
     return cfg
