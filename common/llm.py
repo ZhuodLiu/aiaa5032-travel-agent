@@ -19,7 +19,9 @@ import json
 import os
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import SimpleNamespace
@@ -120,7 +122,29 @@ class LLMClient:
         self.max_retries = max_retries
         self.cache_salt = ""  # set per repeat so repeated runs do not replay the same cached answers
         self.stats = LLMStats()
+        self._meters: ContextVar[tuple[LLMStats, ...]] = ContextVar("llm_usage_meters", default=())
         self._client = None
+
+    @contextmanager
+    def measure_usage(self) -> Iterator[LLMStats]:
+        """Count requests made in this execution context, even when sessions share this client."""
+        usage = LLMStats()
+        token = self._meters.set((*self._meters.get(), usage))
+        try:
+            yield usage
+        finally:
+            self._meters.reset(token)
+
+    def _record_usage(self, *, cached: bool = False, prompt_tokens: int = 0,
+                      completion_tokens: int = 0, latency_s: float = 0.0) -> None:
+        cost = (prompt_tokens * self.price[0] + completion_tokens * self.price[1]) / 1e6
+        for stats in (self.stats, *self._meters.get()):
+            stats.calls += 1
+            stats.cached += int(cached)
+            stats.prompt_tokens += prompt_tokens
+            stats.completion_tokens += completion_tokens
+            stats.cost_usd += cost
+            stats.latency_s += latency_s
 
     @classmethod
     def from_config(cls, cfg: dict[str, Any] | None) -> LLMClient:
@@ -155,8 +179,7 @@ class LLMClient:
         key = self._cache_key(params)
         cached = self._cache_get(key)
         if cached is not None:
-            self.stats.calls += 1
-            self.stats.cached += 1
+            self._record_usage(cached=True)
             return LLMResponse(cached=True, model=self.model, latency_s=0.0, **cached)
 
         t0 = time.time()
@@ -167,11 +190,7 @@ class LLMClient:
         ct = int(getattr(usage, "completion_tokens", 0) or 0)
         text = strip_think(raw.choices[0].message.content or "")
 
-        self.stats.calls += 1
-        self.stats.prompt_tokens += pt
-        self.stats.completion_tokens += ct
-        self.stats.cost_usd += (pt * self.price[0] + ct * self.price[1]) / 1e6
-        self.stats.latency_s += latency
+        self._record_usage(prompt_tokens=pt, completion_tokens=ct, latency_s=latency)
 
         payload = {"text": text, "prompt_tokens": pt, "completion_tokens": ct}
         self._cache_put(key, payload | {"tag": tag})

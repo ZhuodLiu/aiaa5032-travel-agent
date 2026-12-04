@@ -17,6 +17,8 @@ from __future__ import annotations
 
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -178,13 +180,25 @@ class Session:
         return "expand" if a == "call_b_expand" else "finish"
 
     # -------------------------------------------------------------- nodes
+    @contextmanager
+    def _measure_node(self, budget: BudgetState, started: float) -> Iterator[None]:
+        """Charge one node to its own turn or replay branch."""
+        with self.h.llm.measure_usage() as usage:
+            yield
+        budget.llm_calls += usage.calls
+        budget.llm_tokens += usage.prompt_tokens + usage.completion_tokens
+        budget.llm_cost_usd += usage.cost_usd
+        budget.elapsed_s = round(time.time() - started, 3)
+
     def _parse(self, s: HarnessState) -> dict[str, Any]:
+        started = time.time()
         turn = s.get("turn", -1) + 1
         budget = BudgetState(**self.h.cfg.get("budget", {}))
         accepted = s.get("accepted_plan")
         ctx = TaskContext(task_id=self.task_id, turn=turn, history=list(s.get("history", [])), plan=accepted,
                           meta={**self.meta, **(s.get("turn_meta") or {})})
-        upd = self.h.a.update(s["user_message"], s.get("spec"), ctx)
+        with self._measure_node(budget, started):
+            upd = self.h.a.update(s["user_message"], s.get("spec"), ctx)
         budget.tool_calls += 1
         self.tracer.event("parse", turn=turn, user_message=s["user_message"], spec=upd.spec, delta=upd.delta)
         action = None
@@ -192,7 +206,7 @@ class Session:
             action = NextAction(action="clarify", reason="the request is ambiguous",
                                 params={"questions": upd.spec.ambiguities})
         return {
-            "turn": turn, "turn_started": time.time(), "spec": upd.spec, "delta": upd.delta, "budget": budget,
+            "turn": turn, "turn_started": started, "spec": upd.spec, "delta": upd.delta, "budget": budget,
             "solve": None, "validation": None, "plan": None, "broad_done": False, "action": action, "result": None,
             "decisions": [],
             "scope_level": initial_scope_level(accepted is not None, self.h.features),
@@ -204,17 +218,26 @@ class Session:
         assert spec is not None and delta is not None
         touched = set(delta.added + delta.removed + delta.modified)
         if cand is not None and not any(c.type in FILTER_TYPES for c in spec.constraints if c.id in touched):
-            if self.h.features.get("revalidate_candidates") and cand.constraint_version != spec.constraint_version:
+            # An exhausted set may support a database-wide infeasibility claim.
+            # Refresh its coverage even for configurations that otherwise reuse candidates.
+            certify_coverage = self.h.c.capabilities.exact and bool(cand.pools) and all(
+                pool.exhausted for pool in cand.pools.values()
+            )
+            if cand.constraint_version != spec.constraint_version and (
+                self.h.features.get("revalidate_candidates") or certify_coverage
+            ):
                 b = s["budget"].model_copy()
                 b.tool_calls += 1
-                cand = self.h.b.expand(spec, cand, [])
+                with self._measure_node(b, s["turn_started"]):
+                    cand = self.h.b.expand(spec, cand, [])
                 self.tracer.event("retrieve", reused=True, revalidated=True, candidates=cand)
                 return {"candidates": cand, "budget": b}
             self.tracer.event("retrieve", reused=True, candidate_version=cand.candidate_version)
             return {}
         b = s["budget"].model_copy()
         b.tool_calls += 1
-        cand = self.h.b.retrieve(spec, self.h.k)
+        with self._measure_node(b, s["turn_started"]):
+            cand = self.h.b.retrieve(spec, self.h.k)
         self.tracer.event("retrieve", reused=False, candidates=cand)
         return {"candidates": cand, "budget": b}
 
@@ -229,29 +252,36 @@ class Session:
         b.tool_calls += 1
         if params.get("base") == "current":  # validation-driven repair
             b.repair_rounds += 1
-        sr = self.h.c.solve(s["spec"], s["candidates"], base, scope, b.solver_time_limit_s)
+        with self._measure_node(b, s["turn_started"]):
+            sr = self.h.c.solve(s["spec"], s["candidates"], base, scope, b.solver_time_limit_s)
         self.tracer.event("solve", scope=scope, base_plan_version=base.plan_version if base else None,
                           status=sr.status, total_cost=sr.total_cost, changed_slots=sr.changed_slots,
                           conflict=sr.conflict, message=sr.message, solver_time_ms=sr.solver_time_ms, plan=sr.plan)
         return {"solve": sr, "plan": sr.plan, "validation": None, "scope_level": level, "budget": b}
 
     def _validate(self, s: HarnessState) -> dict[str, Any]:
-        vr = self.h.d.validate(s["spec"], s["plan"], s.get("accepted_plan"))
+        b = s["budget"].model_copy()
+        with self._measure_node(b, s["turn_started"]):
+            vr = self.h.d.validate(s["spec"], s["plan"], s.get("accepted_plan"))
         self.tracer.event("validate", plan_version=vr.plan_version, verdict=vr.verdict,
                           recomputed_cost=vr.recomputed_cost, violated_slots=vr.violated_slots,
                           problems=[c for c in vr.checks if c.status != "pass"])
-        return {"validation": vr}
+        return {"validation": vr, "budget": b}
 
-    def _decide(self, s: HarnessState) -> dict[str, Any]:
-        b = s["budget"].model_copy()
-        b.elapsed_s = round(time.time() - s["turn_started"], 3)
-        view = {
-            "budget": b, "spec": s.get("spec"), "candidates": s.get("candidates"), "solve": s.get("solve"),
+    def decision_view(self, s: HarnessState, budget: BudgetState) -> dict[str, Any]:
+        return {
+            "budget": budget, "spec": s.get("spec"), "candidates": s.get("candidates"), "solve": s.get("solve"),
             "validation": s.get("validation"), "scope_level": s.get("scope_level", 0),
             "has_prev": s.get("accepted_plan") is not None, "broad_done": s.get("broad_done", False),
             "planner_exact": self.h.c.capabilities.exact,
         }
-        action = self._guard(self.h.policy.decide(view), b, s)
+
+    def _decide(self, s: HarnessState) -> dict[str, Any]:
+        b = s["budget"].model_copy()
+        b.elapsed_s = round(time.time() - s["turn_started"], 3)
+        with self._measure_node(b, s["turn_started"]):
+            proposal = self.h.policy.decide(self.decision_view(s, b))
+        action = self._guard(proposal, b, s)
         self.tracer.event("decide", action=action, budget=b)
         decision = {"action": action.action, **action.params.get("policy", {})}
         if "guard" in action.params:
@@ -282,7 +312,8 @@ class Session:
         b.tool_calls += 1
         b.expansions += 1
         before = len(s["candidates"].expansions)  # type: ignore[union-attr]
-        cand = self.h.b.expand(s["spec"], s["candidates"], targets)
+        with self._measure_node(b, s["turn_started"]):
+            cand = self.h.b.expand(s["spec"], s["candidates"], targets)
         pages = cand.expansions[before:]
         added: dict[str, list[str]] = {}
         for page in pages:
@@ -300,8 +331,6 @@ class Session:
         assert a is not None
         b = s["budget"].model_copy()
         b.elapsed_s = round(time.time() - s["turn_started"], 3)
-        st = self.h.llm.stats
-        b.llm_calls, b.llm_tokens, b.llm_cost_usd = st.calls, st.prompt_tokens + st.completion_tokens, st.cost_usd
         accepted = s.get("accepted_plan")
         decisions = s.get("decisions", [])
         policy_stats = {
@@ -327,8 +356,9 @@ class Session:
                              extras={"released_unverified": vr.verdict != "pass", "policy": policy_stats})
             accepted = plan
         elif a.action == "clarify":
-            res = TurnResult(outcome="clarify", questions=a.params.get("questions", []),
-                             message="I need a clarification before planning.", **common,
+            questions = a.params.get("questions", [])
+            res = TurnResult(outcome="clarify", questions=questions,
+                             message=" ".join(questions) or "I need a clarification before planning.", **common,
                              extras={"policy": policy_stats})
         else:
             extras = {k: v for k, v in a.params.items() if k in ("kind", "proved", "conflict", "scope_level",

@@ -143,18 +143,30 @@ def scoped_failure(s: dict[str, Any]) -> NextAction:
         return failure("solver_error", f"solver error: {sr.message}")
     cand: CandidateSet = s["candidates"]
     level = s.get("scope_level", 0)
-    relevant = sr.conflict.pool_keys if sr.conflict and sr.conflict.pool_keys else list(cand.pools)
-    covered = all(cand.pools[k].exhausted for k in relevant if k in cand.pools)
-    proved = bool(s.get("planner_exact")) and level in (0, 3) and covered
+    spec = s.get("spec")
+    # C's conflict keys guide retrieval. They are not a certificate that every
+    # other pool is irrelevant to feasibility.
+    required = set(cand.pools)
+    if sr.conflict is not None:
+        required.update(sr.conflict.pool_keys)
+    if spec is not None:
+        required.update({"flight:out", "flight:back", f"restaurant:{spec.trip.dest}",
+                         f"attraction:{spec.trip.dest}", f"accommodation:{spec.trip.dest}"})
+    missing = sorted(required.difference(cand.pools))
+    incomplete = sorted(key for key, pool in cand.pools.items()
+                        if not pool.exhausted or pool.total_matching != len(set(pool.ids)))
+    current = spec is not None and (cand.task_id, cand.constraint_version) == (spec.task_id, spec.constraint_version)
+    covered = current and bool(required) and not missing and not incomplete
+    unrestricted = sr.scope.level == level and level in (0, 3) and not sr.scope.frozen_slots
+    proved = bool(s.get("planner_exact")) and unrestricted and covered
     scope = "all unlocked slots" if level in (0, 3) else f"level-{level} repair scope"
     if proved:
-        reason = f"no feasible plan exists in the database for this request ({sr.message})"
+        reason = f"no feasible plan exists in the database under the encoded constraints ({sr.message})"
     elif covered:
-        reason = (f"no plan found although every relevant candidate pool was searched ({sr.message}); "
-                  "the planner is heuristic, so this is not a proof of infeasibility")
+        reason = f"no plan found in the exhausted pools with the current planner and repair scope ({sr.message})"
     else:
         reason = (f"no feasible plan within the retrieved candidates and {scope} ({sr.message}); "
-                  f"pools not searched exhaustively: {open_pools(s)}")
+                  f"candidate coverage: incomplete={incomplete}, missing={missing}, current={current}")
     return failure("infeasible", reason, proved=proved, scope_level=level,
                    conflict=sr.conflict.model_dump() if sr.conflict else None)
 
@@ -265,11 +277,12 @@ class LLMPolicy:
     capabilities = Capabilities(name="llm", uses_llm=True)
 
     def __init__(self, llm: LLMClient, features: dict[str, bool] | None = None, expansion_k: int = 10,
-                 max_tokens: int = 300, **_: Any):
+                 max_tokens: int = 300, prompt_suffix: str = "", **_: Any):
         self.llm = llm
         self.features = {**DEFAULT_FEATURES, **(features or {})}
         self.expansion_k = expansion_k
         self.max_tokens = max_tokens
+        self.system_prompt = POLICY_SYSTEM + ("\n\n" + prompt_suffix if prompt_suffix else "")
 
     def decide(self, s: dict[str, Any]) -> NextAction:
         legal = legal_actions(s, self.features)
@@ -282,7 +295,7 @@ class LLMPolicy:
                 '{"action": "<one action name>", "pools": ["<pool key>", ...] (only for call_b_expand), '
                 '"reason": "<one sentence>"}')
         try:
-            resp = self.llm.chat([{"role": "system", "content": POLICY_SYSTEM}, {"role": "user", "content": user}],
+            resp = self.llm.chat([{"role": "system", "content": self.system_prompt}, {"role": "user", "content": user}],
                                  json_mode=True, max_tokens=self.max_tokens, tag="policy")
             choice = resp.json()
             name = str(choice.get("action", "")).strip()
