@@ -211,11 +211,16 @@ def _run(args, cfg, tasks, scenarios, rows, db, path, split_path):
 
 
 def _repeat_process(cfg, tasks, scenarios, rows, repeat, checkpoints, args, run_id):
-    from common.official import official_check
+    try:
+        from common.official import official_check
 
-    harness = Harness(cfg, trace_dir=ROOT / "runs" / "traces" / run_id, run_id=f"repeat-{repeat}")
-    return _run_repeat(harness, tasks, scenarios, rows, repeat, checkpoints, args,
-                       official_check if args.official or args.gold_score else None)
+        harness = Harness(cfg, trace_dir=ROOT / "runs" / "traces" / run_id, run_id=f"repeat-{repeat}")
+        return _run_repeat(harness, tasks, scenarios, rows, repeat, checkpoints, args,
+                           official_check if args.official or args.gold_score else None)
+    except Exception as exc:
+        # SDK errors may carry private request details and unpicklable constructors.
+        name = f"{type(exc).__module__}.{type(exc).__qualname__}"
+        raise RuntimeError(f"repeat {repeat} failed: {name}") from None
 
 
 def _run_repeat(harness, tasks, scenarios, rows, repeat, checkpoints, args, official_check):
