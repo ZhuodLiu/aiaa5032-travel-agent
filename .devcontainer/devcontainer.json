@@ -1,0 +1,15 @@
+{
+  "name": "TripTrace travel planner",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "forwardPorts": [8765],
+  "portsAttributes": {
+    "8765": {
+      "label": "TripTrace travel planner",
+      "onAutoForward": "openPreview",
+      "protocol": "http"
+    }
+  },
+  "postCreateCommand": ["bash", ".devcontainer/setup.sh"],
+  "postStartCommand": [".venv/bin/python", ".devcontainer/start.py"],
+  "waitFor": "postStartCommand"
+}

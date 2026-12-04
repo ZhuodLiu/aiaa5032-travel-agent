@@ -10,6 +10,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .cache/
+.travel-demo-data/
 
 # upstream repos are cloned by scripts/setup_third_party.sh, not committed
 third_party/

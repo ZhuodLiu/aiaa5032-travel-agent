@@ -77,6 +77,25 @@ def test_offline_static_and_no_implicit_model_endpoint(data, tmp_path):
         assert request(port, "/serve.py")[0] == 404
 
 
+def test_private_codespace_origin_and_course_fixture(data, monkeypatch):
+    monkeypatch.setenv("CODESPACES", "true")
+    monkeypatch.setenv("CODESPACE_NAME", "triptrace-example")
+    monkeypatch.setenv("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    (data / "sample-data.json").write_text(json.dumps({"kind": "course_sample"}))
+    demo = Demo(data, env={})
+    with running(DemoServer(("127.0.0.1", 0), demo)) as port:
+        preview = f"triptrace-example-{port}.app.github.dev"
+        origin = f"https://{preview}"
+        for host in (preview, f"localhost:{port}", f"127.0.0.1:{port}"):
+            code, status = request(port, "/api/status", headers={"Host": host, "Origin": origin})
+            assert code == 200 and status["dataMode"] == "course_sample"
+        assert (
+            request(port, "/api/status", headers={"Host": preview, "Origin": "https://unrelated.example"})[0]
+            == 403
+        )
+        assert request(port, "/api/status", headers={"Host": "other-8765.app.github.dev"})[0] == 403
+
+
 def test_external_model_live_progress_then_same_session_and_failures(data):
     entered, release = threading.Event(), threading.Event()
     messages = []

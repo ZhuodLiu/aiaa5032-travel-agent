@@ -127,9 +127,14 @@ class Demo:
     def status(self):
         local = self.local_reason()
         reason = local or self.model_reason()
+        marker = self.data / "sample-data.json"
+        data_mode = "travelplanner"
+        if marker.is_file() and json.loads(marker.read_text(encoding="utf8")).get("kind") == "course_sample":
+            data_mode = "course_sample"
         return {
             "available": not reason,
             "localAvailable": not local,
+            "dataMode": data_mode,
             "model": self.model,
             "reason": reason or "模型服务已连接。",
             "localReason": local,
@@ -383,6 +388,25 @@ class DemoServer(ThreadingHTTPServer):
     def __init__(self, address, demo, assets=STATIC):
         self.demo, self.assets = demo, assets
         super().__init__(address, Handler)
+        self.local_hosts = {f"{host}:{self.server_port}" for host in ("127.0.0.1", "localhost")}
+        if self.server_port == 80:
+            self.local_hosts.update(("127.0.0.1", "localhost"))
+        self.preview_host = None
+        if os.environ.get("CODESPACES") == "true":
+            name = os.environ.get("CODESPACE_NAME", "")
+            domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "")
+            dns_label = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+            if re.fullmatch(dns_label, name) and re.fullmatch(rf"{dns_label}(?:\.{dns_label})+", domain):
+                self.preview_host = f"{name}-{self.server_port}.{domain}"
+
+    def allows(self, host, origin):
+        if self.preview_host and host in (self.preview_host, self.preview_host + ":443"):
+            return origin is None or origin == f"https://{self.preview_host}"
+        if host not in self.local_hosts:
+            return False
+        return origin in (None, f"http://{host}") or (
+            self.preview_host is not None and origin == f"https://{self.preview_host}"
+        )
 
     def service_actions(self):
         self.demo.prune()
@@ -402,13 +426,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def dispatch(self):
         try:
-            port = self.server.server_port
-            hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-            if port == 80:
-                hosts.update(("127.0.0.1", "localhost"))
             host = self.headers.get("Host", "").lower()
-            if host not in hosts or self.headers.get("Origin") not in (None, f"http://{host}"):
-                raise Problem(403, "仅接受本机同源访问。")
+            if not self.server.allows(host, self.headers.get("Origin")):
+                raise Problem(403, "仅接受工作台同源访问。")
             path = urlsplit(self.path).path
             demo = self.server.demo
             if self.command == "GET":
@@ -463,8 +483,11 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument(
+        "--data-dir", type=Path, default=Path(os.environ.get("TRIPTRACE_DATA_DIR", ROOT / "data"))
+    )
     args = parser.parse_args()
-    demo = Demo()
+    demo = Demo(args.data_dir)
     try:
         with DemoServer(("127.0.0.1", args.port), demo) as server:
             print(f"旅行规划演示 http://127.0.0.1:{server.server_port}", flush=True)

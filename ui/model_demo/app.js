@@ -178,6 +178,8 @@
     n.dataset.state = "offline";
     const eng = $("#engine"),
       model = eng.value === "model";
+    const sample = available.dataMode === "course_sample";
+    $("#data-source").textContent = sample ? "课程示例库 / Z3 求解器" : "TravelPlanner 数据库 / Z3 求解器";
     eng.disabled = !!live.sessionId || live.pending;
     if (replay) {
       n.textContent = "回放来自已保存的真实运行，切换轮次不会调用模型。";
@@ -193,12 +195,14 @@
     }
     if (model && available.available) {
       n.dataset.state = "ready";
-      n.textContent = (available.model || "Qwen3") + " 已连接 · 当前输入将调用模型";
+      n.textContent = (available.model || "Qwen3") + " 已连接 · " + (sample ? "使用课程示例库" : "当前输入将调用模型");
       return;
     }
     if (!model && available.localAvailable) {
       n.dataset.state = "ready";
-      n.textContent = "本地规则解析 · B、C、D 使用真实数据库与 Z3，本模式不调用大模型。";
+      n.textContent = sample
+        ? "本地规则解析 · 在线试玩使用三条路线的自编课程数据，B、C、D 实际检索、求解和验证。"
+        : "本地规则解析 · B、C、D 使用真实数据库与 Z3，本模式不调用大模型。";
       return;
     }
     n.textContent = model ? "模型未连接。" : "本地运行环境暂不可用。";
