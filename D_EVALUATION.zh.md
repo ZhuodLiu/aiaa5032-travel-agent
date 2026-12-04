@@ -9,6 +9,7 @@ D 接收 A 更新后的用户要求，让 B 根据要求找候选，交给 C 排
 | 用途 | 代码入口 | 可以观察的内容 |
 |---|---|---|
 | 执行一轮 | `modules/d_harness/harness.py` 中的 `Session.handle_turn` | A/B/C 的实际调用、验证、追问、返回以及当前分支的调用开销 |
+| 修改前核对 | `modules/d_harness/revision_guard.py` 和图节点 `revision_guard` | 用用户原话与上轮状态核对 A 的提案；保留原状态并追问，或放行给 B/C |
 | 选择动作 | `modules/d_harness/policy.py` | 规则、模型提议、带守卫的混合策略，共用动作与预算 |
 | 离线自改进 | `scripts/d_evolve_policy.py` | 保存决策状态、两条分叉、模型提出的提示改动、是否采用及理由 |
 | 独立评分 | `modules/d_harness/dynamic_scoring.py` | 正常业务输入与评分标注隔离。锁定和排除绑定到用户实际看到的上一份行程 |
@@ -20,6 +21,21 @@ D 接收 A 更新后的用户要求，让 B 根据要求找候选，交给 C 排
 轨迹设计参考 SWE-agent 对逐步决策的记录，实际分叉用 LangGraph 的检查点接口。独立评分借鉴 Inspect 的 solver/scorer 分工；模型读开发轨迹、提出一个提示候选，再由另一组任务选择，借鉴 DSPy GEPA 的反思机制。本实现每个条件只提出一个候选，模型权重始终冻结。[SWE-agent trajectories](https://swe-agent.com/latest/usage/trajectories/) · [LangGraph time travel](https://docs.langchain.com/oss/python/langgraph/use-time-travel) · [Inspect scorers](https://inspect.aisi.org.uk/scorers.html) · [DSPy GEPA](https://github.com/stanfordnlp/dspy/blob/main/dspy/teleprompt/gepa/gepa.py)
 
 ## 运行
+
+### D 在哪一步决定追问
+
+A 每轮输出一份候选约束状态。D 的可选检查位于 A 之后、B 检索之前，只读取当前请求、已确认的约束、已展示行程和对话历史。它检查具体的风险，例如用户只说“把预算再降一点”，A 却给出了具体金额；或者用户只改预算，A 的提案却撤掉了上轮已经锁定的酒店。命中时，D 保留原条件和上一份行程，把问题写入对话历史，等用户补充。它使用确定性规则，未额外调用模型。
+
+原始 A 提案记录在 `parse` 事件中。D 的 `revision_guard` 事件记录判断理由、拟提交和实际提交的约束版本，以及向用户展示的问题。若 A 已经提出问题，D 沿用 A 的问题，轨迹注明 `a_requested_clarification`。修改前检查只在后续轮次执行。对于含糊请求，目前覆盖部分中英文表达，具体触发范围见规则与测试。
+
+在同一版本上比较开关，可以运行以下命令。两个配置均使用真实增量 A、相同的 B、Z3、验证器与规则策略。独立标注只供评分使用。
+
+```sh
+PYTHONPATH=. python scripts/run_d_suite.py --out runs/d-revision-check --variants rules guarded --repeats 3 --workers 2 --repeat-workers 3 --resume
+PYTHONPATH=. python scripts/summarize_d_suite.py --suite runs/d-revision-check --out runs/d-revision-paired --variants rules guarded --samples 5000 --seed 42
+```
+
+### 原九组对照与离线自进化
 
 安装项目和 `eval` 依赖，照仓库 README 准备 TravelPlanner 官方源码、数据库、validation.jsonl。正式实验的上游版本为 `e52c87f4ac348a3410c46dc3553c519db5ec5e23`。在环境中设置 `LLM_BASE_URL`、`LLM_API_KEY` 和 `LLM_MODEL=qwen3-8b`，服务应提供兼容 OpenAI 的 Qwen3-8B 接口并支持关闭思考。实测数据、软件、模型文件的指纹另见结果包的 environment 目录。
 

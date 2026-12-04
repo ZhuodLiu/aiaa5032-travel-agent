@@ -319,6 +319,17 @@ select.clean {
   font-size: 0.85rem;
   font-weight: 580;
 }
+.guard-control {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin-top: 12px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.guard-control input {
+  accent-color: var(--teal);
+}
 .composer form {
   border: 1px solid #c9d6ce;
   border-radius: 12px;

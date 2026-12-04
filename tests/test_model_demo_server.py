@@ -236,3 +236,20 @@ def test_local_clarification_is_real_graph_outcome_and_can_resume(data):
             },
         )
         assert code == 200 and follow["turn"]["outcome"] == "success"
+
+
+def test_revision_guard_is_optional_and_fixed_per_conversation(data):
+    body = {"text": "从Alpha到Beta，2022年3月1日至3月3日，2人，预算1000美元。", "engine": "local_rules"}
+    with running(DemoServer(("127.0.0.1", 0), Demo(data, {}))) as port:
+        assert request(port, "/api/status")[1]["supportsRevisionGuard"] is True
+        for invalid in ("true", 1, None):
+            assert request(port, "/api/jobs", {**body, "revisionGuard": invalid})[0] == 400
+        for enabled in (False, True):
+            code, first = request(port, "/api/start", {**body, **({"revisionGuard": True} if enabled else {})})
+            assert code == 200 and first["turn"]["outcome"] == "success"
+            follow = {"sessionId": first["sessionId"], "text": "Keep the hotel."}
+            assert request(port, "/api/jobs", {**follow, "revisionGuard": not enabled})[0] == 409
+            code, response = request(port, "/api/turn", follow)
+            assert code == 200 and response["turn"]["outcome"] == "success"
+            nodes = {e["node"] for e in response["turn"]["events"]}
+            assert ("revision_guard" in nodes) == enabled

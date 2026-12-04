@@ -182,6 +182,8 @@
     const sample = available.dataMode === "course_sample";
     $("#data-source").textContent = sample ? "课程示例库 / Z3 求解器" : "TravelPlanner 数据库 / Z3 求解器";
     eng.disabled = !!live.sessionId || live.pending;
+    $(".guard-control").hidden = !!replay || fileMode || available.supportsRevisionGuard !== true;
+    $("#revision-guard").disabled = !!live.sessionId || live.pending;
     if (replay) {
       n.textContent = "回放来自已保存的真实运行，切换轮次不会调用模型。";
       return;
@@ -315,7 +317,8 @@
   $("#new-chat").onclick = () => {
     if (replay) {
       replay = null;
-    } else if (!live.pending)
+    } else if (!live.pending) {
+      $("#revision-guard").checked = false;
       Object.assign(live, {
         sessionId: null,
         engine: null,
@@ -326,6 +329,7 @@
         phase: "idle",
         plans: [],
       });
+    }
     stopPlayback();
     dayIndex = 0;
     focused = null;
@@ -631,6 +635,9 @@
           text,
           engine,
           ...(live.sessionId ? { sessionId: live.sessionId } : {}),
+          ...(!live.sessionId && available.supportsRevisionGuard && $("#revision-guard").checked
+            ? { revisionGuard: true }
+            : {}),
         }),
       });
       live.sessionId = response.sessionId;

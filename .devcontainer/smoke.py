@@ -21,6 +21,7 @@ def call(path, body=None):
 def main():
     status = call("/api/status")
     assert status["dataMode"] == "course_sample" and status["localAvailable"]
+    assert status["supportsRevisionGuard"]
     result = call(
         "/api/start",
         {
@@ -37,7 +38,19 @@ def main():
     assert last["changed"] == ["day2.breakfast"]
     assert [day["hotel"] for day in first["days"]] == [day["hotel"] for day in last["days"]]
     assert {event["module"] for event in last["events"]} == {"A", "B", "C", "D"}
-    print("Passed three live turns with the private forwarded URL and verified all four modules.")
+    assert not any(event["node"] == "revision_guard" for event in last["events"])
+
+    guarded = call("/api/start", {"text": first["request"], "engine": "local_rules", "revisionGuard": True})
+    guarded_session = guarded["sessionId"]
+    call("/api/turn", {"sessionId": guarded_session, "text": "Keep the hotel."})
+    held = call("/api/turn", {"sessionId": guarded_session, "text": "Do not unlock the hotel, but reduce the budget by $100."})["turn"]
+    assert held["outcome"] == "clarify" and held["budget"] == first["budget"]
+    assert any(e["node"] == "revision_guard" and e["kind"] == "complete" and "D 保留" in e["detail"]
+               for e in held["events"])
+    assert not any(e["module"] in {"B", "C"} for e in held["events"])
+    corrected = call("/api/turn", {"sessionId": guarded_session, "text": "Keep the hotel. Set the budget to $1300."})["turn"]
+    assert corrected["outcome"] == "success" and corrected["budget"] == 1300
+    print("Private trial passed the default workflow and the opt-in D clarification and recovery.")
 
 
 if __name__ == "__main__":

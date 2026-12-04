@@ -44,6 +44,7 @@ class SessionEntry:
     engine: str
     task_id: str
     directory: tempfile.TemporaryDirectory
+    revision_guard: bool = False
     session: Any = None
     busy: bool = False
     touched: float = field(default_factory=time.monotonic)
@@ -135,6 +136,7 @@ class Demo:
             "available": not reason,
             "localAvailable": not local,
             "dataMode": data_mode,
+            "supportsRevisionGuard": True,
             "model": self.model,
             "reason": reason or "模型服务已连接。",
             "localReason": local,
@@ -169,7 +171,7 @@ class Demo:
                     del self.jobs[jid]
 
     def submit(self, body):
-        if not isinstance(body, dict) or set(body) - {"text", "taskId", "sessionId", "engine"}:
+        if not isinstance(body, dict) or set(body) - {"text", "taskId", "sessionId", "engine", "revisionGuard"}:
             raise Problem(400, "请求格式无效。")
         sid = body.get("sessionId")
         if "sessionId" in body and (not isinstance(sid, str) or not re.fullmatch(r"[a-f0-9]{32}", sid)):
@@ -192,6 +194,11 @@ class Demo:
                 raise Problem(400, "请选择可用的运行模式。")
             if entry and entry.engine != engine:
                 raise Problem(409, "切换运行模式需要开启新会话。")
+            guard = body.get("revisionGuard", entry.revision_guard if entry else False)
+            if not isinstance(guard, bool):
+                raise Problem(400, "修改前核对必须设置为开启或关闭。")
+            if entry and entry.revision_guard != guard:
+                raise Problem(409, "切换 D 修改前核对需要开启新会话。")
             if entry and entry.busy:
                 raise Problem(409, "上一轮还在运行。")
             reason = self.local_reason() or (self.model_reason(probe=False) if engine == "model" else "")
@@ -212,6 +219,7 @@ class Demo:
                     engine,
                     body.get("taskId", f"live-{sid}"),
                     tempfile.TemporaryDirectory(prefix="travel-demo-"),
+                    revision_guard=guard,
                 )
                 self.sessions[sid] = entry
             elif entry.session is not None and len(entry.session.results) >= 32:
@@ -229,6 +237,8 @@ class Demo:
         from modules.d_harness import Harness
 
         config = load_config("full_e2e")
+        if entry.revision_guard:
+            config.setdefault("features", {})["revision_guard"] = True
         llm = None
         if entry.engine == "model":
             try:
