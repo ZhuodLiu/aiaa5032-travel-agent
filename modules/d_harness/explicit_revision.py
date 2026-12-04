@@ -103,7 +103,7 @@ _TRANSPORT = {
 }
 
 
-def _slot(phrase: str, action: str, plan: Plan | None) -> dict | None:
+def _slot(phrase: str, action: str, plan: Plan | None, pronoun: str | None = None) -> dict | None:
     m = _SLOT.fullmatch(phrase)
     if not m or not plan:
         return None
@@ -116,6 +116,10 @@ def _slot(phrase: str, action: str, plan: Plan | None) -> dict | None:
     value = plan.slots().get(key)
     if not value or (raw == "attraction" and len(value) != 1):
         return None
+    if pronoun:
+        plural = pronoun.endswith(("them", "它们"))
+        if (plural and not isinstance(value, list)) or (not plural and isinstance(value, list) and len(value) > 1):
+            return None
     if action == "exclude":
         # A's exclusion is entity-wide. It cannot target just this occurrence
         # if the published itinerary shows the entity in another slot as well.
@@ -211,7 +215,7 @@ def recover_explicit_revision(
         if ref := _REFERENCE.fullmatch(part):
             if index + 1 == len(parts) or not (action := _PRONOUN.fullmatch(parts[index + 1])):
                 return None
-            op = _slot(ref["en"] or ref["zh"], "lock" if action["keep"] else "exclude", plan)
+            op = _slot(ref["en"] or ref["zh"], "lock" if action["keep"] else "exclude", plan, action[0])
             batch = [op] if op else None
             index += 1
         else:

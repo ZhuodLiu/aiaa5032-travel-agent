@@ -127,6 +127,8 @@ def test_releasing_locks_requires_explicit_permission(context):
         "Change the hotel and keep me in one property for all nights.",
         "Please replace lunch on day 3.",  # no meal at the named slot
         "Please replace the attraction on day 2.",  # multiple attractions, singular reference
+        "I don't like the attractions on day 2, please replace it.",
+        "I don't like the dinner on day 2, please replace them.",
         "Please drop the dinner on day 2.",  # removal is not replacement
         "Change lunch on day 1 or day 2.",
         "If possible: keep the hotel.",
@@ -211,3 +213,8 @@ def test_relative_budget_needs_an_existing_hard_total(context):
     p.constraints.pop(0)
     assert recover_explicit_revision("Reduce the budget by 20%.", p, a, plan) is None
     assert recover_explicit_revision("Set the total budget to $900.", p, a, plan).spec.budget() == 900
+
+
+def test_plural_pronoun_can_exclude_all_grounded_attractions(context):
+    update = recover_explicit_revision("I don't like the attractions on day 2, swap them.", *context)
+    assert update and update.spec.excluded() == {"t1", "t2"}
