@@ -1,0 +1,126 @@
+{
+  "study": "Module D pre-retrieval revision check with held-state rollback and clarification",
+  "model": "Qwen3-8B",
+  "n_unique_itineraries": 40,
+  "repeats": 3,
+  "rounds_per_dialogue": 3,
+  "evaluation_commits": {
+    "control_and_initial_guard": "9e50eebfeab5c675d3ac47c57ab47ba38e99efb1",
+    "final_guard": "64acbf21bcd34172ceb865e9e9c2cc288d7e8b85"
+  },
+  "design": "The final guard ran later against the same shared GPU and the same new control. Each arm has independent A calls and revisions use its own last published plan. 95% intervals are bootstrapped by itinerary (5000 draws). The previously used official split is distinct from the independently authored 16-item ask/proceed check.",
+  "arm_counts": {
+    "off": {
+      "dialogues": 120,
+      "turns": 360,
+      "initial_correct": 117,
+      "revisions": 240,
+      "revision_correct": 156,
+      "all_turns_correct": 57,
+      "expected_clarifications": 42,
+      "correct_clarifications": 6,
+      "requested_plans": 198,
+      "valid_revision_plans": 150,
+      "carried_predicate_recall": 0.9194915254237288,
+      "mean_tool_calls": 4.025,
+      "unwarranted_clarifications": 15
+    },
+    "initial": {
+      "dialogues": 120,
+      "turns": 360,
+      "initial_correct": 117,
+      "revisions": 240,
+      "revision_correct": 166,
+      "all_turns_correct": 72,
+      "expected_clarifications": 42,
+      "correct_clarifications": 39,
+      "requested_plans": 198,
+      "valid_revision_plans": 127,
+      "carried_predicate_recall": 0.963276836158192,
+      "mean_tool_calls": 3.411111111111111,
+      "unwarranted_clarifications": 38
+    },
+    "final": {
+      "dialogues": 120,
+      "turns": 360,
+      "initial_correct": 117,
+      "revisions": 240,
+      "revision_correct": 186,
+      "all_turns_correct": 84,
+      "expected_clarifications": 42,
+      "correct_clarifications": 42,
+      "requested_plans": 198,
+      "valid_revision_plans": 144,
+      "carried_predicate_recall": 0.9703389830508474,
+      "mean_tool_calls": 3.6416666666666666,
+      "unwarranted_clarifications": 21
+    }
+  },
+  "final_minus_control": {
+    "revision_correct_rate": {
+      "variant_value": 0.775,
+      "reference_value": 0.65,
+      "delta": 0.125,
+      "ci_low": 0.03750000000000009,
+      "ci_high": 0.21249999999999997
+    },
+    "all_turns_correct_rate": {
+      "variant_value": 0.7,
+      "reference_value": 0.475,
+      "delta": 0.22499999999999998,
+      "ci_low": 0.07499999999999996,
+      "ci_high": 0.39999999999999997
+    },
+    "expected_clarification_accuracy": {
+      "variant_value": 1.0,
+      "reference_value": 0.14285714285714285,
+      "delta": 0.8571428571428572,
+      "ci_low": 0.6428571428571428,
+      "ci_high": 1.0
+    },
+    "requested_plan_pass_rate": {
+      "variant_value": 0.7272727272727273,
+      "reference_value": 0.7575757575757576,
+      "delta": -0.030303030303030276,
+      "ci_low": -0.07692307692307687,
+      "ci_high": 0.0
+    },
+    "unwarranted_clarification_rate": {
+      "variant_value": 0.10606060606060606,
+      "reference_value": 0.07575757575757576,
+      "delta": 0.030303030303030304,
+      "ci_low": 0.0,
+      "ci_high": 0.07692307692307693
+    },
+    "carried_predicate_recall": {
+      "variant_value": 0.9703389830508474,
+      "reference_value": 0.9194915254237288,
+      "delta": 0.05084745762711862,
+      "ci_low": 0.02051020408163269,
+      "ci_high": 0.08606557377049184
+    }
+  },
+  "new_phrasings": {
+    "n": 16,
+    "expected_asks": 8,
+    "expected_actions": 8,
+    "correct_by_expected_action": {
+      "off": {
+        "ask": 1,
+        "act": 7
+      },
+      "final": {
+        "ask": 1,
+        "act": 6
+      }
+    },
+    "frozen_labels_sha256": "59779c3d053519868af13bd4617e900c9eb86551478f5c002b94aa0029e1c0be",
+    "note": "Only the ask/proceed decision was evaluated on shared actual A proposals; per-prompt edited plans were not scored."
+  },
+  "audit": {
+    "unique_completed_dialogues": 360,
+    "unique_rescored_turns": 1080,
+    "score_mismatches": 0,
+    "fixed_input_checks_per_version": 240
+  }
+}

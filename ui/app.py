@@ -374,7 +374,9 @@ def render_replay_step_card(ev: dict[str, Any]) -> None:
         st.info(f"**Module D Policy Decision:** `{act['action']}` — {act.get('reason', '')}")
     elif kind == "finish":
         outcome = d["outcome"]
-        if outcome == "success":
+        if outcome == "success" and d.get("extras", {}).get("released_unverified"):
+            st.warning(d.get("message", "Plan released without passing verification."))
+        elif outcome == "success":
             st.success(f"**Turn Finished (`success`):** {d.get('message', '')}")
         elif outcome == "clarify":
             st.info(f"**Turn Finished (`clarify`):** {d.get('message', '')}")
@@ -482,12 +484,14 @@ if mode == "Live":
             )
 
     with plan_col:
-        st.subheader("🗓️ Verified 3-Day Itinerary")
+        st.subheader("🗓️ 3-Day Itinerary")
         budget_usd = res.spec.budget() if res.spec else None
-        if res.outcome == "success":
+        if res.outcome == "success" and res.validation is not None and res.validation.verdict == "pass":
             cost_val = res.validation.recomputed_cost if res.validation else None
             budget_str = f" / ${budget_usd} budget" if budget_usd is not None else ""
             st.success(f"✅ **Verified Plan Ready** — Recomputed Total: **${cost_val}{budget_str}**")
+        elif res.outcome == "success":
+            st.warning(res.message)
         elif res.outcome == "clarify":
             st.info("❓ **Clarification Needed:** " + " ".join(res.questions))
         else:

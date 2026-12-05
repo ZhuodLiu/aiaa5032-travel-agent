@@ -166,12 +166,13 @@ class OracleConstraintManager:
         elif "field" in op:
             if op["field"] not in SLOT_FIELDS:
                 raise ValueError(f"unknown slot field {op['field']!r}")
-            n = len(ctx.plan.days) if ctx.plan else 0
-            candidates = [f"day{d}.{op['field']}" for d in range(1, n + 1)]
+            candidates = [f"day{d.day}.{op['field']}" for d in ctx.plan.days] if ctx.plan else []
         else:
             return []
         if not require_value:
             return candidates
         if ctx.plan is None:
             return []
-        return [s for s in candidates if ctx.plan.slot_value(s) not in (None, [], "")]
+        # A free-text baseline may release a plan with missing days. Such a reference cannot bind.
+        shown = ctx.plan.slots()
+        return [s for s in candidates if shown.get(s) not in (None, [], "")]

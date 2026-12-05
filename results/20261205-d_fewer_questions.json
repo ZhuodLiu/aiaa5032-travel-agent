@@ -1,0 +1,409 @@
+{
+  "evaluated_commit": "c58e3c284c925a60316a420c2ebefcb04910a9e6",
+  "method": "Fresh Qwen3-8B paired runs, 40 existing 3-day trips x 3 repeats, k=10. Full independent histories. Two later revisions each. 5000 trip-cluster bootstrap samples.",
+  "counts": {
+    "guarded": {
+      "turns": 360,
+      "dialogues": 120,
+      "initial_correct": 117,
+      "revisions": 240,
+      "revision_correct": 184,
+      "expected_clarifications": 42,
+      "correct_clarifications": 39,
+      "requested_plans": 198,
+      "valid_revision_plans": 145,
+      "all_turns_correct": 81,
+      "unnecessary_questions": 20
+    },
+    "guarded_precise": {
+      "turns": 360,
+      "dialogues": 120,
+      "initial_correct": 118,
+      "revisions": 240,
+      "revision_correct": 193,
+      "expected_clarifications": 42,
+      "correct_clarifications": 42,
+      "requested_plans": 198,
+      "valid_revision_plans": 151,
+      "all_turns_correct": 90,
+      "unnecessary_questions": 13
+    }
+  },
+  "paired_differences": {
+    "revision_correct_rate": {
+      "delta": 0.03749999999999998,
+      "reference_value": 0.7666666666666667,
+      "variant_value": 0.8041666666666667,
+      "ci_low": 0.0,
+      "ci_high": 0.08750000000000002
+    },
+    "requested_plan_pass_rate": {
+      "delta": 0.030303030303030276,
+      "reference_value": 0.7323232323232324,
+      "variant_value": 0.7626262626262627,
+      "ci_low": 0.0,
+      "ci_high": 0.07692307692307687
+    },
+    "unwarranted_clarification_rate": {
+      "variant_value": 0.06565656565656566,
+      "reference_value": 0.10101010101010101,
+      "delta": -0.035353535353535345,
+      "ci_low": -0.08215579710144927,
+      "ci_high": 0.0
+    }
+  },
+  "false_question_context": {
+    "guarded": [
+      {
+        "history": "no_previously_returned_plan",
+        "gold_status": "no_previous_plan",
+        "cause": "a_requested_clarification",
+        "observations": 3
+      },
+      {
+        "history": "no_previously_returned_plan",
+        "gold_status": "unexpected_clarification",
+        "cause": "a_requested_clarification",
+        "observations": 2
+      },
+      {
+        "history": "visible_plan",
+        "gold_status": "unexpected_clarification",
+        "cause": "unconfirmed_constraint_change",
+        "observations": 6
+      },
+      {
+        "history": "visible_plan",
+        "gold_status": "unverifiable",
+        "cause": "a_requested_clarification",
+        "observations": 9
+      }
+    ],
+    "guarded_precise": [
+      {
+        "history": "no_previously_returned_plan",
+        "gold_status": "no_previous_plan",
+        "cause": "a_requested_clarification",
+        "observations": 2
+      },
+      {
+        "history": "no_previously_returned_plan",
+        "gold_status": "unexpected_clarification",
+        "cause": "a_requested_clarification",
+        "observations": 2
+      },
+      {
+        "history": "visible_plan",
+        "gold_status": "unverifiable",
+        "cause": "a_requested_clarification",
+        "observations": 9
+      }
+    ]
+  },
+  "same_proposal_replays": {
+    "same-input-candidate-history-summary.json": {
+      "counts": {
+        "unchanged_initial": 120,
+        "plan_requested": 198,
+        "prior_false_questions": 19,
+        "new_false_questions": 13,
+        "warranted": 42,
+        "prior_warranted_questions": 42,
+        "new_warranted_questions": 42,
+        "question_to_execution": 6
+      },
+      "traceable_input_digest": "5efb6d4ec263726824f1c79b6a224e2cf68b299e5d0f934503848fed539def1d"
+    },
+    "same-input-summary.json": {
+      "counts": {
+        "unchanged_initial": 120,
+        "plan_requested": 198,
+        "prior_false_questions": 20,
+        "new_false_questions": 14,
+        "warranted": 42,
+        "prior_warranted_questions": 39,
+        "new_warranted_questions": 39,
+        "question_to_execution": 6
+      },
+      "traceable_input_digest": "e071df94fb860dde624d064b8abf5d3fa63129fbcb5cbafa30c30926b13f2687"
+    }
+  },
+  "paired_transitions": {
+    "first_plan_differs": 73,
+    "first_correctness_differs": 1,
+    "newly_unblocked_plan_requested": 7,
+    "unblocked_to_valid_plan": 6,
+    "only_new_correct": 9,
+    "newly_asked_warranted": 3,
+    "unblocked_to_no_plan": 1
+  },
+  "independent_score_mismatches": 0,
+  "question_content_blind_review": {
+    "method": "Independent assistant review of shuffled prompts, questions and prior visible context; arm names, scenario IDs and gold targets removed. Repeated uses of one unique question-in-context inherit its label.",
+    "expected_question_denominator_each_arm": 42,
+    "expected_plan_denominator_each_arm": 198,
+    "by_gold_target": {
+      "guarded": {
+        "expected_question": {
+          "resolves_material_uncertainty": 24,
+          "uncertainty_but_wrong_or_unspecific_question": 6,
+          "unnecessary": 9
+        },
+        "expected_plan": {
+          "resolves_material_uncertainty": 9,
+          "unnecessary": 8,
+          "uncertainty_but_wrong_or_unspecific_question": 3
+        }
+      },
+      "guarded_precise": {
+        "expected_question": {
+          "resolves_material_uncertainty": 24,
+          "unnecessary": 12,
+          "uncertainty_but_wrong_or_unspecific_question": 6
+        },
+        "expected_plan": {
+          "resolves_material_uncertainty": 9,
+          "uncertainty_but_wrong_or_unspecific_question": 2,
+          "unnecessary": 2
+        }
+      }
+    },
+    "unique_context_questions": 42,
+    "labels": [
+      "insufficient_evidence",
+      "resolves_material_uncertainty",
+      "uncertainty_but_wrong_or_unspecific_question",
+      "unnecessary"
+    ],
+    "observations": {
+      "guarded": {
+        "resolves_material_uncertainty": 33,
+        "unnecessary": 17,
+        "uncertainty_but_wrong_or_unspecific_question": 9
+      },
+      "guarded_precise": {
+        "resolves_material_uncertainty": 33,
+        "unnecessary": 14,
+        "uncertainty_but_wrong_or_unspecific_question": 8
+      }
+    },
+    "unique_by_arm": {
+      "guarded": {
+        "insufficient_evidence": 0,
+        "resolves_material_uncertainty": 14,
+        "uncertainty_but_wrong_or_unspecific_question": 3,
+        "unnecessary": 8
+      },
+      "guarded_precise": {
+        "insufficient_evidence": 0,
+        "resolves_material_uncertainty": 14,
+        "uncertainty_but_wrong_or_unspecific_question": 3,
+        "unnecessary": 7
+      }
+    }
+  },
+  "new_phrasing_full_turns": {
+    "guarded": {
+      "other_outcome": 0,
+      "technical_failures": 0,
+      "missing_prerequisites": 0,
+      "unnecessary_ask": 2,
+      "missed_targeted": 6,
+      "any_ask_on_gold_ask": 2,
+      "correct_questions": 2,
+      "correct_action": 4,
+      "applied": 4,
+      "verified_infeasible": 0,
+      "decision_correct": 7,
+      "correct_total": 6
+    },
+    "guarded_precise": {
+      "other_outcome": 1,
+      "technical_failures": 0,
+      "missing_prerequisites": 0,
+      "unnecessary_ask": 1,
+      "missed_targeted": 6,
+      "any_ask_on_gold_ask": 2,
+      "correct_questions": 2,
+      "correct_action": 4,
+      "applied": 4,
+      "verified_infeasible": 0,
+      "decision_correct": 7,
+      "correct_total": 6
+    }
+  },
+  "new_phrasing_labels_sha256": "50608ea92c9ac57afee2719b363693f541bc21b8cc4a1e6a814ab7a78e914ad1",
+  "new_phrasing_same_proposal": {
+    "distinct_observed_inputs": 17,
+    "cases_with_different_A_proposals": [
+      "F02"
+    ],
+    "changed_guard_events": 0,
+    "changed_committed_specs": 0
+  },
+  "independent_full_inventory_two_night_lodging_lower_bound_usd": 358,
+  "previously_seen_wording_action_only": {
+    "previous": {
+      "ask": 1,
+      "act": 6
+    },
+    "precise": {
+      "ask": 1,
+      "act": 8
+    }
+  },
+  "targeted_examples": [
+    {
+      "case": "b01",
+      "arm": "guarded",
+      "correct": false,
+      "outcome": "clarify",
+      "trip_budget": 1400,
+      "lodging_budget": null,
+      "lodging_cost": null,
+      "trip_cost": null,
+      "stays_before": [
+        {
+          "day": 1,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        },
+        {
+          "day": 2,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        }
+      ],
+      "stays_after": []
+    },
+    {
+      "case": "b13",
+      "arm": "guarded",
+      "correct": false,
+      "outcome": "clarify",
+      "trip_budget": 1400,
+      "lodging_budget": null,
+      "lodging_cost": null,
+      "trip_cost": null,
+      "stays_before": [
+        {
+          "day": 1,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        },
+        {
+          "day": 2,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        }
+      ],
+      "stays_after": []
+    },
+    {
+      "case": "b01",
+      "arm": "guarded_precise",
+      "correct": true,
+      "outcome": "success",
+      "trip_budget": 1400,
+      "lodging_budget": null,
+      "lodging_cost": 794,
+      "trip_cost": 1017,
+      "stays_before": [
+        {
+          "day": 1,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        },
+        {
+          "day": 2,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        }
+      ],
+      "stays_after": [
+        {
+          "day": 1,
+          "id": "accommodation_5007",
+          "name": "Adorable Polly Pocket-Sized Prospect Heights Space",
+          "price_usd": 397,
+          "rooms": 1,
+          "total_usd": 397
+        },
+        {
+          "day": 2,
+          "id": "accommodation_5007",
+          "name": "Adorable Polly Pocket-Sized Prospect Heights Space",
+          "price_usd": 397,
+          "rooms": 1,
+          "total_usd": 397
+        }
+      ]
+    },
+    {
+      "case": "b13",
+      "arm": "guarded_precise",
+      "correct": false,
+      "outcome": "failure",
+      "trip_budget": 1400,
+      "lodging_budget": 260,
+      "lodging_cost": null,
+      "trip_cost": null,
+      "stays_before": [
+        {
+          "day": 1,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        },
+        {
+          "day": 2,
+          "id": "accommodation_4764",
+          "name": "Yellow submarine",
+          "price_usd": 179,
+          "rooms": 1,
+          "total_usd": 179
+        }
+      ],
+      "stays_after": []
+    }
+  ],
+  "private_trial": [
+    {
+      "case": "cap",
+      "outcome": "success",
+      "trip_budget": 1400,
+      "lodging_spend": 160
+    },
+    {
+      "case": "hotel",
+      "outcome": "success",
+      "trip_budget": 1400,
+      "lodging_spend": 230
+    },
+    {
+      "case": "vague",
+      "outcome": "clarify",
+      "trip_budget": 1400
+    }
+  ]
+}

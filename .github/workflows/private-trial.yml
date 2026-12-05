@@ -1,0 +1,34 @@
+name: Private trial smoke test
+on:
+  push:
+    branches: [main, d/harness-evolution-eval]
+    paths:
+      - '.devcontainer/**'
+      - 'ui/model_demo/**'
+      - 'modules/**'
+      - 'common/**'
+      - 'contracts/**'
+      - 'pyproject.toml'
+      - '.github/workflows/private-trial.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CODESPACES: 'true'
+      CODESPACE_NAME: triptrace-smoke
+      GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN: app.github.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Prepare and launch the private trial
+        run: |
+          bash .devcontainer/setup.sh
+          .venv/bin/python .devcontainer/start.py
+      - name: Plan and revise through the HTTP interface
+        run: .venv/bin/python .devcontainer/smoke.py

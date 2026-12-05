@@ -15,8 +15,11 @@ written to a hash-chained trace before the next step acts on it.
 
 from __future__ import annotations
 
+import re
 import time
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -36,6 +39,7 @@ from contracts.schemas import (
     BudgetState,
     CandidateSet,
     ConstraintDelta,
+    ConstraintUpdate,
     ExpansionTarget,
     NextAction,
     Plan,
@@ -45,7 +49,10 @@ from contracts.schemas import (
     TurnResult,
     ValidationReport,
 )
+from modules.d_harness.explicit_revision import recover_explicit_revision
+from modules.d_harness.lodging_revision import recover_lodging_revision
 from modules.d_harness.policy import DEFAULT_FEATURES, initial_scope_level
+from modules.d_harness.revision_guard import revision_guard
 
 ROOT = Path(__file__).resolve().parents[2]
 # constraint types whose change alters retrieval filters (budget, locks and
@@ -67,6 +74,8 @@ class HarnessState(TypedDict, total=False):
     history: list[dict[str, str]]
     spec: RequestSpec | None
     delta: ConstraintDelta | None
+    pending_update: ConstraintUpdate | None
+    pending_hotel_request: str | None
     candidates: CandidateSet | None
     accepted_plan: Plan | None
     plan: Plan | None
@@ -151,7 +160,15 @@ class Session:
         for name in ("parse", "retrieve", "solve", "validate", "decide", "expand", "finish"):
             g.add_node(name, getattr(self, f"_{name}"))
         g.add_edge(START, "parse")
-        g.add_conditional_edges("parse", self._after_parse, ["retrieve", "finish"])
+        if self.h.features.get("revision_guard"):
+            g.add_node("revision_guard", self._revision_guard)
+            g.add_conditional_edges(
+                "parse", lambda s: "revision_guard" if s.get("pending_update") else self._after_parse(s),
+                ["revision_guard", "retrieve", "finish"],
+            )
+            g.add_conditional_edges("revision_guard", self._after_parse, ["retrieve", "finish"])
+        else:
+            g.add_conditional_edges("parse", self._after_parse, ["retrieve", "finish"])
         g.add_edge("retrieve", "solve")
         g.add_conditional_edges("solve", self._after_solve, ["validate", "decide"])
         g.add_edge("validate", "decide")
@@ -178,43 +195,149 @@ class Session:
         return "expand" if a == "call_b_expand" else "finish"
 
     # -------------------------------------------------------------- nodes
+    @contextmanager
+    def _measure_node(self, budget: BudgetState, started: float) -> Iterator[None]:
+        """Charge one node to its own turn or replay branch."""
+        with self.h.llm.measure_usage() as usage:
+            yield
+        budget.llm_calls += usage.calls
+        budget.llm_tokens += usage.prompt_tokens + usage.completion_tokens
+        budget.llm_cost_usd += usage.cost_usd
+        budget.elapsed_s = round(time.time() - started, 3)
+
     def _parse(self, s: HarnessState) -> dict[str, Any]:
+        started = time.time()
         turn = s.get("turn", -1) + 1
         budget = BudgetState(**self.h.cfg.get("budget", {}))
         accepted = s.get("accepted_plan")
         ctx = TaskContext(task_id=self.task_id, turn=turn, history=list(s.get("history", [])), plan=accepted,
                           meta={**self.meta, **(s.get("turn_meta") or {})})
-        upd = self.h.a.update(s["user_message"], s.get("spec"), ctx)
+        message = self._request_for_a(s)
+        with self._measure_node(budget, started):
+            upd = self.h.a.update(message, s.get("spec"), ctx)
         budget.tool_calls += 1
-        self.tracer.event("parse", turn=turn, user_message=s["user_message"], spec=upd.spec, delta=upd.delta)
+        resumed = {"resumed_request": s["pending_hotel_request"]} if message != s["user_message"] else {}
+        self.tracer.event("parse", turn=turn, user_message=s["user_message"], spec=upd.spec, delta=upd.delta, **resumed)
         action = None
         if upd.spec.ambiguities:
             action = NextAction(action="clarify", reason="the request is ambiguous",
                                 params={"questions": upd.spec.ambiguities})
+        # A's proposed revision is visible in the parse trace. Keep the committed
+        # state available until D either accepts the change or asks the user.
+        if self.h.features.get("revision_guard") and turn > 0 and s.get("spec") is not None:
+            revision = {"pending_update": upd}
+        else:
+            revision = {"spec": upd.spec, "delta": upd.delta}
         return {
-            "turn": turn, "turn_started": time.time(), "spec": upd.spec, "delta": upd.delta, "budget": budget,
+            **revision, "turn": turn, "turn_started": started, "budget": budget,
             "solve": None, "validation": None, "plan": None, "broad_done": False, "action": action, "result": None,
             "decisions": [],
             "scope_level": initial_scope_level(accepted is not None, self.h.features),
             "history": [*s.get("history", []), {"role": "user", "text": s["user_message"]}],
         }
 
+    @staticmethod
+    def _request_for_a(s: HarnessState) -> str:
+        message = s["user_message"]
+        pending = s.get("pending_hotel_request")
+        if pending and re.fullmatch(
+            r"(?:please )?keep (?:my |the |our |this |that )?(?:hotel|accommodation)(?: (?:locked|unchanged))?"
+            r"|(?:请)?(?:保留|锁定)(?:原来(?:的)?|原有(?:的)?|这家)?(?:酒店|住宿)(?:不变)?",
+            message.strip().strip(".!?。！？").strip(), re.IGNORECASE,
+        ):
+            # D rolled back the entire proposal. Give A both actual user statements
+            # so confirming the hotel also preserves the other requested edits.
+            return pending + "\n" + message
+        return message
+
+    def _revision_guard(self, s: HarnessState) -> dict[str, Any]:
+        previous, proposal = s["spec"], s["pending_update"]
+        assert previous is not None and proposal is not None
+        request = self._request_for_a(s)
+        plan, history = s.get("accepted_plan"), s["history"][:-1]
+        precise = self.h.features.get("precise_revisions", False)
+        issue = revision_guard(request, previous, proposal, plan, history, precise=precise)
+        original_version = proposal.spec.constraint_version
+        action = s.get("action")
+        reason = "a_requested_clarification" if action else "accepted"
+        trace_detail = {}
+        if precise:
+            # Lodging revisions can be silently mis-scoped by A even when A is
+            # ready to proceed. Other replays address an existing question.
+            replay = recover_lodging_revision(request, previous, proposal, plan)
+            if replay is None and (issue or action):
+                replay = recover_explicit_revision(request, previous, proposal, plan)
+            if replay is not None and not replay.spec.ambiguities and not revision_guard(
+                request, previous, replay, plan, history, precise=True
+            ):
+                trace_detail = {"original_reason": issue[0] if issue else reason,
+                                "replayed_ops": replay.extras.get("ops", []),
+                                "recovery": replay.extras.get("recovery")}
+                proposal, action, issue = replay, None, None
+                reason = "explicit_revision_recovered"
+            elif not issue and not action:
+                # Only the scoped interpreter above can alter a confirmed
+                # lodging obligation independently of the total trip budget.
+                for rule in previous.active(hard=True):
+                    if rule.type in {"lodging_budget", "same_accommodation"} and not any(
+                        current.value == rule.value for current in proposal.spec.active(rule.type, hard=True)
+                    ):
+                        question = ("请确认是否要修改之前的住宿要求。" if re.search(r"[\u3400-\u9fff]", request)
+                                    else "Should I change the previously confirmed lodging requirement?")
+                        issue = ("unconfirmed_lodging_change", question)
+                        break
+        change = {"pending_update": None, "pending_hotel_request": None,
+                  "spec": proposal.spec, "delta": proposal.delta, "action": action}
+        if precise and action and not issue and previous.trip.dest:
+            # Clarification is a question, not a partial commit.
+            change.update(spec=previous.model_copy(update={"turn": s["turn"], "ambiguities": action.params["questions"]}),
+                          delta=ConstraintDelta())
+        if issue:
+            reason, question = issue
+            questions = [question]
+            committed = previous.model_copy(update={"turn": s["turn"], "ambiguities": questions})
+            action = NextAction(action="clarify", reason=reason, params={"questions": questions, "guard": reason})
+            change.update(spec=committed, delta=ConstraintDelta(), action=action,
+                          decisions=[{"action": "clarify", "by": "revision_guard", "guard": reason}])
+            if reason == "unconfirmed_unlock":
+                new_locks = proposal.spec.locks()
+                affected = {k.split(".")[-1] for k, v in previous.locks().items() if new_locks.get(k) != v}
+                if affected == {"accommodation"}:
+                    change["pending_hotel_request"] = (
+                        s["pending_hotel_request"] if request != s["user_message"] else s["user_message"]
+                    )
+        self.tracer.event("revision_guard", turn=s["turn"], reason=reason,
+                          action="clarify" if action else "proceed",
+                          questions=action.params["questions"] if action else [],
+                          proposed_version=original_version, committed_version=change["spec"].constraint_version,
+                          **trace_detail)
+        return change
+
     def _retrieve(self, s: HarnessState) -> dict[str, Any]:
         spec, delta, cand = s["spec"], s["delta"], s.get("candidates")
         assert spec is not None and delta is not None
         touched = set(delta.added + delta.removed + delta.modified)
         if cand is not None and not any(c.type in FILTER_TYPES for c in spec.constraints if c.id in touched):
-            if self.h.features.get("revalidate_candidates") and cand.constraint_version != spec.constraint_version:
+            # An exhausted set may support a database-wide infeasibility claim.
+            # Refresh its coverage even for configurations that otherwise reuse candidates.
+            certify_coverage = self.h.c.capabilities.exact and bool(cand.pools) and all(
+                pool.exhausted for pool in cand.pools.values()
+            )
+            if cand.constraint_version != spec.constraint_version and (
+                self.h.features.get("revalidate_candidates") or certify_coverage
+            ):
                 b = s["budget"].model_copy()
                 b.tool_calls += 1
-                cand = self.h.b.expand(spec, cand, [])
+                with self._measure_node(b, s["turn_started"]):
+                    cand = self.h.b.expand(spec, cand, [])
                 self.tracer.event("retrieve", reused=True, revalidated=True, candidates=cand)
                 return {"candidates": cand, "budget": b}
             self.tracer.event("retrieve", reused=True, candidate_version=cand.candidate_version)
             return {}
         b = s["budget"].model_copy()
         b.tool_calls += 1
-        cand = self.h.b.retrieve(spec, self.h.k)
+        with self._measure_node(b, s["turn_started"]):
+            cand = self.h.b.retrieve(spec, self.h.k)
         self.tracer.event("retrieve", reused=False, candidates=cand)
         return {"candidates": cand, "budget": b}
 
@@ -229,29 +352,36 @@ class Session:
         b.tool_calls += 1
         if params.get("base") == "current":  # validation-driven repair
             b.repair_rounds += 1
-        sr = self.h.c.solve(s["spec"], s["candidates"], base, scope, b.solver_time_limit_s)
+        with self._measure_node(b, s["turn_started"]):
+            sr = self.h.c.solve(s["spec"], s["candidates"], base, scope, b.solver_time_limit_s)
         self.tracer.event("solve", scope=scope, base_plan_version=base.plan_version if base else None,
                           status=sr.status, total_cost=sr.total_cost, changed_slots=sr.changed_slots,
                           conflict=sr.conflict, message=sr.message, solver_time_ms=sr.solver_time_ms, plan=sr.plan)
         return {"solve": sr, "plan": sr.plan, "validation": None, "scope_level": level, "budget": b}
 
     def _validate(self, s: HarnessState) -> dict[str, Any]:
-        vr = self.h.d.validate(s["spec"], s["plan"], s.get("accepted_plan"))
+        b = s["budget"].model_copy()
+        with self._measure_node(b, s["turn_started"]):
+            vr = self.h.d.validate(s["spec"], s["plan"], s.get("accepted_plan"))
         self.tracer.event("validate", plan_version=vr.plan_version, verdict=vr.verdict,
                           recomputed_cost=vr.recomputed_cost, violated_slots=vr.violated_slots,
                           problems=[c for c in vr.checks if c.status != "pass"])
-        return {"validation": vr}
+        return {"validation": vr, "budget": b}
 
-    def _decide(self, s: HarnessState) -> dict[str, Any]:
-        b = s["budget"].model_copy()
-        b.elapsed_s = round(time.time() - s["turn_started"], 3)
-        view = {
-            "budget": b, "spec": s.get("spec"), "candidates": s.get("candidates"), "solve": s.get("solve"),
+    def decision_view(self, s: HarnessState, budget: BudgetState) -> dict[str, Any]:
+        return {
+            "budget": budget, "spec": s.get("spec"), "candidates": s.get("candidates"), "solve": s.get("solve"),
             "validation": s.get("validation"), "scope_level": s.get("scope_level", 0),
             "has_prev": s.get("accepted_plan") is not None, "broad_done": s.get("broad_done", False),
             "planner_exact": self.h.c.capabilities.exact,
         }
-        action = self._guard(self.h.policy.decide(view), b, s)
+
+    def _decide(self, s: HarnessState) -> dict[str, Any]:
+        b = s["budget"].model_copy()
+        b.elapsed_s = round(time.time() - s["turn_started"], 3)
+        with self._measure_node(b, s["turn_started"]):
+            proposal = self.h.policy.decide(self.decision_view(s, b))
+        action = self._guard(proposal, b, s)
         self.tracer.event("decide", action=action, budget=b)
         decision = {"action": action.action, **action.params.get("policy", {})}
         if "guard" in action.params:
@@ -282,7 +412,8 @@ class Session:
         b.tool_calls += 1
         b.expansions += 1
         before = len(s["candidates"].expansions)  # type: ignore[union-attr]
-        cand = self.h.b.expand(s["spec"], s["candidates"], targets)
+        with self._measure_node(b, s["turn_started"]):
+            cand = self.h.b.expand(s["spec"], s["candidates"], targets)
         pages = cand.expansions[before:]
         added: dict[str, list[str]] = {}
         for page in pages:
@@ -300,8 +431,6 @@ class Session:
         assert a is not None
         b = s["budget"].model_copy()
         b.elapsed_s = round(time.time() - s["turn_started"], 3)
-        st = self.h.llm.stats
-        b.llm_calls, b.llm_tokens, b.llm_cost_usd = st.calls, st.prompt_tokens + st.completion_tokens, st.cost_usd
         accepted = s.get("accepted_plan")
         decisions = s.get("decisions", [])
         policy_stats = {
@@ -327,8 +456,9 @@ class Session:
                              extras={"released_unverified": vr.verdict != "pass", "policy": policy_stats})
             accepted = plan
         elif a.action == "clarify":
-            res = TurnResult(outcome="clarify", questions=a.params.get("questions", []),
-                             message="I need a clarification before planning.", **common,
+            questions = a.params.get("questions", [])
+            res = TurnResult(outcome="clarify", questions=questions,
+                             message=" ".join(questions) or "I need a clarification before planning.", **common,
                              extras={"policy": policy_stats})
         else:
             extras = {k: v for k, v in a.params.items() if k in ("kind", "proved", "conflict", "scope_level",

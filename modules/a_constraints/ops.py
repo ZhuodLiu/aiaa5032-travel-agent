@@ -71,7 +71,7 @@ def _slot_ref(op: dict[str, Any], out: dict[str, Any], days: int | None) -> str 
     return "missing slot or field"
 
 
-def normalize_op(op: Any, days: int | None = None) -> tuple[dict[str, Any] | None, str | None]:
+def normalize_op(op: Any, days: int | None = None, *, scoped_lodging: bool = False) -> tuple[dict[str, Any] | None, str | None]:
     """Validate one proposed op. Returns (normalised op, None) or (None, error).
 
     ``days`` is the trip length when known, to range-check slot references.
@@ -84,6 +84,7 @@ def normalize_op(op: Any, days: int | None = None) -> tuple[dict[str, Any] | Non
     kind = ALIASES.get(str(op.get("op", "")), str(op.get("op", "")))
     if kind not in OP_KINDS:
         return None, f"unknown op {op.get('op')!r}; expected one of {list(OP_KINDS)}"
+    addable = (*vocab.ADDABLE_TYPES, "lodging_budget", "same_accommodation") if scoped_lodging else vocab.ADDABLE_TYPES
     out: dict[str, Any] = {"op": kind}
     if isinstance(op.get("source"), str) and op["source"].strip():
         out["source"] = op["source"].strip()
@@ -128,8 +129,8 @@ def normalize_op(op: Any, days: int | None = None) -> tuple[dict[str, Any] | Non
         type_ = str(op.get("type", ""))
         if type_ == "budget":  # tolerate {"op": "add", "type": "budget"} as set_budget
             return normalize_op({**op, "op": "set_budget"}, days)
-        if type_ not in vocab.ADDABLE_TYPES:
-            return None, f"add: unsupported type {type_!r}; expected one of {list(vocab.ADDABLE_TYPES)}"
+        if type_ not in addable:
+            return None, f"add: unsupported type {type_!r}; expected one of {list(addable)}"
         v = vocab.normalize_value(type_, op.get("value"))
         if v is None:
             return None, f"add: value {op.get('value')!r} is not a supported {type_}"
@@ -141,11 +142,11 @@ def normalize_op(op: Any, days: int | None = None) -> tuple[dict[str, Any] | Non
             out["id"] = str(op["id"])
         elif op.get("type"):
             type_ = str(op["type"])
-            if type_ not in (*vocab.ADDABLE_TYPES, "budget", "lock", "exclude_entity"):
+            if type_ not in (*addable, "budget", "lock", "exclude_entity"):
                 return None, f"withdraw: unknown type {type_!r}"
             out["type"] = type_
             if op.get("value") not in (None, "", []):
-                if type_ in vocab.ADDABLE_TYPES:
+                if type_ in addable:
                     v = vocab.normalize_value(type_, op["value"])
                     if v is None:
                         return None, f"withdraw: value {op['value']!r} is not a supported {type_}"
@@ -176,7 +177,7 @@ def normalize_op(op: Any, days: int | None = None) -> tuple[dict[str, Any] | Non
     return out, None
 
 
-def normalize_ops(raw: Any, days: int | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+def normalize_ops(raw: Any, days: int | None = None, *, scoped_lodging: bool = False) -> tuple[list[dict[str, Any]], list[str]]:
     """Validate a list of ops. Returns (normalised ops, errors); ops with
     errors are dropped, and the caller decides whether to apply the rest
     (the update layer does not: one invalid op rejects the whole turn)."""
@@ -186,7 +187,7 @@ def normalize_ops(raw: Any, days: int | None = None) -> tuple[list[dict[str, Any
         return [], [f"expected a list of ops, got {type(raw).__name__}"]
     ops, errors = [], []
     for i, op in enumerate(raw):
-        norm, err = normalize_op(op, days)
+        norm, err = normalize_op(op, days, scoped_lodging=scoped_lodging)
         if err:
             errors.append(f"op {i}: {err}")
         else:

@@ -1,0 +1,12 @@
+{
+  "kind": "course_sample",
+  "version": 1,
+  "label": "自编课程演示数据",
+  "description": "城市名称使用真实地名；场所、交通、价格、评分、时间与距离均为课程示例设定。每组城市均有双向交通。",
+  "routes": [
+    {"origin": "Washington", "destination": "Myrtle Beach", "start": "2022-03-13", "end": "2022-03-15", "people": 1, "budget": 1400},
+    {"origin": "Santa Ana", "destination": "Houston", "start": "2022-03-21", "end": "2022-03-23", "people": 2, "budget": 3000},
+    {"origin": "Asheville", "destination": "Minneapolis", "start": "2022-03-07", "end": "2022-03-09", "people": 3, "budget": 2300}
+  ],
+  "counts": {"cities": 6, "distances": 6, "flights": 36, "restaurants": 96, "attractions": 30, "accommodations": 24}
+}
