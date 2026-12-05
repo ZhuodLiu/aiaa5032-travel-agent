@@ -1,6 +1,6 @@
 # 旅行规划工作台
 
-仓库成员可通过[在线试玩](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1)创建或恢复自己的私有 GitHub Codespace。工作台会自动启动并转发 8765 端口。默认用本地规则解析和自编课程库，实时执行 B/C/D。可试华盛顿到默特尔比奇、圣安娜到休斯敦、阿什维尔到明尼阿波利斯三条路线。网页中的 Qwen 归档回放来自正式 TravelPlanner 数据。
+仓库成员可通过[在线试玩](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/main?quickstart=1)创建或恢复自己的私有 GitHub Codespace。工作台会自动启动并转发 8765 端口。默认用本地规则解析和自编课程库，实时执行 B/C/D。可试华盛顿到默特尔比奇、圣安娜到休斯敦、阿什维尔到明尼阿波利斯三条路线。网页中的 Qwen 归档回放来自正式 TravelPlanner 数据。
 
 在仓库已有的 Python 环境和 TravelPlanner 数据库上运行：
 

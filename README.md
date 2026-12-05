@@ -8,9 +8,9 @@ conclusion reaches.
 
 ## 在线试玩 · TripTrace
 
-[**启动或恢复我的旅行规划工作台**](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1)
+[**启动或恢复我的旅行规划工作台**](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/main?quickstart=1)
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/main?quickstart=1)
 
 用有本仓库访问权限的 GitHub 账号打开上方入口，确认创建或恢复自己的私有 Codespace。首次启动会安装依赖并准备三条示例路线。工作台会自动打开；如未弹出，在 **Ports** 面板打开 **8765 · TripTrace travel planner**。
 

@@ -1,7 +1,7 @@
 name: Private trial smoke test
 on:
   push:
-    branches: [d/harness-evolution-eval]
+    branches: [main, d/harness-evolution-eval]
     paths:
       - '.devcontainer/**'
       - 'ui/model_demo/**'
