@@ -1,5 +1,12 @@
 # Verifiable Travel Planning Agent under Dynamic Constraints
 
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="ui/model_demo/media/triptrace-case-still.png">
+  <img src="ui/model_demo/media/triptrace-case.gif" alt="三轮旅行规划。初始预算 1,400 美元，行程费用 581 美元。预算降至 1,050 美元后保留两晚酒店。最后仅将第二天早餐从 Nagai 换到 First Eat，费用变为 583 美元。">
+</picture>
+
+*Qwen3-8B 真实案例回放，用户请求以中文节选展示。*
+
 AIAA5032 (HKUST-GZ, Fall 2026) group project. One agent plans 3-day trips on the
 [TravelPlanner](https://github.com/OSU-NLP-Group/TravelPlanner) sandbox and repairs
 the plan when the user revises their requirements, keeping as much of the accepted
