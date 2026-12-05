@@ -181,4 +181,4 @@
 
 另用浏览器连接本机工作台和服务器上的 Qwen3-8B，向模型发送中文需求，城市使用库内英文名 Washington 和 Myrtle Beach。首轮得到一份 581 美元的三日行程。第二轮要求“预算减少25%，保留酒店”，预算从 1,400 降至 1,050 美元，原有 581 美元的方案仍然合格。第三轮只换第二天的早餐，费用变为 521 美元，预算仍为 1,050 美元。三轮分别记录到 1,429、1,605、1,719 个模型 token，均返回合格方案。这是上线验收样例，原始请求和事件保存在证据包的 interactive 目录。
 
-仓库首页的在线试玩面向有私有仓库访问权的同学和老师。访客在自己的 GitHub Codespace 中输入新需求，默认由本地规则解析，随后在自编课程示例库上检索、求解和验证。该入口通过了 236 项本地回归，GitHub 的 Linux 运行器也完成了启动、规划、锁定酒店后降预算、替换早餐的三轮验收。上文的评测使用 TravelPlanner 数据。[进入私有试玩](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/d/harness-evolution-eval?quickstart=1) · [仓库主页](https://github.com/ZhuodLiu/aiaa5032-travel-agent) · [云端验收记录](https://github.com/ZhuodLiu/aiaa5032-travel-agent/actions/runs/47336684324)
+仓库首页的在线试玩面向有私有仓库访问权的同学和老师。访客在自己的 GitHub Codespace 中输入新需求，默认由本地规则解析，随后在自编课程示例库上检索、求解和验证。该入口通过了 236 项本地回归，GitHub 的 Linux 运行器也完成了启动、规划、锁定酒店后降预算、替换早餐的三轮验收。上文的评测使用 TravelPlanner 数据。[进入私有试玩](https://codespaces.new/ZhuodLiu/aiaa5032-travel-agent/tree/main?quickstart=1) · [仓库主页](https://github.com/ZhuodLiu/aiaa5032-travel-agent) · [云端验收记录](https://github.com/ZhuodLiu/aiaa5032-travel-agent/actions/runs/47336684324)
